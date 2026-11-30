@@ -2,6 +2,8 @@
 
 Dàn ý theo tài liệu **"Cẩm nang thuật toán"** (các mã bài trong ngoặc là tên bài luyện trong cẩm nang), bổ sung lý thuyết, code mẫu C++ và liên kết tới các bài trong bộ đề Hà Nội dùng kỹ thuật đó.
 
+📕 **Bản gốc cẩm nang:** [thuat_toan_NQV.pdf](thuat_toan_NQV.pdf) — 123 trang ghép từ ảnh chụp, có mục lục bấm được và bookmark theo 14 chương / 66 bài (trang 59 chưa có ảnh). Các chương 1–15 dưới đây tương ứng với chương I–XIV của cẩm nang (chương 12 "Chia để trị" nằm cuối chương XI). Chỉ dùng cho học tập cá nhân.
+
 Mức độ: ★ bắt buộc cho mọi học sinh · ★★ cần cho bài 3–4 · ★★★ nâng cao (bài 5, lấy trọn điểm)
 
 | Chương | Nội dung | Mức | Bài trong bộ đề Hà Nội |
