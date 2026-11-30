@@ -1,94 +1,232 @@
-# Chương 4. Mảng đếm – map – set – nén tọa độ
+# IV. MẢNG ĐẾM - MAP
 
-*(Cẩm nang: SONN2, CHUCAI. Bộ đề: CHUDE 2020, TANGQUA 2018, TAMBIA 2018, VOTE 2021, BONUS2 2022, ROBOT4 2024)*
+> Bản gốc: [thuat_toan_NQV.pdf – trang 28](thuat_toan_NQV.pdf#page=31)
 
-## 4.1. Mảng đếm số nguyên
+## 1. Mảng đếm số nguyên
 
-Giá trị nhỏ (≤ 10^6 – 10^7) → dùng mảng `cnt[v]`. Giá trị âm → **dịch chỉ số** `cnt[v + OFFSET]`.
+### Bài 21. SONN2 – Số nhỏ nhất 2
 
-Ví dụ SONN2: tìm số nguyên dương nhỏ nhất **không** xuất hiện trong dãy.
+Cho **n** số nguyên **a₁, a₂, …, aₙ**. Tìm số nguyên nhỏ nhất chỉ xuất hiện đúng một lần trong dãy.
 
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
-const int MX = 1000001;
-bool seen[MX + 1];
-int main() {
-    int n; cin >> n;
-    for (int i = 0; i < n; i++) { long long x; cin >> x; if (x >= 1 && x <= MX) seen[x] = true; }
-    int ans = 1;
-    while (seen[ans]) ans++;     // đáp án <= n+1
-    cout << ans << "\n";
-}
-```
+**Input:**
+- Dòng một ghi số nguyên **n (1 ≤ n ≤ 10⁵)**
+- Dòng hai ghi n số nguyên **a₁, a₂, …, aₙ. (-10¹⁸ ≤ aᵢ ≤ 10¹⁸)**
 
-## 4.2. Mảng đếm ký tự (CHUCAI)
+**Output:** ghi số tự nhiên nhỏ nhất xuất hiện đúng một lần trong dãy. Nếu không có số nào xuất hiện đúng một lần thì xuất "khong".
 
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
-int main() {
-    string s; getline(cin, s);
-    int cnt[26] = {};
-    for (char c : s) if (isalpha(c)) cnt[tolower(c) - 'a']++;
-    for (int i = 0; i < 26; i++) if (cnt[i]) cout << char('a' + i) << " " << cnt[i] << "\n";
-}
-```
+**Giới hạn:**
+- 25% test có 0 ≤ aᵢ ≤ 3.
+- 25% test có 0 ≤ aᵢ ≤ 10⁶.
+- 25% test có -10⁶ ≤ aᵢ ≤ 10⁶.
+- 25% test không có ràng buộc gì thêm.
 
-## 4.3. map – khi giá trị lớn hoặc khóa phức tạp
+**Ví dụ:**
 
-`map<long long,int>`: khóa tới 10^18, khóa là `pair`, `string`… Mỗi thao tác O(log n).
-`unordered_map`: nhanh hơn (O(1) trung bình) nhưng không sắp thứ tự.
-
-**Kỹ thuật "đảo chiều" (BONUS2 – THT 2022):** bàn cờ 10^9 × 10^9, không thể thử mọi ô đặt Mã. Thay vào đó, từ mỗi ô thưởng "phát" giá trị tới 8 ô có thể khống chế nó, cộng dồn theo ô bằng map/sort → [lời giải](../phan-3-phan-dang-de/loi-giai/BONUS2/BONUS2.cpp).
-
-## 4.4. Đếm cặp bằng map: số cặp (i < j) có a_i + a_j = S
-
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
-int main() {
-    vector<long long> a = {1, 5, 3, 3, 7, -1};
-    long long S = 6, pairs = 0;
-    map<long long, long long> cnt;
-    for (auto x : a) {
-        pairs += cnt[S - x];     // đếm các phần tử trước x ghép được với x
-        cnt[x]++;
-    }
-    cout << pairs << "\n";       // (1,5) (3,3) (7,-1) -> 3
-}
-```
-
-## 4.5. Nén tọa độ (rời rạc hóa)
-
-Khi chỉ quan tâm **thứ tự** các giá trị (≤ 10^5 giá trị nhưng lớn tới 10^9): thay mỗi giá trị bằng thứ hạng của nó, rồi dùng mảng.
-
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
-int main() {
-    vector<long long> a = {1000000000, 5, 77, 5, -3};
-    vector<long long> v = a;
-    sort(v.begin(), v.end());
-    v.erase(unique(v.begin(), v.end()), v.end());
-    for (auto &x : a) x = lower_bound(v.begin(), v.end(), x) - v.begin();   // 3 1 2 1 0
-    for (auto x : a) cout << x << " ";
-    cout << "\n";
-}
-```
-
-## 4.6. Gom nhóm theo khóa (ROBOT4 – HSG 2024)
-
-Nhóm các ô theo `A mod K` bằng `unordered_map<long long, vector<int>>`, xử lý từng nhóm, lưu đáp án theo khóa, trả lời truy vấn bằng tra cứu → [lời giải](../phan-3-phan-dang-de/loi-giai/ROBOT4/ROBOT4.cpp).
-
----
-
-## Bài tập
-| Bài | Gợi ý |
+| Input | Output |
 |---|---|
-| CHUDE (HSG 2020) | đếm số giá trị khác nhau, a ≤ 10^6 → mảng `bool` |
-| TANGQUA (HSG 2018) | đánh dấu `has[x + 10^5]`, đếm x > 0 có cả x và −x |
-| TAMBIA (HSG 2018) | đếm tần suất, sort giảm, cộng k giá trị đầu |
-| VOTE (HSG 2021) | đếm 'X' từng cột; N = 5000 → 25 triệu ký tự, đọc nhanh |
-| BONUS2 (THT 2022) | map/sort theo ô, bỏ ô có thưởng |
-| MM1 (HSG 2023) | `set` các số tách được trong xâu |
+| 6<br>1 -3 -5 1 -5 6 | -3 |
+| 5<br>1 1 1 5 5 | khong |
+
+**Giải**
+
+https://youtu.be/43k9bwkJboI
+
+đếm số lần xuất hiện của mỗi giá trị
+tìm giá trị nhỏ nhất xuất hiện 1 lần
+
+**subtask 1**
+
+```
+6
+0 0 3 1 2 3
+```
+
+dùng 4 biến **d0, d1, d2, d3** để đếm số lần xuất hiện các giá trị 0, 1, 2, 3.
+
+```cpp
+cin>>n;
+for(int i=1;i<=n;i++){
+     cin>>x;
+     if(x==0) d0++;
+     if(x==1) d1++;
+     if(x==2) d2++;
+     if(x==3) d3++;
+}
+```
+
+**subtask 2, 0 ≤ a[i] ≤ 10⁶**
+
+tính mảng d[], với d[i] = số lần xuất hiện của giá trị i trong dãy số.
+
+```cpp
+int d[1000001]; //d[0], d[1], …, d[999999], d[1000000]
+
+int main(){
+
+     cin>>n;
+     for(int i=1;i<=n;i++){
+          cin>>x;
+          d[x]++;
+     }
+     for(int i=0;i<=1000000;i++){
+          if(d[i]==1){
+               cout<<i;return 0;
+          }
+     }
+     cout<<"khong";
+}
+```
+
+<u>**sub 3 (-10⁶ ≤ aᵢ ≤ 10⁶.)**</u>
+
+tính d[], d[i + 1000000] sẽ đếm số lần xuất hiện của giá trị i
+vd: số lần xuất hiện của giá trị -3, sẽ được d[-3+1000000] đếm
+số lần xuất hiện của giá trị -1000000, sẽ được d[-1000000+1000000] (d[0]) đếm
+số lần xuất hiện của giá trị 1000000, sẽ được d[1000000+1000000] (d[2 000 000]) đếm
+
+```cpp
+int d[2000001]; //d[0], d[1], …, d[999999], d[2000000]
+
+int main(){
+
+     cin>>n;
+     for(int i=1;i<=n;i++){
+          cin>>x;
+          d[x+1000000]++;
+     }
+     for(int i=-1000000;i<=1000000;i++){
+          if(d[i+1000000]==1){
+               cout<<i;return 0;
+          }
+     cout<<"khong";
+
+}
+```
+
+<u>**sub 4**</u> **(-10⁹ ≤ aᵢ ≤ 10⁹)**
+
+**map** gần giống như mảng 1 chiều, nhưng phần tử có thể mang chỉ số âm, có thể không cần đánh số liên tiếp.
+
+```
+7
+1 -3 -5 1 -5 6 1000000000
+d[]    2     1     2     1     1
+      -5    -3     1     6     1000000000
+```
+
+**code c++**
+
+```cpp
+#include<bits/stdc++.h>
+using namespace std;
+
+int n, x;
+long long a[1000005];
+
+map<long long,int> d;
+
+void nhap(){
+    cin>>n;
+    for(int i=1;i<=n;i++)  {
+          cin>>a[i];
+          d[a[i]]++;
+    }
+}
+
+Void giai1(){
+     For(auto u:d){
+          If(u.second==1)
+               Cout<<u.first;
+               Return;
+     }
+}
+
+void xuli(){
+    long long mi = 1e9+1;
+    for(int i=1;i<=n;i++){
+        if(d[a[i]]==1 && a[i]<mi){
+            mi = a[i];
+        }
+    }
+    if(mi == 1e9 + 1)
+        cout<<"khong";
+    else cout<<mi;
+}
+int main(){
+    freopen("b.inp","r",stdin);
+    freopen("b.out","w",stdout);
+    nhap();
+    xuli();
+}
+```
+
+> *Ghi chú khi chép lại:* hàm `giai1` giữ nguyên như bản gốc (viết hoa `Void/For/If/Cout/Return` nên không biên dịch được; ý đúng là `void`, `for`, `if`, `cout`, `return` và cần `{ }` bao quanh hai lệnh sau `if`).
+
+## 2. Mảng đếm ký tự
+
+### Bài 22. CHUCAI – Đếm chữ cái
+
+Nhập xâu S, xuất ra số lần xuất hiện các chữ cái tiếng anh viết hoa trong S.
+
+**Input:** xâu s dài không quá 255 kí tự
+
+**Output:** số lượng các kí tự, mỗi kí tự và số lượng xuất trên một dòng, theo thứ tự A – Z.
+
+| Input | Output |
+|---|---|
+| AABCAEEF12AbA | A 5<br>B 1<br>C 1<br>E 2<br>F 1 |
+
+**Giải, video pc**
+
+https://youtu.be/6KfHgQlvykY
+
+Mỗi ký tự có 1 mã số cố định, gọi là mã ASCII
+các ký tự 'A' … 'Z' có mã ascii tương ứng 65 … 90
+dùng một mảng d[100] để đếm số lần xuất hiện một kí tự.
+d[i] = số lần xuất hiện của ký tự có mã ASCII là i.
+Ví dụ: d[65] đếm số chữ 'A', d[66] đếm số chữ 'B', …, d[90] đếm chữ 'Z'
+Duyệt các kí tự của ***s***, nếu gặp kí tự là chữ cái viết hoa thì cập nhật phần tử trong d[] tương ứng.
+Sau khi cập nhật d[], ta duyệt các ký tự 'A'... 'Z' và xuất ra các kí tự có d[] > 0
+
+**code c mẫu**
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int d[100]; // d[0], d[1], …, d[99]
+
+string s;
+
+int main(){
+    cin>>s;
+    for(int i=0;i<s.size();i++)
+          if('A'<=s[i]&& s[i]<='Z') d[s[i]]++;
+    for(int i='A';i<='Z';i++)
+          if (d[i]>0)
+               cout << char(i) << " " << d[i] << endl;
+    }
+}
+```
+
+**Code pascal mẫu**
+
+```pascal
+// chuyentin.pro - Lop hoc chuyen tin online
+
+var i,n:longint;
+    s:string;
+    d:array['A'..'Z'] of longint;
+    c:char;
+
+begin
+    //assign(input,'chucai.inp');reset(input);
+    //Assign(output,'chucai.out');rewrite(output);
+    readln(s);
+    for i:=1 to length(s) do
+          if ('A'<=s[i]) and (s[i]<='Z') then
+               inc(d[s[i]]);
+    for c:='A' to 'Z' do
+          if d[c]>0 then writeln(c,' ',d[c]);
+end.
+```

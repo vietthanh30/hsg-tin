@@ -1,98 +1,391 @@
-# Chương 9. Sắp xếp – Tìm kiếm nhị phân – Tham lam
+# IX. SORT – TÌM KIẾM NHỊ PHÂN
 
-*(Cẩm nang: SORTTANG, SORTGIAM, CHON, XUATHIEN. Bộ đề: DAYDEN 2025, TROCHOI2 2024, TIMSO6 2024, TROCHOI1 2024, TPS 2023, HVCON 2019, SIEUTHI 2017, CHIANHOM 2015, TICHNN 2020)*
+> Bản gốc: [thuat_toan_NQV.pdf – trang 70](thuat_toan_NQV.pdf#page=73)
 
-## 9.1. Sắp xếp
+## 1. Sort tăng
 
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
-struct TS { string ten; int diem; };
-int main() {
-    vector<int> a = {5, 2, 9, 1};
-    sort(a.begin(), a.end());                       // tăng
-    sort(a.begin(), a.end(), greater<int>());       // giảm
-    vector<TS> d = {{"An", 7}, {"Binh", 9}, {"Chi", 7}};
-    // CHON – chọn đội tuyển: điểm giảm dần, bằng điểm giữ thứ tự ban đầu
-    stable_sort(d.begin(), d.end(), [](const TS &x, const TS &y) { return x.diem > y.diem; });
-    for (auto &t : d) cout << t.ten << " ";
-    cout << "\n";
-}
-```
+> **Công dụng**: giúp sắp xếp 1 dãy phần tử (số, xâu) theo thứ tự tăng dần.
+> **Tốc độ**: Nlog(N), sắp xếp được dãy 10⁶ phần tử
+> **Ý tưởng**: dùng lệnh sort trong C++
 
-**Sắp xếp với phép so sánh đặc biệt** (TAOSO 2015, "ghép số lớn nhất"): `a + b > b + a`.
+### Bài 45. SORTTANG – Sắp xếp tăng
 
-## 9.2. Tìm kiếm nhị phân trên mảng đã sắp xếp (XUATHIEN)
+Cho 1 dãy **N** số nguyên **a₁, a₂, …, a_N** và số nguyên dương **K.**
 
-Tự viết (cần thuộc để biến tấu):
+**Yêu cầu**: Sắp xếp dãy số tăng dần (phần tử sau ≥ phần tử trước) và cho biết giá trị phần tử thứ **K** của dãy sau khi sắp xếp.
 
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
-int main() {
-    vector<int> a = {1, 3, 3, 5, 8, 13};
-    int x = 5;
-    int lo = 0, hi = a.size() - 1, pos = -1;
-    while (lo <= hi) {
-        int mid = (lo + hi) / 2;
-        if (a[mid] == x) { pos = mid; break; }
-        if (a[mid] < x) lo = mid + 1; else hi = mid - 1;
-    }
-    cout << pos << "\n";                                                     // 3
-    cout << upper_bound(a.begin(), a.end(), 3) - lower_bound(a.begin(), a.end(), 3) << "\n";  // số lần xuất hiện: 2
-}
-```
+**Input**
+- Dòng đầu ghi 2 số nguyên dương **N** và **K (N ≤ 10⁶; 1 ≤ K ≤ N)**
+- Dòng thứ hai ghi **N** số nguyên **a₁, a₂, …, a_N (|aᵢ| ≤ 10⁹)**
 
-**DAYDEN (2025):** đếm số lệnh X trong [P−K, P+K] bằng `upper_bound − lower_bound` → [lời giải](../phan-3-phan-dang-de/loi-giai/DAYDEN/DAYDEN.cpp).
-**TIMSO6 (2024):** sinh 511 số có chữ số tăng dần, mỗi truy vấn `upper_bound − 1` → [lời giải](../phan-3-phan-dang-de/loi-giai/TIMSO6/TIMSO6.cpp).
+**Output:** Ghi giá trị của phần tử thứ **K** trong dãy sau khi sắp xếp
 
-## 9.3. Tìm kiếm nhị phân trên ĐÁP ÁN ⭐
+**Giới hạn:**
+- 50% test có **N <= 1000**
+- 50% test không ràng buộc gì thêm
 
-Dấu hiệu: đề hỏi "**nhỏ nhất / lớn nhất** sao cho …" và có **tính đơn điệu**: nếu x thỏa thì mọi x' > x (hoặc < x) cũng thỏa. Khi đó chỉ cần viết `check(x)`.
+**Ví dụ:**
 
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
-// Mẫu: tìm x NHỎ NHẤT trong [lo, hi] mà check(x) đúng (check đơn điệu: sai...sai đúng...đúng)
-bool check(long long x) { return x * x >= 1000000007LL; }
-int main() {
-    long long lo = 0, hi = 2000000000LL;
-    while (lo < hi) {
-        long long mid = lo + (hi - lo) / 2;
-        if (check(mid)) hi = mid; else lo = mid + 1;
-    }
-    cout << lo << "\n";   // 31623
-    // Tìm x LỚN NHẤT mà check(x) đúng (đúng...đúng sai...sai): mid = lo + (hi - lo + 1) / 2;
-    //   if (check(mid)) lo = mid; else hi = mid - 1;
-}
-```
-
-| Bài | Đáp án được chặt | check(x) |
+| Input | Output | Giải thích |
 |---|---|---|
-| TROCHOI2 (2024) | độ dài khung k | mọi đoạn dài k có tổng ≥ m (tiền tố) |
-| TPS (2023) | bán kính R | tham lam phủ vòng tròn bằng ≤ K trạm |
-| HVCON (2019) | giá trị v | có hình vuông k×k toàn ô ≥ v (tiền tố 2D) |
-| XEPHINH (cẩm nang) | số tầng | đủ hình để xếp |
+| 11 4<br>6 -2 3 -1 4 -1 3 -1 0 5 4 | -1 | Dãy sau khi sắp xếp<br>-2 -1 -1 <u>**-1**</u> 0 3 3 4 4 5 6 |
 
-## 9.4. Tham lam (greedy)
+**Giải**
 
-Tham lam = mỗi bước chọn phương án "tốt nhất hiện tại". **Phải chứng minh** (ít nhất bằng lập luận đổi chỗ) hoặc đối chiếu với vét cạn trên test nhỏ.
+video sorttang c https://youtu.be/5p9dPB0sB68
 
-| Bài | Chiến lược tham lam |
+Dùng hàm **sort(a + 1, a + 1 + n)** để sắp xếp dãy **a₁, a₂, …, a_N** tăng dần.
+Dùng hàm **sort(a + 0, a + 0 + n)** để sắp xếp dãy **a₀, a₂, …, a_N₋₁** tăng dần.
+
+**code c++**
+
+```cpp
+int a[1000005];
+…
+cin>>n>>k;
+for(int i = 1; i <= n; i++)
+     cin>>a[i];
+sort(a + 1, a + 1 + n);
+cout<<a[k];
+```
+
+## 2. Sort giảm
+
+> **Công dụng**: giúp sắp xếp 1 dãy phần tử (số, xâu) theo thứ tự giảm dần.
+> **Tốc độ**: Nlog(N), sắp xếp được dãy 10⁶ phần tử
+> **Ý tưởng**: dùng lệnh sort trong C++
+
+### Bài 46. SORTGIAM – Sắp xếp giảm
+
+Cho 1 dãy **N** số nguyên **a₁, a₂, …, a_N** và số nguyên dương **K.**
+
+Yêu cầu: **Sắp xếp dãy số giảm dần (phần tử sau ≤ phần tử trước) và cho biết giá trị phần tử thứ K của dãy**
+
+**Input**
+- Dòng đầu ghi 2 số nguyên dương n và k (n ≤ 10⁶; 1 ≤ K ≤ N)
+- Dòng thứ hai ghi n số nguyên a1, a2, …, an (|aᵢ| ≤ 10⁹)
+
+**Output:** Ghi giá trị của phần tử thứ K trong dãy sau khi sắp xếp
+
+**Giới hạn:**
+- 75% test có n ≤ 10³
+- 25% test có n ≤ 10⁶.
+
+**Ví dụ:**
+
+| Input | Output | Giải thích |
+|---|---|---|
+| 11 4<br>6 -2 3 -1 4 -1 3 -1 0 5 4 | 4 | Dãy sau khi sắp xếp<br>6 5 4 <u>**4**</u> 3 3 0 -1 -1 -1 -2 |
+
+**giải**
+
+video sortgiam c https://youtu.be/J3xxfKJH8D0
+
+sub 1
+dùng thuật toán nổi bọt, bubble sort
+
+sub 2
+dùng thuật toán quicksort
+dùng hàm sort(), kết hợp với hàm tiêu chí sắp xếp
+
+**code c++**
+
+```cpp
+bool cmp(long long x, long long y){
+     if(x > y) return true;
+     return false;
+}
+
+int main(){
+     cin>>n>>k;
+     for(int i = 1; ≤ n; i++)
+          cin>>a[i];
+     sort(a + 1, a + 1 + n, cmp);
+     cout<<a[k];
+}
+```
+
+## 3. Sort theo khóa
+
+### Bài 47. CHON – Chọn đội tuyển
+
+Trường THPT XYZ cần chọn 3 học sinh để lập đội tuyển tham dự kỳ thi Tin học trẻ tỉnh Đồng Nai năm 2013. Cho một danh sách gồm **n** học sinh, mỗi học sinh có các thông tin sau:
+- Số thứ tự.
+- Họ tên: là một xâu kí tự độ dài không quá **30**.
+- Điểm toán, điểm tin: là số nguyên trong đoạn từ **0** đến **10.**
+
+Các học sinh được đánh giá theo các tiêu chí như sau:
+- Chọn các học sinh có tổng (điểm toán + điểm tin) cao nhất.
+- Nếu có nhiều học sinh có tổng (điểm toán + điểm tin) bằng nhau, thì chọn học sinh có điểm tin cao hơn.
+- Nếu có nhiều học sinh có tổng (điểm toán + điểm tin) bằng nhau và có điểm tin bằng nhau, thì chọn học sinh có số thứ tự nhỏ hơn.
+
+**Yêu cầu**: Hãy chọn ra 3 học sinh giỏi nhất, giỏi nhì, giỏi ba trong **n** học sinh để lập đội tuyển.
+
+**Input**:
+- Dòng đầu tiên là số **n (3 ≤ n ≤ 10⁶).**
+- N nhóm dòng sau là thông tin của n học sinh theo số thứ tự từ 1 đến n. Thông tin mỗi học sinh ghi trên 2 dòng
+  - Dòng 1: họ tên
+  - Dòng 2: điểm toán và điểm tin cách nhau một khoảng trắng.
+
+**Output**: ghi thông tin 3 học sinh được chọn theo thứ tự giỏi nhất, giỏi nhì, giỏi ba. Mỗi thông tin của học sinh được mô tả trên 2 dòng:
+- Dòng 1: số thứ tự của học sinh đó
+- Dòng 2: họ tên của học sinh đó.
+
+**Ví dụ:**
+
+| Input | Output | Giải thích |
+|---|---|---|
+| 4<br>Nguyen Van A<br>6 7<br>Tran Thi B<br>5 8<br>Lam Tam C<br>5 9<br>Trieu D<br>6 7 | 3<br>Lam Tam C<br>2<br>Tran Thi B<br>1<br>Nguyen Van A | học sinh Lam Tam C (có số thứ tự là 3) có tổng (điểm Toán + điểm Tin) = 14 cao nhất trong các học sinh nên là học sinh giỏi nhất. 3 học sinh còn lại đều có tổng (điểm Toán + điểm Tin) = 13, nhưng học sinh Trần Thị B (số thứ tự 2) có điểm Tin = 8 cao nhất nên là học sinh giỏi thứ nhì, hai học sinh còn lại có cùng điểm Tin = 7, ta chọn học sinh Nguyen Van A vì có số thứ tự bằng 1 nhỏ hơn số thự tự của học sinh Trieu D (có số thứ tự bằng 4) |
+
+**giải c++**
+
+Cách 1 https://youtu.be/muIQl0nzjG8
+Cách 2 https://youtu.be/Ff4KxrtSBv0
+
+**Kiểu dữ liệu Struct (cấu trúc)**: dùng để lưu giá trị của đối tượng có nhiều thông tin.
+
+Xây dựng kiểu dữ liệu tên **hs** để lưu dữ liệu của học sinh
+
+```cpp
+struct hs{
+    string ht;
+    int to,ti,stt;
+};
+```
+
+![biến hs x](hinh/chon-struct.png)
+
+```cpp
+hs a[1000005];
+
+void nhap(){
+    cin >> n;
+    string s;
+    getline(cin,s); // xuong dong
+    for(int i=1; i<=n; i++){
+        getline(cin,a[i].ht);
+        cin >> a[i].to >> a[i].ti;
+        a[i].stt=i;
+        getline(cin,s); // xuong dong
+    }
+}
+```
+
+**Thuật toán 1**: sort các học sinh theo độ ưu tiên (tốt) giảm dần, lấy 3 học sinh đầu tiên.
+
+\* Không thể ghi a[j] < a[j+1]
+
+Xây dựng hàm để so sánh 2 học sinh, học sinh ***x*** lớn hơn học sinh ***y*** tức là ưu tiên chọn x hơn.
+
+```cpp
+bool ss(hs x, hs y){
+    if((x.to+x.ti)>(y.to+y.ti)) return true;
+    if((x.to+x.ti)<(y.to+y.ti)) return false;
+    if(x.ti>y.ti) return true;
+    if(x.ti<y.ti) return false;
+    if(x.stt<y.stt) return true;
+    if(x.stt>y.stt) return false;
+    return true;
+}
+```
+
+**code c mẫu, xài hàm**
+
+```cpp
+#include <bits/stdc++.h>
+#define MAX 1000006
+using namespace std;
+
+struct hs
+{
+    string ht;
+    int to,ti,stt;
+};
+
+hs a[MAX];
+int n;
+void nhap()
+{
+    cin >> n;
+    string s;
+    getline(cin,s);
+    for(int i=1; i<=n; i++)
+    {
+        getline(cin,a[i].ht);
+        cin >> a[i].to >> a[i].ti;
+        a[i].stt=i;
+        getline(cin,s);
+    }
+}
+bool ss(hs x, hs y)
+{
+    if((x.to+x.ti)>(y.to+y.ti)) return true;
+    if((x.to+x.ti)<(y.to+y.ti)) return false;
+    if(x.ti>y.ti) return true;
+    if(x.ti<y.ti) return false;
+    if(x.stt<y.stt) return true;
+    if(x.stt>y.stt) return false;
+    return true;
+}
+void giai ()
+{
+    sort(a+1,a+1+n,ss);
+    cout<<a[1].stt<<endl; cout<<a[1].ht<<endl;
+    cout<<a[2].stt<<endl; cout<<a[2].ht<<endl;
+    cout<<a[3].stt<<endl; cout<<a[3].ht<<endl;
+}
+int main ()
+{
+    ios_base::sync_with_stdio(false);cin.tie(0);cout.tie(0);
+    freopen("CHON.inp","r",stdin);
+    freopen("CHON.out","w",stdout);
+    nhap();
+    giai();
+}
+```
+
+## 4. Tìm kiếm nhị phân trên dãy phần tử đã sắp xếp
+
+> **Công dụng**: tìm nhanh phần tử trong 1 dãy đã sắp xếp thỏa điều kiện nào đó.
+> **Chi phí**: log(N)
+
+### Bài 48. XUATHIEN – Xuất hiện
+
+Cho dãy **a** có **m** số nguyên **a₁, a₂, …, aₘ**. Dãy **b** có **n** số nguyên **b₁, b₂, …, bₙ**. Cho biết có bao nhiêu phần tử trong dãy **a** có xuất hiện trong dãy **b**.
+
+**Input**
+- Dòng đầu gồm 2 số **m, n (0 < m, n ≤ 10⁵)**
+- **m** dòng tiếp theo, dòng thứ **i** là số nguyên **aᵢ (|aᵢ| ≤ 10⁹)**
+- **n** dòng tiếp theo, dòng thứ **i** là số nguyên **bᵢ (|bᵢ| ≤ 10⁹; b₁ ≤ b₂ ≤ ... ≤ bₙ)**
+
+**Output**: Số lượng phần tử trong dãy **a** xuất hiện trong **b.**
+
+**Giới hạn**: 75% test có **m, n ≤ 10³.**
+
+**Ví dụ:**
+
+| Input | Output | Giải thích |
+|---|---|---|
+| 3 5<br>1<br>2<br>3<br>1<br>3<br>3<br>4<br>5 | 2 | các số nguyên 1, 3 của dãy a có xuất hiện trong dãy b. |
+
+**Giải sort, bs**
+
+https://www.youtube.com/watch?v=DAlcjsT5F1E (phút 16 trở đi)
+
+sub 1: (tìm kiếm tuần tự)
+lấy từng phần tử a[i] trong dãy a,
+&nbsp;&nbsp;&nbsp;&nbsp;dùng tìm kiếm tuần tự để kiểm tra có xuất hiện trong b hay không?
+
+```cpp
+for(int i = 1; i ≤ m; i++)
+     d = 0;
+     for(int j = 1;j ≤ n; j++)
+          if(b[j] == a[i]) d++;
+     if(d > 0) res++;
+```
+
+<u>**sub 2: (tìm kiếm nhị phân)**</u>
+
+<u>**Thuật toán**</u>
+
+Sort b[] không giảm.
+Duyệt a[], thực hiện tìm kiếm nhị phân từng phần tử a[i] trên mảng b[]
+
+<u>**Cài đặt**</u>
+
+![mảng b đã sắp xếp](hinh/xuathien-bs.png)
+
+a[i] = 5
+
+Ta viết hàm ***search(x)*** để tìm trên b[] có phần tử nào bằng x không?
+
+| Pascal | C++ |
 |---|---|
-| SIEUTHI (2017) | sắp giảm, gom từng nhóm k món, món thứ k mỗi nhóm miễn phí |
-| CHIANHOM (2015) | sắp tăng, mở nhóm tại số nhỏ nhất chưa có nhóm, nhét mọi số ≤ số đó + h |
-| TROCHOI1 (2024) | cố định kỹ năng "cày", chọn các kỹ năng khác có s+e lớn nhất |
-| CX (2019) | lấy ký tự lớn nhất còn chung ở cả hai phần còn lại, ở vị trí sớm nhất |
-| VNI (2022) | mua mỗi ngày nếu sau đó có giá cao hơn, bán vào ngày giá cao nhất |
-| TONGCS1 (2020) | dùng nhiều chữ số 9 nhất |
+| <pre>function search(x:longint):boolean;<br>   l:=1;r:=n;<br>   while l<=r do<br>     m:=(l+r) div 2;<br>     if b[m]=x then exit(true);<br>     if b[m] < x then l=m+1<br>     else r=m-1;<br>   exit(false);</pre> | <pre>bool search(int x)<br>   l=1;r=n;<br>   while(l<=r)<br>     m=(l+r)/2;<br>     if(b[m]==x) return true;<br>     if(b[m]<x) l=m+1;<br>     else r=m-1;<br>   return false;</pre> |
 
-**Lập luận đổi chỗ (SIEUTHI):** giả sử một nhóm miễn phí món giá x nhưng có món y > x ở nhóm "sau" (rẻ hơn) bị trả tiền… đổi chỗ x, y không làm tăng tiền ⇒ có phương án tối ưu dạng "sắp giảm rồi chia nhóm liên tiếp".
+**code c mẫu, ko đệ qui**
 
----
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int m,n,d=0;
+int a[100001],b[100001];
 
-## Bài tập
-1. **SORTTANG / SORTGIAM / CHON** – luyện `sort` và hàm so sánh.
-2. **XUATHIEN** – Q truy vấn số lần xuất hiện của x.
-3. **TROCHOI2 (2024)**, **TPS (2023)**, **HVCON (2019)** – chặt nhị phân đáp án.
-4. Cho n đoạn [l, r], chọn nhiều đoạn đôi một không giao nhau nhất. *(sort theo r, tham lam)*
+bool bs(int x){
+    int m;
+    int l=1,r=n;
+    while(l<=r){
+        m=(l+r)/2;
+        if(b[m]==x) return true;
+        if(b[m]<x){
+            l=m+1;
+        }
+        else r=m-1;
+    }
+    return false;
+}
+
+void nhap()
+{
+    cin>>m>>n;
+    for(int i=1;i<=m;i++)
+        cin>>a[i];
+    for(int i=1;i<=n;i++)
+        cin>>b[i];
+}
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(0);
+    cout.tie(0);
+
+    freopen("xuathien.inp","r",stdin);
+    freopen("xuathien.out","w",stdout);
+    nhap();
+    sort(b+1,b+1+n);
+    for(int i=1;i<=m;i++)
+    {
+        if(bs(a[i])==true) d++;
+    }
+    cout<<d;
+}
+```
+
+**Giải 2, dùng lệnh lower_bound, upper_bound**
+
+lower_bound(a+1,a+n, x) - a → chỉ số của phần tử nhỏ nhất ≥ x
+upper_bound(a+1,a+n, x) – a → chỉ số của phần tử nhỏ nhất > x
+
+**code c mẫu,**
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int m,n,d=0;
+int a[100001],b[100001];
+
+void nhap(){
+    cin>>m>>n;
+    for(int i=1;i<=m;i++)
+        cin>>a[i];
+    for(int i=1;i<=n;i++)
+        cin>>b[i];
+}
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(0);
+    cout.tie(0);
+
+    freopen("xuathien.inp","r",stdin);
+    freopen("xuathien.out","w",stdout);
+    nhap();
+    sort(b+1,b+1+n);
+    for(int i=1;i<=m;i++){
+          j=lower_bound(b+1,b+n,a[i]) - b;
+          if(b[j]==a[i]) d++;
+    }
+    cout<<d;
+}
+```
+
+> *Ghi chú khi chép lại:* bản gốc chưa khai báo biến `j` (cần `int j = ...`); ngoài ra nên dùng `b+1+n` để tìm trên cả mảng.

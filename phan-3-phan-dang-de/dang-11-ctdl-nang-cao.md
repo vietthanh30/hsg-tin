@@ -1,7 +1,7 @@
 # Dạng 11. Bài khó – cấu trúc dữ liệu nâng cao (3 bài)
 
 **Vị trí:** bài 4–5, dành để phân loại giải Nhất. **Chiến thuật:** đa số học sinh nên **lấy chắc subtask** (30–50%) bằng vét cạn/công thức, chỉ làm trọn khi đã xong các bài khác.
-**Lý thuyết:** [Chương 15](../phan-2-thuat-toan/15-ctdl-nang-cao.md), [Chương 12](../phan-2-thuat-toan/12-chia-de-tri-luy-thua-nhanh.md).
+**Lý thuyết:** [Chương 14](../phan-2-thuat-toan/14-ctdl-nang-cao.md), [Chương 11 – mục 3](../phan-2-thuat-toan/11-vet-can-quay-lui.md).
 
 ---
 

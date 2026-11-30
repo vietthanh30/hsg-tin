@@ -1,76 +1,111 @@
-# Chương 8. Toán tổ hợp
+# VIII. TOÁN TỔ HỢP
 
-*(Cẩm nang: EVENPAIR. Bộ đề: EVENPAIR 2022, CAPSO1, CAPSO2)*
+> Bản gốc: [thuat_toan_NQV.pdf – trang 68](thuat_toan_NQV.pdf#page=71)
 
-## 8.1. Quy tắc cộng, quy tắc nhân, đếm phần bù
+## 1. Quy tắc cộng, nhân, tổ hợp,
 
-- **Cộng:** việc làm theo phương án A **hoặc** B (rời nhau) → |A| + |B|.
-- **Nhân:** việc gồm bước 1 **rồi** bước 2 → |A| · |B|.
-- **Phần bù:** đếm "không thỏa" dễ hơn → Tổng − (không thỏa).
+video toán tổ hợp https://youtu.be/txKZuXgKcRY
 
-**EVENPAIR (THT 2022):** số cặp 1 ≤ A ≤ B ≤ N với A·B chẵn. Tổng số cặp N(N+1)/2, trừ cặp cả hai lẻ: o(o+1)/2 với o = ⌈N/2⌉ → [lời giải](../phan-3-phan-dang-de/loi-giai/EVENPAIR/EVENPAIR.cpp).
+Một lớp có A bạn nam, B bạn nữ. Yêu cầu đếm số cách:
 
-## 8.2. Hoán vị, chỉnh hợp, tổ hợp
+a. Chọn 1 bạn để đi thi
+có 2 trường hợp:
++ chọn bạn nam: A cách
++ chọn bạn nữ: B cách
+**Quy tắc cộng**: tổng cộng có A + B cách chọn 1 bạn đi thi.
 
-| Khái niệm | Công thức | Ý nghĩa |
+b. Chọn 2 bạn gồm 1 nam, 1 nữ để đi thi
+An, Bình, Công &nbsp;&nbsp;&nbsp;&nbsp; Lan, Mai
+**Quy tắc nhân:**
+1 công việc chia thành 2 giai đoạn, giai đoạn 1 có A cách thực hiện, giai đoạn 2 có B cách. Thì để hoàn thành công việc sẽ có A \* B cách
+
+c. Chọn 3 bạn nam để đi thi.
+An, Bình, Công, Dũng, Tài
+**Tổ hợp**: số cách chọn ra m phần tử trong 1 tập gồm n phần tử là C(m, n) = n! / (m! \* (n – m)!)
+C(3, 5) = 5! / (3! \* (5 – 3)!) = (4 \* 5) / (1 \* 2) = 10 (cách)
+
+### Bài 44. EVENPAIR – Cặp số chẵn
+
+Cho một số nguyên dương **N**. Hãy đếm xem có bao nhiêu bộ số **(A, B)** thỏa mãn điều kiện sau:
+- **1 ≤ A ≤ B ≤ N;**
+- **A x B** là số chẵn
+
+**Input:** gồm một dòng chứa một số nguyên dương **N (N ≤ 10⁹)**
+
+**Output:** gồm một dòng chứa một số nguyên duy nhất là số bộ số thỏa mãn.
+
+**Ràng buộc**:
+- 60% test có **N ≤ 10³**;
+- 20% test có **N ≤ 10⁶**;
+- 20% test không có ràng buộc gì thêm.
+
+**Ví dụ:**
+
+| Input | Output | Giải thích |
 |---|---|---|
-| Hoán vị | n! | xếp n phần tử |
-| Chỉnh hợp | A(n,k) = n!/(n−k)! | chọn k phần tử **có thứ tự** |
-| Tổ hợp | C(n,k) = n!/(k!(n−k)!) | chọn k phần tử **không thứ tự** |
-| Cặp không thứ tự | C(n,2) = n(n−1)/2 | số cặp i < j |
+| 5 | 9 | Các bộ số thỏa mãn:<br>(1, 2); (1, 4); (2, 2); (2, 3); (2, 4); (2, 5); (3, 4); (4, 4); (4, 5) |
 
-## 8.3. Tính C(n, k)
+**Giải, tổ hợp**
 
-**Tam giác Pascal** (n ≤ 5000, có thể lấy mod): C(n,k) = C(n−1,k−1) + C(n−1,k).
+https://youtu.be/iquD787cj8Y
+
+Từ 1 đến N có
+x = N/2 số chẵn
+y = N - x số lẻ
+a\*b là số chẵn có 2 trường hợp
+
+**TH1: a và b cùng chẵn,**
+&nbsp;&nbsp;&nbsp;&nbsp;+ a < b: ta lấy 2 trong x số chẵn,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;số cặp = tổ hợp chập 2 của x = x! / (2!(x−2)!) = x(x−1)/2
+&nbsp;&nbsp;&nbsp;&nbsp;+ a = b: ta có thêm x cặp.
+tổng là u = x\*(x – 1)/2 + x
+
+**TH2: 1 số chẵn, 1 số lẻ.**
+Lấy 1 số chẵn trong x số, 1 số lẻ trong y số.
+Tổng cộng có v = x\*y cặp.
+
+Kết quả là tổng 2 trường hợp u + v.
+
+**Code C++ mẫu**
 
 ```cpp
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
-const long long MOD = 1000000007;
-long long C[1001][1001];
-int main() {
-    for (int n = 0; n <= 1000; n++) {
-        C[n][0] = 1;
-        for (int k = 1; k <= n; k++) C[n][k] = (C[n - 1][k - 1] + C[n - 1][k]) % MOD;
+#define ll long long
+
+void fre() {
+    if(fopen("DOWRY.inp", "r")) {
+    //    freopen("DOWRY.inp", "r", stdin);
+      //  freopen("DOWRY.out", "w", stdout);
     }
-    cout << C[10][3] << " " << C[1000][500] << "\n";   // 120 ...
+    ios_base::sync_with_stdio(false);
+    cin.tie(0);
+    cout.tie(0);
+}
+
+ll n,a,b,x,y;
+
+main() {
+    fre();
+    cin>>n;
+    ll x = n/2;
+    ll y = n - x;
+    ll u = (x*(x-1))/2 + x;
+    ll v = x*y;
+    cout<<(u + v);//<<x<<" "<<y;
 }
 ```
 
-**Giai thừa + nghịch đảo** (n ≤ 10^6, mod nguyên tố): C(n,k) = n! · inv(k!) · inv((n−k)!).
+> *Ghi chú khi chép lại:* bản gốc viết `main()` không có kiểu trả về; chuẩn C++ phải là `int main()`.
 
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
-const long long MOD = 1000000007;
-const int N = 1000000;
-long long f[N + 1], inv_f[N + 1];
-long long power(long long a, long long b) {
-    long long r = 1; a %= MOD;
-    for (; b; b >>= 1, a = a * a % MOD) if (b & 1) r = r * a % MOD;
-    return r;
-}
-long long C(int n, int k) { return (k < 0 || k > n) ? 0 : f[n] * inv_f[k] % MOD * inv_f[n - k] % MOD; }
-int main() {
-    f[0] = 1;
-    for (int i = 1; i <= N; i++) f[i] = f[i - 1] * i % MOD;
-    inv_f[N] = power(f[N], MOD - 2);
-    for (int i = N; i > 0; i--) inv_f[i - 1] = inv_f[i] * i % MOD;
-    cout << C(10, 3) << "\n";
-}
-```
+## 2. chỉnh hợp, hoán vị
 
-## 8.4. Đếm cặp theo tần suất
+d. Chọn 3 bạn nam đi thi, trong đó 1 bạn làm trưởng nhóm, 1 bạn phó nhóm, 1 bạn thành viên
+An, Bình, Công, Dũng, Tài
+(An, Bình, Công) khác cách (Công, Bình, An)
+**Chỉnh hợp**: chọn m phần tử từ 1 tập gồm n phần tử, có xét thứ tự n! / (n – m)!
+= 5! / (5 – 3)! = 3 \* 4 \* 5 = 60 (cách)
 
-Số cặp (i < j) có a_i = a_j: với mỗi giá trị xuất hiện c lần cộng c(c−1)/2. Số cặp có tổng chẵn: chọn 2 chẵn + chọn 2 lẻ.
-
-## 8.5. Bao hàm – loại trừ
-Xem Chương 3, mục 3.4.
-
----
-
-## Bài tập
-1. **EVENPAIR** (THT 2022). Làm thêm biến thể: A·B chia hết cho 3.
-2. Đếm số cặp (i < j) có a_i + a_j chia hết cho k (n ≤ 10^5) – đếm theo số dư.
-3. Đếm số tam giác tạo từ n điểm trên đường tròn: C(n, 3).
-4. Đếm số đường đi từ (0,0) đến (m,n) chỉ đi phải/xuống: C(m+n, m).
+e. Chọn hết cả A bạn đi thi, mỗi bạn làm 1 nhiệm vụ khác nhau
+**Hoán vị:** số cách xếp thứ tự của n phần tử là n!
+5! = 120 (cách)

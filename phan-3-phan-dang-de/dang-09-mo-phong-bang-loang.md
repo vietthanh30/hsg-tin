@@ -2,7 +2,7 @@
 
 **Vị trí:** bài 3–4. **Dấu hiệu:** mô tả một trò chơi/quy trình từng bước; bảng 2 chiều với vùng, dãy liền nhau.
 **Kỹ thuật:** mô phỏng trực tiếp (subtask) → mô phỏng "thông minh" (chỉ lưu thứ cần thiết); BFS loang.
-**Lý thuyết:** [Chương 14](../phan-2-thuat-toan/14-loang-bfs-dfs.md), [Phần 1 – Bài 4](../phan-1-kien-thuc/04-mang-vector-struct.md).
+**Lý thuyết:** [Chương 13](../phan-2-thuat-toan/13-loang.md), [Phần 1 – Bài 4](../phan-1-kien-thuc/04-mang-vector-struct.md).
 
 ---
 
