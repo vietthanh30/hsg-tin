@@ -3,6 +3,7 @@
 Phân tích **65 bài** (đánh số 1–66, bài 36 trống) trong *Bộ đề thi HSG môn Tin học cấp THCS thành phố Hà Nội*, gồm: đề HSG lớp 9 TP Hà Nội 2015 → 2025, đề tuyển sinh 10 chuyên Tin ĐHSP 2024, đề Tin học trẻ bảng B (2021, 2022), đề HSG quận Cầu Giấy 2020.
 
 - 📋 [Danh sách 66 bài – tra cứu nhanh](danh-sach-bai.md)
+- 📄 Đề gốc đầy đủ từng bài: bấm **"Xem đề đầy đủ"** dưới mỗi bài trong các file dạng (ảnh trong [`de-goc/`](de-goc/))
 - 💻 [Lời giải C++ đã kiểm thử](loi-giai/) (41 bài; chạy `./scripts/test.sh` ở thư mục gốc)
 
 ## 1. Thống kê theo dạng
@@ -56,4 +57,4 @@ Phân tích **65 bài** (đánh số 1–66, bài 36 trống) trong *Bộ đề 
 
 **Mỗi bài trong bộ đề:** (1) tự làm 30–60 phút, ghi rõ dạng & subtask; (2) đọc "hướng giải" trong file dạng; (3) code lại; (4) so với lời giải mẫu và chạy `./scripts/test.sh TEN_BAI`; (5) viết `brute.cpp` và đối chiếu (stress test).
 
-> **Lưu ý bản quyền:** project chỉ tóm tắt đề bằng lời của mình; đề gốc đầy đủ xem trong tài liệu PDF của chuyentin.pro.
+> **Lưu ý bản quyền:** ảnh đề trong `de-goc/` được trích từ tài liệu PDF của chuyentin.pro bằng `scripts/trich_de.py`, chỉ dùng cho học tập cá nhân. **Không công khai repo** khi còn chứa thư mục này.

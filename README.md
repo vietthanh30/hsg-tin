@@ -17,11 +17,13 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 ├── phan-3-phan-dang-de/
 │   ├── README.md              thống kê dạng, bản đồ vị trí bài theo năm, chiến lược
 │   ├── danh-sach-bai.md       bảng tra 66 bài
-│   ├── dang-01 … dang-11      từng dạng: dấu hiệu, kỹ thuật, hướng giải từng bài
+│   ├── dang-01 … dang-11      từng dạng: đề đầy đủ (ảnh), dấu hiệu, kỹ thuật, hướng giải
+│   ├── de-goc/<MA_BAI>.png    ảnh đề gốc trích từ PDF
 │   └── loi-giai/<MA_BAI>/     <MA_BAI>.cpp + tests/*.inp, *.out
 └── scripts/
     ├── test.sh                biên dịch và chấm các lời giải
     ├── check_md_code.sh       kiểm tra mọi code mẫu trong tài liệu biên dịch được
+    ├── trich_de.py            trích ảnh đề từng bài từ file PDF bộ đề
     └── include/bits/stdc++.h  (chỉ để chạy trên macOS; Windows/MinGW đã có sẵn)
 ```
 
@@ -31,6 +33,13 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 make test                 # chấm tất cả lời giải  (hoặc ./scripts/test.sh)
 make test BAI=DAYDEN      # chấm một bài
 make docs                 # kiểm tra code mẫu trong các file .md
+```
+
+Trích lại ảnh đề (ví dụ khi có bản PDF mới):
+
+```bash
+pip install pymupdf
+python3 scripts/trich_de.py "Bo de Ha Noi debai.pdf" phan-3-phan-dang-de/de-goc
 ```
 
 Mỗi lời giải đọc từ bàn phím, **hoặc** từ file `MA_BAI.INP` nếu file đó tồn tại (ghi ra `MA_BAI.OUT`) — đúng thể thức phòng thi.
@@ -52,4 +61,4 @@ Ngoài test ví dụ của đề, các lời giải khó (MUAHANG, TROCHOI1, TRO
 
 ## Nguồn tham khảo
 - *Cẩm nang thuật toán* (Google Docs) – dàn ý Phần 2.
-- *Bộ đề thi HSG môn Tin học cấp THCS thành phố Hà Nội* – chuyentin.pro – nguồn đề Phần 3 (project chỉ tóm tắt đề, xem đề gốc trong tài liệu).
+- *Bộ đề thi HSG môn Tin học cấp THCS thành phố Hà Nội* – chuyentin.pro – nguồn đề Phần 3 (ảnh đề trong `de-goc/` chỉ dùng học tập cá nhân, giữ repo ở chế độ private).
