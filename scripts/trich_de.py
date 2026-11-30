@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pymupdf
 
-TOP, BOTTOM = 55, 738            # vùng nội dung (bỏ header "chuyentin.pro" và footer số trang)
+TOP, BOTTOM = 55, 735            # vùng nội dung (bỏ header "chuyentin.pro" và footer số trang)
 FIRST_PAGE = 5                   # bỏ trang bìa + mục lục (đánh số từ 0)
 ZOOM = 2.0                       # độ phân giải ảnh (2 = ~144 dpi)
 MARGIN = 4
@@ -43,6 +43,26 @@ def lines_of(page):
     return [(y0, " ".join(t for _, t in sorted(parts))) for y0, _, parts in rows]
 
 
+def content_box(page, top, bottom):
+    """(y nhỏ nhất, y lớn nhất) của chữ, ảnh, nét vẽ nằm trong [top, bottom];
+    bỏ qua các đường kẻ ngang hết khổ trang của header/footer."""
+    ys = []
+    for b in page.get_text("dict")["blocks"]:
+        for ln in b.get("lines", []):
+            if "".join(s["text"] for s in ln["spans"]).strip():
+                ys.append(ln["bbox"])
+    ys += [im["bbox"] for im in page.get_image_info()]
+    for dr in page.get_drawings():
+        r = dr["rect"]
+        if r.width > 400 and r.height < 4 and (r.y1 < TOP + 3 or r.y0 > BOTTOM - 6):
+            continue                                   # đường kẻ header/footer
+        ys.append(r)
+    ys = [(r[1], r[3]) for r in ys if r[3] > top + 1 and r[1] < bottom - 1]
+    if not ys:
+        return None
+    return max(top, min(a for a, _ in ys)), min(bottom, max(b for _, b in ys))
+
+
 def main(pdf_path, out_dir):
     doc = pymupdf.open(pdf_path)
     out = Path(out_dir)
@@ -66,11 +86,15 @@ def main(pdf_path, out_dir):
         end_p, end_y = marks[i + 1][0], marks[i + 1][1]
         # các đoạn cần cắt
         segs = []
-        p, top = pno, y - MARGIN
+        p, top = pno, y - 1.5             # sát tiêu đề: không lấy viền bảng của bài trước
         while True:
-            bottom = end_y - MARGIN if p == end_p else BOTTOM
-            if bottom - top > 8:
-                segs.append((p, pymupdf.Rect(0, top, doc[p].rect.width, bottom)))
+            bottom = end_y - 1.5 if p == end_p else BOTTOM   # sát tiêu đề bài sau
+            # thu hẹp đoạn về đúng phạm vi có nội dung (bỏ khoảng trắng, đường kẻ header/footer)
+            box = content_box(doc[p], top, bottom)
+            if box:
+                t = max(TOP + 1.5, top if p == pno else box[0] - MARGIN)   # không chạm đường kẻ header
+                b = min(bottom, box[1] + MARGIN)
+                segs.append((p, pymupdf.Rect(0, t, doc[p].rect.width, b)))
             if p == end_p:
                 break
             p, top = p + 1, TOP
