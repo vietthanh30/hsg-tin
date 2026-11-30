@@ -1,0 +1,170 @@
+# Bài 6. Thư viện STL – "vũ khí" của người thi C++
+
+Dùng STL đúng chỗ giúp code ngắn, ít lỗi, và đủ nhanh. Bảng tóm tắt:
+
+| Cấu trúc | Thao tác chính | Độ phức tạp | Bài trong bộ đề |
+|---|---|---|---|
+| `vector` | `push_back`, `[]`, `size` | O(1) | mọi bài |
+| `sort` | sắp xếp | O(n log n) | TL, SIEUTHI, CHIANHOM |
+| `lower_bound/upper_bound` | tìm kiếm nhị phân | O(log n) | DAYDEN, TIMSO6 |
+| `set` / `multiset` | thêm, xóa, tìm, phần tử nhỏ nhất | O(log n) | MM1, TICHNN |
+| `map` | đếm theo khóa bất kỳ | O(log n) | BONUS2, DCB |
+| `unordered_map` | như map, không sắp xếp | O(1) trung bình | ROBOT4 |
+| `queue` | BFS | O(1) | BANGSO1 |
+| `stack` | ngoặc, phần tử gần nhất | O(1) | |
+| `deque` | min/max trên cửa sổ trượt | O(1) | |
+| `priority_queue` | lấy phần tử lớn nhất liên tục | O(log n) | |
+
+## 1. sort, reverse, unique, min/max
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    vector<int> a = {5, 1, 4, 1, 5, 9, 2};
+    sort(a.begin(), a.end());                          // 1 1 2 4 5 5 9
+    sort(a.begin(), a.end(), greater<int>());          // giảm dần
+    sort(a.begin(), a.end());
+    a.erase(unique(a.begin(), a.end()), a.end());      // bỏ trùng (sau khi sort): 1 2 4 5 9
+    cout << *max_element(a.begin(), a.end()) << " "
+         << accumulate(a.begin(), a.end(), 0LL) << " "
+         << max({3, 7, 2}) << "\n";
+}
+```
+
+## 2. lower_bound / upper_bound (mảng ĐÃ sắp xếp)
+
+- `lower_bound(x)` → phần tử đầu tiên **≥ x**
+- `upper_bound(x)` → phần tử đầu tiên **> x**
+- Số phần tử trong đoạn [L, R] = `upper_bound(R) - lower_bound(L)` (bài DAYDEN)
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    vector<int> a = {1, 3, 3, 5, 8};
+    int L = 2, R = 5;
+    cout << upper_bound(a.begin(), a.end(), R) - lower_bound(a.begin(), a.end(), L) << "\n";  // 3
+    // phần tử lớn nhất <= x:
+    int x = 4;
+    auto it = upper_bound(a.begin(), a.end(), x);
+    if (it != a.begin()) cout << *prev(it) << "\n";   // 3
+}
+```
+
+## 3. set và multiset
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    set<int> s = {5, 1, 3};
+    s.insert(3);                       // không thêm trùng
+    cout << s.size() << " " << *s.begin() << " " << *s.rbegin() << "\n";  // 3 1 5
+    cout << s.count(3) << "\n";        // 1
+    auto it = s.lower_bound(2);        // 3
+    cout << *it << "\n";
+    multiset<int> ms = {2, 2, 7};
+    ms.erase(ms.find(2));              // xóa MỘT phần tử 2 (ms.erase(2) xóa tất cả)
+    cout << ms.size() << "\n";         // 2
+}
+```
+
+## 4. map – đếm tần suất
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    vector<long long> a = {1000000000000LL, 5, 5, -3, 5};
+    map<long long, int> cnt;
+    for (auto x : a) cnt[x]++;
+    for (auto [v, c] : cnt) cout << v << ":" << c << " ";   // duyệt theo khóa tăng dần
+    cout << "\n";
+}
+```
+
+## 5. queue, stack, deque, priority_queue
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    queue<int> q; q.push(1); q.push(2); cout << q.front(); q.pop();
+    stack<int> st; st.push(1); st.push(2); cout << st.top(); st.pop();
+    deque<int> dq; dq.push_back(1); dq.push_front(0); cout << dq.front() << dq.back();
+    priority_queue<int> pq; pq.push(3); pq.push(9); cout << pq.top();               // 9 (lớn nhất)
+    priority_queue<int, vector<int>, greater<int>> mn; mn.push(3); mn.push(9); cout << mn.top();  // 3
+    cout << "\n";
+}
+```
+
+## 6. next_permutation – sinh hoán vị
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    vector<int> p = {1, 2, 3};          // phải sort trước để sinh đủ
+    do {
+        for (int x : p) cout << x;
+        cout << " ";
+    } while (next_permutation(p.begin(), p.end()));   // 123 132 213 231 312 321
+    cout << "\n";
+}
+```
+
+---
+
+## Bài tập
+
+**6.1. (CHUDE – HSG 2020)** Đếm số giá trị khác nhau trong dãy n ≤ 10^6 số (làm 2 cách: `sort+unique` và mảng đánh dấu).
+
+**6.2. (TAMBIA – HSG 2018)** Bảng m×n số, lật một số thì mọi tấm cùng số bị lật. Được lật ≤ k lần, hỏi lật được nhiều nhất bao nhiêu tấm. *(đếm tần suất → sort giảm → cộng k giá trị đầu)*
+
+**6.3.** Cho n số và q truy vấn x: in số phần tử ≤ x.
+
+**6.4. (HONSO – THT 2022)** Cho 3 số nguyên, hoán vị thành hỗn số a b/c (c ≠ 0) lớn nhất. *(dùng `next_permutation`, so sánh phân số bằng nhân chéo với `__int128` hoặc `long double`)*
+
+<details><summary>Lời giải 6.2</summary>
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int m, n; long long k; cin >> m >> n >> k;
+    map<int, long long> cnt;
+    for (int i = 0; i < m * n; i++) { int x; cin >> x; cnt[x]++; }
+    vector<long long> f;
+    for (auto [v, c] : cnt) f.push_back(c);
+    sort(f.rbegin(), f.rend());
+    long long s = 0;
+    for (long long i = 0; i < (long long)f.size() && i < k; i++) s += f[i];
+    cout << s << "\n";
+}
+```
+</details>
+
+<details><summary>Lời giải 6.4</summary>
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    vector<long long> v(3); for (auto &x : v) cin >> x;
+    sort(v.begin(), v.end());
+    bool found = false; long long A = 0, B = 0, C = 1;
+    do {
+        long long a = v[0], b = v[1], c = v[2];
+        if (c == 0) continue;
+        // giá trị = (a*c + b)/c. Đưa mẫu về dương để so sánh nhân chéo.
+        __int128 num = (__int128)a * c + b, den = c;
+        if (den < 0) { num = -num; den = -den; }
+        __int128 bn = (__int128)A * C + B, bd = C;
+        if (bd < 0) { bn = -bn; bd = -bd; }
+        if (!found || num * bd > bn * den) { found = true; A = a; B = b; C = c; }
+    } while (next_permutation(v.begin(), v.end()));
+    if (!found) cout << -1 << "\n"; else cout << A << " " << B << " " << C << "\n";
+}
+```
+</details>

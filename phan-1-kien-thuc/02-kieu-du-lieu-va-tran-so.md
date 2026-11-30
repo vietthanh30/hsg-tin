@@ -1,0 +1,131 @@
+# Bài 2. Kiểu dữ liệu, phép toán và TRÀN SỐ
+
+Tràn số là nguyên nhân mất điểm số 1 của học sinh. Đề Hà Nội **gần như năm nào** cũng có bài 1 với dữ liệu tới 10^9 – 10^18.
+
+## 1. Bảng kiểu dữ liệu
+
+| Kiểu | Phạm vi | Khi nào dùng |
+|---|---|---|
+| `int` | ≈ ±2,1·10^9 | chỉ số mảng, số ≤ 10^9 **và** không nhân với nhau |
+| `long long` | ≈ ±9,2·10^18 | **mặc định** khi đề cho số ≥ 10^9 hoặc có phép nhân/tổng |
+| `unsigned long long` | 0 … 1,8·10^19 | hiếm, khi cần gấp đôi phạm vi |
+| `__int128` | ≈ ±1,7·10^38 | nhân hai số 10^18 (bài MAXPRO1). Không `cin/cout` trực tiếp được |
+| `double` | ~15 chữ số chính xác | số thực; **không** dùng cho số nguyên lớn |
+| `long double` | ~18 chữ số | `sqrtl`, so sánh phân số lớn |
+
+> **Quy tắc vàng:** đề có số ≥ 10^9, có tổng của nhiều số, hoặc có phép nhân → dùng `long long` cho **mọi** biến liên quan.
+
+## 2. Các bẫy tràn số
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int a = 1000000000, b = 1000000000;
+    long long x = a * b;               // SAI: a*b tính bằng int rồi mới gán -> tràn
+    long long y = 1LL * a * b;         // ĐÚNG
+    long long z = (long long)a * b;    // ĐÚNG
+    cout << x << " " << y << " " << z << "\n";
+
+    long long s = 0;
+    for (int i = 1; i <= 100000; i++) s += 1LL * i * i;  // i*i tới 1e10 -> cần 1LL
+    cout << s << "\n";
+}
+```
+
+**Kiểm tra nhanh trước khi nộp:** với giới hạn lớn nhất, kết quả lớn cỡ nào? Ví dụ bài CATHINH: M·N ≤ 10^18 < 9,2·10^18 → `long long` vừa đủ.
+
+## 3. Chia nguyên, chia lấy dư, làm tròn
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    long long a = 17, b = 5;
+    cout << a / b << " " << a % b << "\n";       // 3 2
+    cout << -17 / 5 << " " << -17 % 5 << "\n";   // -3 -2  (C++ làm tròn về 0!)
+
+    // Chia làm tròn lên với a, b > 0:
+    cout << (a + b - 1) / b << "\n";             // 4
+    // Số dư luôn không âm (khi a có thể âm):
+    long long m = 5, v = -17;
+    cout << ((v % m) + m) % m << "\n";           // 3
+}
+```
+
+## 4. Căn bậc hai chính xác cho số lớn
+
+`sqrt` trả về `double`, với số ~10^18 có thể lệch ±1. Luôn hiệu chỉnh:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+long long isqrt(long long x) {
+    long long r = sqrtl((long double)x);
+    while (r * r > x) r--;
+    while ((r + 1) * (r + 1) <= x) r++;
+    return r;
+}
+int main() {
+    cout << isqrt(999999999999999999LL) << "\n";  // 999999999
+}
+```
+
+## 5. So sánh số thực
+
+Không so sánh `==` với số thực. Dùng sai số: `fabs(a - b) < 1e-9`. Tốt nhất: **biến đổi về số nguyên** (nhân chéo phân số) như bài HONSO, DRB.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    // So sánh a/b và c/d (b, d > 0) mà không dùng số thực:
+    long long a = 1, b = 3, c = 2, d = 6;
+    if (a * d == c * b) cout << "bang nhau\n";
+}
+```
+
+## 6. Thao tác bit cơ bản
+
+| Biểu thức | Ý nghĩa |
+|---|---|
+| `x & 1` | x lẻ? |
+| `x >> 1`, `x << 1` | chia 2, nhân 2 |
+| `1 << k` | 2^k (dùng `1LL << k` khi k ≥ 31) |
+| `mask >> i & 1` | bit thứ i của mask (dùng để duyệt tập con — bài TIMSO6) |
+| `__builtin_popcount(x)` | số bit 1 |
+
+---
+
+## Bài tập
+
+**2.1. (kiểu HOAHOC)** Cho A, B ≤ 10^18. In `A/3 + B/2` (phần nguyên). Hỏi: có tràn không?
+
+**2.2. (kiểu EGGS)** Cho n ≤ 10^9 khay trứng, mỗi khay 12 quả. In số quả.
+
+**2.3.** Cho a, b ≤ 10^9. In `a·b mod 10^9+7`.
+
+**2.4.** Cho a, b, c (|·| ≤ 10^9). In phần nguyên của `(a + b + c) / 3` theo kiểu làm tròn xuống (kể cả khi âm).
+
+**2.5. (kiểu DRB)** Hai robot ở vị trí S1, S2 chạy cùng chiều với vận tốc V1, V2. In phần nguyên thời gian gặp nhau, hoặc -1.
+
+<details><summary>Lời giải 2.4 và 2.5</summary>
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+long long floorDiv(long long a, long long b) {   // b > 0
+    return a >= 0 ? a / b : -((-a + b - 1) / b);
+}
+int main() {
+    long long a, b, c; cin >> a >> b >> c;
+    cout << floorDiv(a + b + c, 3) << "\n";
+
+    long long s1, v1, s2, v2; cin >> s1 >> v1 >> s2 >> v2;
+    // robot sau đuổi kịp robot trước khi vận tốc lớn hơn
+    if (s1 < s2 && v1 > v2) cout << (s2 - s1) / (v1 - v2) << "\n";
+    else if (s2 < s1 && v2 > v1) cout << (s1 - s2) / (v2 - v1) << "\n";
+    else cout << -1 << "\n";
+}
+```
+</details>
