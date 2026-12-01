@@ -8,19 +8,17 @@ Phân tích **65 bài** (đánh số 1–66, bài 36 trống) trong *Bộ đề 
 
 ## 1. Thống kê theo dạng
 
-| Dạng | Số bài | Hay ở vị trí | Bài tiêu biểu |
-|---|---|---|---|
-| [1. Toán – công thức – đếm](dang-01-toan-cong-thuc.md) | 12 | **Bài 1** | CATHINH, HOAHOC, EVENPAIR, CAPSO2 |
-| [2. Số học](dang-02-so-hoc.md) | 10 | Bài 1–3 | TONGLN1, UOCCHUNG, TIMSO3, GROBOT |
-| [3. Xử lý xâu](dang-03-xau.md) | 7 | **Bài 2** | DNA, MM1, ARN, CX |
-| [7. Tiền tố – mảng hiệu – hậu tố](dang-07-tien-to-mang-hieu.md) | 8 | **Bài 3–4** | TL, VNI, DCB, ITABLE1 |
-| [4. Mảng đếm – map – set](dang-04-mang-dem-map.md) | 5 | Bài 2 | CHUDE, TANGQUA, BONUS2 |
-| [6. Tìm kiếm nhị phân](dang-06-tim-kiem-nhi-phan.md) | 5 | Bài 3–4 | DAYDEN, TROCHOI2, TPS, HVCON |
-| [8. Quy hoạch động](dang-08-quy-hoach-dong.md) | 5 | **Bài 4–5** | MUAHANG, ROBOT4, IMPPOS, MHKM |
-| [5. Sắp xếp – tham lam](dang-05-sap-xep-tham-lam.md) | 4 | Bài 2–3 | TROCHOI1, TICHNN, SIEUTHI |
-| [9. Mô phỏng – bảng – loang](dang-09-mo-phong-bang-loang.md) | 4 | Bài 3–4 | TROCHOI3, BANGSO1 |
-| [11. Bài khó – CTDL nâng cao](dang-11-ctdl-nang-cao.md) | 3 | **Bài 5** | DOANTOT, DD, HCN1 |
-| [10. Số lớn – tràn số](dang-10-so-lon-tran-so.md) | 2 | Bài 1 | MAXPRO1, KCSD |
+Chia theo **7 dạng của *Tập 2 – Đề thi HSG Tin Hà Nội theo dạng***; số bài `x.y` trong từng file trùng với số thứ tự trong Tập 2. Mỗi dạng có các nhóm nhỏ theo kỹ thuật (1a, 1b, …) và link tới chương lý thuyết tương ứng ở [Phần 2](../phan-2-thuat-toan/README.md).
+
+| Dạng | Số bài | Nhóm kỹ thuật | Hay ở vị trí | Bài tiêu biểu |
+|---|---|---|---|---|
+| [1. Bài cơ bản: công thức, điều kiện, mô phỏng](dang-01-co-ban.md) | 13 | công thức – đếm · lấy dư – tràn số · duyệt mảng đơn giản | **Bài 1** | CATHINH, HOAHOC, EVENPAIR, MAXPRO1 |
+| [2. Số học và chữ số](dang-02-so-hoc-chu-so.md) | 14 | chữ số – sinh số · ước – nguyên tố – sàng · đếm cặp – phương trình | Bài 1–2 | TONGLN1, UOCCHUNG, TIMSO3, GROBOT |
+| [3. Xử lí xâu](dang-03-xau.md) | 9 | | **Bài 2** | DNA, MM1, ARN, CX, XCLN |
+| [4. Đếm, cộng dồn, mảng hiệu, hai con trỏ](dang-04-dem-cong-don.md) | 11 | mảng đếm – map · cộng dồn – mảng hiệu – hai con trỏ | **Bài 2–4** | CHUDE, BONUS2, DCB, ITABLE1 |
+| [5. Sắp xếp, tham lam, chặt nhị phân](dang-05-sap-xep-tham-lam-nhi-phan.md) | 9 | sắp xếp – tham lam · tìm kiếm / chặt nhị phân | **Bài 3–4** | TROCHOI1, DAYDEN, TPS, TL |
+| [6. Quy hoạch động](dang-06-quy-hoach-dong.md) | 4 | | **Bài 4–5** | MUAHANG, ROBOT4, IMPPOS, MHKM |
+| [7. Bảng, mô phỏng, loang và tập đoạn](dang-07-bang-loang-tap-doan.md) | 5 | | **Bài 4–5** | TROCHOI3, BANGSO1, HCN1, DOANTOT |
 
 ## 2. Bản đồ vị trí bài – đề HSG lớp 9 TP Hà Nội
 
@@ -51,9 +49,9 @@ Phân tích **65 bài** (đánh số 1–66, bài 36 trống) trong *Bộ đề 
 
 | Giai đoạn | Mục tiêu | Dạng |
 |---|---|---|
-| 1 – Nền tảng | 100% bài 1–2 | 1, 2, 3, 4, 10 |
-| 2 – Kỹ thuật cốt lõi | ăn trọn bài 3, subtask lớn bài 4 | 5, 6, 7, 9 |
-| 3 – Nâng cao | bài 4–5 | 8, 11 |
+| 1 – Nền tảng | 100% bài 1–2 | 1, 2, 3, nhóm 4a |
+| 2 – Kỹ thuật cốt lõi | ăn trọn bài 3, subtask lớn bài 4 | 4b, 5 |
+| 3 – Nâng cao | bài 4–5 | 6, 7 |
 
 **Mỗi bài trong bộ đề:** (1) tự làm 30–60 phút, ghi rõ dạng & subtask; (2) đọc "hướng giải" trong file dạng; (3) code lại; (4) so với lời giải mẫu và chạy `./scripts/test.sh TEN_BAI`; (5) viết `brute.cpp` và đối chiếu (stress test).
 

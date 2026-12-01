@@ -1,15 +1,20 @@
-# PHẦN 1 – KIẾN THỨC LẬP TRÌNH C++ ĐỂ THI
+# PHẦN 1 – KIẾN THỨC LẬP TRÌNH ĐỂ THI
 
-Mục tiêu: nắm chắc ngôn ngữ C++ và các kỹ năng "đi thi" để **không mất điểm oan** ở bài 1, bài 2 và các subtask dễ. Mỗi bài gồm **lý thuyết + code mẫu + bài tập (có lời giải trong mục ẩn)**.
+Phần này có **hai bản song song**, cùng 7 bài và cùng bộ bài tập, chọn theo ngôn ngữ đi thi:
 
-| # | Bài | Nội dung chính | Bài trong bộ đề liên quan |
+| Ngôn ngữ | Vào học | Điểm khác biệt chính |
+|---|---|---|
+| **C++** | [cpp/](cpp/README.md) | `freopen`, tràn số (`long long`, `__int128`), STL |
+| **Python** | [python/](python/README.md) | đọc dữ liệu bằng `sys.stdin`, không tràn số nhưng có bẫy `/` và `//` với số âm, thư viện chuẩn (`bisect`, `Counter`, `deque`, `heapq`), viết code cho đủ nhanh |
+
+| # | Bài | C++ | Python |
 |---|---|---|---|
-| 1 | [Cấu trúc chương trình, Nhập/Xuất](01-cau-truc-chuong-trinh-va-nhap-xuat.md) | khung bài thi, `freopen`, `getline`, đọc tới hết file, in định dạng | TG2, MQSO, VOTE |
-| 2 | [Kiểu dữ liệu và tràn số](02-kieu-du-lieu-va-tran-so.md) | `long long`, `__int128`, chia/dư số âm, căn chính xác | CATHINH, HOAHOC, MAXPRO1, TIMSO3 |
-| 3 | [Rẽ nhánh, vòng lặp, hàm, đệ quy](03-re-nhanh-vong-lap-ham.md) | tách chữ số, hàm kiểm tra nguyên tố, lũy thừa đệ quy | TSDB, TICHDU, TONGCS1 |
-| 4 | [Mảng, vector, pair, struct](04-mang-vector-struct.md) | mảng 1D/2D, bộ nhớ, sort nhiều khóa, duyệt 4 hướng | DIEMTHUONG, TANGQUA, DCC |
-| 5 | [Xâu ký tự](05-xau-ky-tu.md) | thao tác string, tách số trong xâu, quay vòng | DNA, MM1, ARN, TIMXAU, BDXKT |
-| 6 | [Thư viện STL](06-thu-vien-stl.md) | sort, lower/upper_bound, set, map, queue, next_permutation | DAYDEN, TIMSO6, TAMBIA, HONSO |
-| 7 | [Độ phức tạp và chiến thuật thi](07-do-phuc-tap-va-chien-thuat-thi.md) | bảng giới hạn ↔ thuật toán, subtask, stress test, checklist | tất cả |
+| 1 | Cấu trúc chương trình, Nhập/Xuất | [C++](cpp/01-cau-truc-chuong-trinh-va-nhap-xuat.md) | [Python](python/01-cau-truc-chuong-trinh-va-nhap-xuat.md) |
+| 2 | Kiểu dữ liệu và tràn số | [C++](cpp/02-kieu-du-lieu-va-tran-so.md) | [Python](python/02-kieu-du-lieu-va-tran-so.md) |
+| 3 | Rẽ nhánh, vòng lặp, hàm, đệ quy | [C++](cpp/03-re-nhanh-vong-lap-ham.md) | [Python](python/03-re-nhanh-vong-lap-ham.md) |
+| 4 | Mảng (vector/struct – list/tuple/class) | [C++](cpp/04-mang-vector-struct.md) | [Python](python/04-mang-list-tuple-class.md) |
+| 5 | Xâu ký tự | [C++](cpp/05-xau-ky-tu.md) | [Python](python/05-xau-ky-tu.md) |
+| 6 | Thư viện (STL – thư viện chuẩn Python) | [C++](cpp/06-thu-vien-stl.md) | [Python](python/06-thu-vien-chuan.md) |
+| 7 | Độ phức tạp và chiến thuật thi | [C++](cpp/07-do-phuc-tap-va-chien-thuat-thi.md) | [Python](python/07-do-phuc-tap-va-chien-thuat-thi.md) |
 
 **Học xong phần này** → sang [Phần 2 – Thuật toán](../phan-2-thuat-toan/README.md).
