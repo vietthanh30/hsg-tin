@@ -126,7 +126,7 @@ print(pow(3, 10**18, m))   # lũy thừa nhanh có sẵn: pow(a, n, m)
 
 **2.1. (kiểu HOAHOC)** Cho A, B ≤ 10^18. In `A/3 + B/2` (phần nguyên). Hỏi: viết `A/3 + B/2` rồi `int(...)` có đúng không?
 
-**2.2. (kiểu EGGS)** Cho n ≤ 10^9 khay trứng, mỗi khay 12 quả. In số quả.
+**2.2.** Cho n ≤ 10^9 khay trứng, mỗi khay 12 quả. In số quả.
 
 **2.3.** Cho a, b ≤ 10^9. In `a·b mod 10^9+7`.
 

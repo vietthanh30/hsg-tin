@@ -1,9 +1,9 @@
 # PHẦN 3 – PHÂN DẠNG ĐỀ THI HSG TIN HỌC THCS HÀ NỘI
 
-Phân tích **65 bài** (đánh số 1–66, bài 36 trống) trong *Bộ đề thi HSG môn Tin học cấp THCS thành phố Hà Nội*, gồm: đề HSG lớp 9 TP Hà Nội 2015 → 2025, đề tuyển sinh 10 chuyên Tin ĐHSP 2024, đề Tin học trẻ bảng B (2021, 2022), đề HSG quận Cầu Giấy 2020.
+Phân tích **64 bài** (đánh số 1–66, bài 36 trống, bỏ bài 35 EGGS) trong *Bộ đề thi HSG môn Tin học cấp THCS thành phố Hà Nội*, gồm: đề HSG lớp 9 TP Hà Nội 2015 → 2025, đề tuyển sinh 10 chuyên Tin ĐHSP 2024, đề Tin học trẻ bảng B (2021, 2022), đề HSG quận Cầu Giấy 2020.
 
 - 📋 [Danh sách 66 bài – tra cứu nhanh](danh-sach-bai.md)
-- 📄 Đề gốc đầy đủ từng bài: bấm **"Xem đề đầy đủ"** dưới mỗi bài trong các file dạng (ảnh trong [`de-goc/`](de-goc/))
+- 📄 Mỗi bài trong các file dạng hiện sẵn đề gốc đầy đủ (ảnh trong [`de-goc/`](de-goc/)); hướng giải được ẩn trong mục **"💡 Hướng giải"** — tự làm trước rồi mới mở
 - 💻 [Lời giải C++ đã kiểm thử](loi-giai/) (41 bài; chạy `./scripts/test.sh` ở thư mục gốc)
 
 ## 1. Thống kê theo dạng
@@ -12,7 +12,7 @@ Chia theo **7 dạng của *Tập 2 – Đề thi HSG Tin Hà Nội theo dạng*
 
 | Dạng | Số bài | Nhóm kỹ thuật | Hay ở vị trí | Bài tiêu biểu |
 |---|---|---|---|---|
-| [1. Bài cơ bản: công thức, điều kiện, mô phỏng](dang-01-co-ban.md) | 13 | công thức – đếm · lấy dư – tràn số · duyệt mảng đơn giản | **Bài 1** | CATHINH, HOAHOC, EVENPAIR, MAXPRO1 |
+| [1. Bài cơ bản: công thức, điều kiện, mô phỏng](dang-01-co-ban.md) | 12 | công thức – đếm · lấy dư – tràn số · duyệt mảng đơn giản | **Bài 1** | CATHINH, HOAHOC, EVENPAIR, MAXPRO1 |
 | [2. Số học và chữ số](dang-02-so-hoc-chu-so.md) | 14 | chữ số – sinh số · ước – nguyên tố – sàng · đếm cặp – phương trình | Bài 1–2 | TONGLN1, UOCCHUNG, TIMSO3, GROBOT |
 | [3. Xử lí xâu](dang-03-xau.md) | 9 | | **Bài 2** | DNA, MM1, ARN, CX, XCLN |
 | [4. Đếm, cộng dồn, mảng hiệu, hai con trỏ](dang-04-dem-cong-don.md) | 11 | mảng đếm – map · cộng dồn – mảng hiệu – hai con trỏ | **Bài 2–4** | CHUDE, BONUS2, DCB, ITABLE1 |

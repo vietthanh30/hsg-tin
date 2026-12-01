@@ -6,7 +6,7 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 |---|---|---|
 | **1. Kiến thức để thi** | Ngôn ngữ + kỹ năng thi, **hai bản C++ và Python**: nhập/xuất, tràn số (C++) / bẫy chia và tốc độ (Python), xâu, STL / thư viện chuẩn, độ phức tạp, chiến thuật subtask. Mỗi bài có lý thuyết, code mẫu, bài tập + lời giải | [phan-1-kien-thuc](phan-1-kien-thuc/README.md) |
 | **2. Thuật toán tham khảo** | Toàn văn *Cẩm nang thuật toán* (14 chương, 65 bài luyện) + bản PDF đầy đủ, **hai bản**: C++ (chép nguyên văn, code mẫu C++/Pascal) và Python (code viết lại, đã chạy thử): kỹ thuật nhập/xuất, số lớn, công thức toán, mảng đếm, đoạn con, bảng con, số học, tổ hợp, sắp xếp – TKNP, QHĐ, quay lui – chia để trị, stack/queue/deque, loang, CTDL nâng cao | [phan-2-thuat-toan](phan-2-thuat-toan/README.md) |
-| **3. Phân dạng đề thi** | 65 bài của bộ đề Hà Nội (2015–2025) chia thành 7 dạng theo Tập 2 (đánh số bài trùng Tập 2), hướng giải + subtask từng bài, **41 lời giải C++ đã kiểm thử** | [phan-3-phan-dang-de](phan-3-phan-dang-de/README.md) |
+| **3. Phân dạng đề thi** | 64 bài của bộ đề Hà Nội (2015–2025) chia thành 7 dạng theo Tập 2 (đánh số bài trùng Tập 2), hướng giải + subtask từng bài, **41 lời giải C++ đã kiểm thử** | [phan-3-phan-dang-de](phan-3-phan-dang-de/README.md) |
 
 ## Cấu trúc thư mục
 
