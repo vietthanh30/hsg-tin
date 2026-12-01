@@ -137,7 +137,47 @@ int main() {
 
 **1.4.** Nhập số giây `t` (t ≤ 10^9). In ra dạng `hh:mm:ss` (giờ có thể lớn hơn 99).
 
+<details><summary>Lời giải 1.1</summary>
+
+Tổng ba số tới 3·10^9 vượt giới hạn `int` (≈ 2,1·10^9) nên khai báo `long long`.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    long long a, b, c;              // tổng tới 3·10^9 > 2·10^9 (giới hạn int) -> phải long long
+    cin >> a >> b >> c;             // cin bỏ qua dấu xuống dòng, 3 dòng hay 1 dòng đều đọc được
+    cout << a + b + c << "\n";
+}
+```
+
+</details>
+
+<details><summary>Lời giải 1.2</summary>
+
+Đọc **từng dòng** bằng `getline` (vì mỗi dòng có số lượng số khác nhau), rồi tách số trong dòng bằng `stringstream`. Dòng trống cho tổng 0.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    ifstream fin("TONG.INP");
+    ofstream fout("TONG.OUT");
+    string line;
+    while (getline(fin, line)) {    // đọc từng dòng cho tới hết file
+        stringstream ss(line);      // tách các số trong dòng
+        long long x, s = 0;
+        while (ss >> x) s += x;
+        fout << s << "\n";
+    }
+}
+```
+
+</details>
+
 <details><summary>Lời giải 1.3</summary>
+
+Họ tên có dấu cách nên phải dùng `getline`, và phải "nuốt" phần còn lại của dòng chứa n trước. So sánh bằng `>` để khi bằng nhau vẫn giữ người xuất hiện trước.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -145,17 +185,21 @@ using namespace std;
 int main() {
     int n; cin >> n;
     string s, best;
-    getline(cin, s);
+    getline(cin, s);                // bỏ phần còn lại của dòng chứa n
     for (int i = 0; i < n; i++) {
         getline(cin, s);
-        if (s.size() > best.size()) best = s;
+        if (!s.empty() && s.back() == '\r') s.pop_back();   // file soạn trên Windows
+        if (s.size() > best.size()) best = s;               // > (không phải >=): giữ người trước
     }
     cout << best << "\n";
 }
 ```
+
 </details>
 
 <details><summary>Lời giải 1.4</summary>
+
+Giờ = t / 3600; phút = phần dư sau khi bỏ giờ, chia 60; giây = t % 60. `%02lld` in đủ 2 chữ số (giờ lớn hơn 99 vẫn in đủ).
 
 ```cpp
 #include <bits/stdc++.h>
@@ -163,7 +207,8 @@ using namespace std;
 int main() {
     long long t; cin >> t;
     long long h = t / 3600, m = t % 3600 / 60, s = t % 60;
-    printf("%02lld:%02lld:%02lld\n", h, m, s);
+    printf("%02lld:%02lld:%02lld\n", h, m, s);   // %02lld: ít nhất 2 chữ số, thêm 0 bên trái
 }
 ```
+
 </details>

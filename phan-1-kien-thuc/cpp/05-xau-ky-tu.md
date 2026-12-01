@@ -116,6 +116,8 @@ int main() {
 
 <details><summary>Lời giải 5.1</summary>
 
+`stringstream >>` tách từ và tự bỏ mọi dấu cách thừa; mỗi từ chuyển hết về chữ thường rồi viết hoa chữ đầu.
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -132,9 +134,96 @@ int main() {
     cout << res << "\n";
 }
 ```
+
+</details>
+
+<details><summary>Lời giải 5.2</summary>
+
+Duyệt xâu, gom **các chữ số liên tiếp** thành `cnt` (bẫy: `11T` là 11 chữ T, không phải 1 + 1); gặp chữ cái thì thêm `cnt` ký tự bù (A↔T, G↔C) rồi đặt lại `cnt = 0`.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    string s; cin >> s;
+    string res;
+    long long cnt = 0;
+    for (char c : s) {
+        if (isdigit(c)) cnt = cnt * 10 + (c - '0');   // gom NHIỀU chữ số: "11T" -> 11
+        else {
+            char bu = c == 'A' ? 'T' : c == 'T' ? 'A' : c == 'G' ? 'C' : 'G';
+            res.append(cnt, bu);                     // thêm cnt ký tự bù
+            cnt = 0;
+        }
+    }
+    cout << res << "\n";
+}
+```
+
+</details>
+
+<details><summary>Lời giải 5.3</summary>
+
+Tham lam: luôn cắt lần xuất hiện **sớm nhất**, rồi tìm tiếp từ sau đoạn vừa cắt. Cắt sớm nhất không bao giờ thiệt vì nó để lại phần còn lại dài nhất.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    string s, x; cin >> s >> x;
+    int dem = 0;
+    size_t p = s.find(x);
+    while (p != string::npos) {       // tham lam: cắt lần xuất hiện sớm nhất
+        dem++;
+        p = s.find(x, p + x.size());  // tìm tiếp SAU đoạn vừa cắt -> không chồng nhau
+    }
+    cout << dem << "\n";
+}
+```
+
+</details>
+
+<details><summary>Lời giải 5.4</summary>
+
+Tập các phép quay của x trùng với tập các phép quay của s. Vậy sinh n phép quay của x, sắp xếp, bỏ trùng; s là xâu thứ k (nếu k lớn hơn số xâu khác nhau thì in −1). Input theo đề TIMXAU: dòng 1 là k, dòng 2 là x.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int k; string x; cin >> k >> x;
+    // Các phép quay của x cũng chính là các phép quay của s.
+    vector<string> rot;
+    for (size_t i = 0; i < x.size(); i++) rot.push_back(x.substr(i) + x.substr(0, i));
+    sort(rot.begin(), rot.end());
+    rot.erase(unique(rot.begin(), rot.end()), rot.end());   // bỏ trùng -> m xâu khác nhau
+    if (k <= (int)rot.size()) cout << rot[k - 1] << "\n";
+    else cout << -1 << "\n";
+}
+```
+
+</details>
+
+<details><summary>Lời giải 5.5</summary>
+
+Hai xâu là hoán vị của nhau khi và chỉ khi sắp xếp xong chúng giống nhau (hoặc mảng đếm 26 chữ cái giống nhau). Input: hai xâu trên hai dòng, in YES/NO.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    string a, b; cin >> a >> b;
+    sort(a.begin(), a.end());         // hai xâu là hoán vị của nhau <=> sắp xếp xong giống nhau
+    sort(b.begin(), b.end());
+    cout << (a == b ? "YES" : "NO") << "\n";
+}
+```
+
 </details>
 
 <details><summary>Lời giải 5.6</summary>
+
+Thử từng xâu i làm xâu đích: mỗi vị trí k sai cần đúng 1 phép đổi với một xâu j ≠ i đang có ký tự đúng ở vị trí k; không có j như vậy thì i không dùng được. Lấy min; không xâu nào dùng được thì in −1. O(n²·d) ≤ 10^6.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -144,7 +233,7 @@ int main() {
     vector<string> s(n); for (auto &x : s) cin >> x;
     string t; cin >> t;
     int d = t.size(), best = INT_MAX;
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++) {                 // thử xâu i làm xâu đích
         int ops = 0; bool ok = true;
         for (int k = 0; k < d && ok; k++) {
             if (s[i][k] == t[k]) continue;
@@ -157,4 +246,5 @@ int main() {
     cout << (best == INT_MAX ? -1 : best) << "\n";
 }
 ```
+
 </details>

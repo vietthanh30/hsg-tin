@@ -129,32 +129,75 @@ print(rot[k - 1] if k <= len(rot) else -1)                # BCA
 
 <details><summary>Lời giải 5.1</summary>
 
+`split()` tách từ và bỏ mọi dấu cách thừa; `capitalize()` viết hoa chữ đầu, chữ thường phần còn lại.
+
 ```python
 line = input()
 print(" ".join(w.capitalize() for w in line.split()))   # split() tự bỏ mọi dấu cách thừa
 ```
+
 </details>
 
 <details><summary>Lời giải 5.2</summary>
 
+Biểu thức chính quy `(\d+)([ATGC])` tách từng cặp (số lần, nucleotide) — `\d+` bắt nhiều chữ số; `translate` đổi A↔T, G↔C.
+
 ```python
 import re
 s = input().strip()
-giai_nen = "".join(c * int(k) for k, c in re.findall(r"(\d+)([A-Z])", s))
-print(giai_nen.translate(str.maketrans("ATGC", "TACG")))
+# (\d+) bắt NHIỀU chữ số liền nhau: "11T" -> ("11", "T")
+giai_nen = "".join(c * int(k) for k, c in re.findall(r"(\d+)([ATGC])", s))
+print(giai_nen.translate(str.maketrans("ATGC", "TACG")))   # A<->T, G<->C
 ```
+
+</details>
+
+<details><summary>Lời giải 5.3</summary>
+
+Tham lam: cắt lần xuất hiện sớm nhất rồi tìm tiếp. `str.count` của Python làm đúng như vậy (đếm không chồng nhau, từ trái sang).
+
+```python
+s = input().strip()
+x = input().strip()
+print(s.count(x))     # str.count đếm các lần xuất hiện KHÔNG chồng nhau, từ trái sang = tham lam
+# Viết tay giống C++:
+#   dem, p = 0, s.find(x)
+#   while p != -1:
+#       dem += 1
+#       p = s.find(x, p + len(x))
+```
+
+</details>
+
+<details><summary>Lời giải 5.4</summary>
+
+Tập các phép quay của x trùng với tập các phép quay của s: `set` để bỏ trùng, `sorted` để sắp từ điển, lấy phần tử thứ k (k quá lớn thì in −1). Input: dòng 1 là k, dòng 2 là x.
+
+```python
+k = int(input())
+x = input().strip()
+# Các phép quay của x cũng chính là các phép quay của s.
+rot = sorted(set(x[i:] + x[:i] for i in range(len(x))))   # set bỏ trùng, sorted sắp từ điển
+print(rot[k - 1] if k <= len(rot) else -1)
+```
+
 </details>
 
 <details><summary>Lời giải 5.5</summary>
+
+`Counter` đếm số lần mỗi ký tự; hai xâu là hoán vị của nhau khi hai bộ đếm bằng nhau. Input: hai xâu trên hai dòng, in YES/NO.
 
 ```python
 from collections import Counter
 a, b = input().strip(), input().strip()
 print("YES" if Counter(a) == Counter(b) else "NO")      # hoặc sorted(a) == sorted(b)
 ```
+
 </details>
 
 <details><summary>Lời giải 5.6</summary>
+
+Như bản C++, nhưng đếm trước `co[k]` = số xâu có ký tự đúng ở vị trí k, nên mỗi vị trí kiểm tra O(1): tổng O(n·d).
 
 ```python
 import sys
@@ -166,16 +209,17 @@ d = len(t)
 # co[k] = số xâu có ký tự đúng ở vị trí k -> tra O(1) thay vì duyệt lại n xâu
 co = [sum(1 for x in s if x[k] == t[k]) for k in range(d)]
 best = -1
-for x in s:
+for x in s:                       # thử xâu x làm xâu đích
     ops = 0
     for k in range(d):
         if x[k] != t[k]:
-            if co[k] == 0:            # không xâu nào (khác x, vì x sai ở đây) có ký tự đúng
+            if co[k] == 0:        # không xâu nào (khác x, vì x sai ở đây) có ký tự đúng
                 break
             ops += 1
-    else:                             # không break -> x làm được
+    else:                         # không break -> x làm được
         if best == -1 or ops < best:
             best = ops
 print(best)
 ```
+
 </details>

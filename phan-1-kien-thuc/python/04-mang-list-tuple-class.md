@@ -134,28 +134,66 @@ if data:
 
 <details><summary>Lời giải 4.1</summary>
 
+`accumulate(a, max)` cho đúng dãy max tiền tố. Đề DIEMTHUONG in tất cả trên **một dòng** nên dùng `print(*...)`.
+
 ```python
 import sys
 from itertools import accumulate
 data = sys.stdin.read().split()
 n = int(data[0])
 a = map(int, data[1:1 + n])
-print("\n".join(map(str, accumulate(a, max))))   # accumulate với max = max tiền tố
+print(*accumulate(a, max))     # accumulate với max = max tiền tố; in trên một dòng
 ```
+
 </details>
 
 <details><summary>Lời giải 4.2</summary>
 
+Cho các số vào `set`, đếm x > 0 mà −x cũng có trong set (tra `in` với set là O(1)).
+
 ```python
 import sys
-data = sys.stdin.read().split()
+data = sys.stdin.buffer.read().split()
 n = int(data[0])
 s = set(map(int, data[1:1 + n]))
-print(sum(1 for x in s if x > 0 and -x in s))
+print(sum(1 for x in s if x > 0 and -x in s))   # mỗi cặp (x, -x) đếm một lần ở x > 0
 ```
+
+</details>
+
+<details><summary>Lời giải 4.3</summary>
+
+Bảng tới 25 triệu ô: vòng `for` qua từng ô mất vài giây. Mẹo: nối các ô thành một chuỗi bytes dài n·n, khi đó cột j là `bang[j::n]`; phép cắt và `.count()` đều chạy trong C. Máy mình đo khoảng 0,4 giây với N = 5000.
+
+```python
+import sys
+
+def main():
+    input = sys.stdin.buffer.readline
+    n = int(input())
+    hang = []
+    for _ in range(n):
+        o = input().split()                 # các ô của một phiếu
+        h = b"".join(o)                     # thường mỗi ô 1 ký tự -> h dài đúng n
+        if len(h) != n:                     # có ô không hợp lệ dài nhiều ký tự
+            h = b"".join(b"X" if x == b"X" else b"0" for x in o)
+        hang.append(h)
+    bang = b"".join(hang)                   # n*n ký tự, ô (i, j) ở vị trí i*n + j
+    # bang[j::n] = cột j (cắt bước n). Cắt và đếm đều chạy trong C: nhanh với 25 triệu ô.
+    cnt = [bang[j::n].count(b"X") for j in range(n)]
+    mx = max(cnt)
+    ds = [j + 1 for j in range(n) if cnt[j] == mx]
+    print(len(ds), mx)
+    print(*ds)
+
+main()
+```
+
 </details>
 
 <details><summary>Lời giải 4.4</summary>
+
+Quét từng hàng tìm các "đoạn chạy" cùng loại [j, k); đoạn nào có cây và dài ≥ t thì đánh dấu giữ lại. Làm tương tự với từng cột. Đáp số = số ô có cây mà chưa được đánh dấu. Với ví dụ của đề DCC cho 10.
 
 ```python
 import sys
@@ -169,7 +207,7 @@ def main():
         j = 0
         while j < n:
             k = j
-            while k < n and a[i][k] == a[i][j]:
+            while k < n and a[i][k] == a[i][j]:   # [j, k) cùng loại
                 k += 1
             if a[i][j] != 0 and k - j >= t:
                 for c in range(j, k):
@@ -188,4 +226,5 @@ def main():
     print(sum(1 for i in range(m) for j in range(n) if a[i][j] and not keep[i][j]))
 main()
 ```
+
 </details>

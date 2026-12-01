@@ -115,7 +115,82 @@ int main() {
 
 **3.4. (TICHDU – HSG 2016)** Tính tích các số trong đoạn [a, b] chia lấy dư cho c (b ≤ 10^4, c ≤ 10^9).
 
+<details><summary>Lời giải 3.1</summary>
+
+Tách chữ số bằng `% 10` và `/ 10`. Dùng `do-while` để n = 0 vẫn có 1 chữ số. In: số chữ số, tổng, chữ số lớn nhất.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    long long n; cin >> n;          // 10^18 vừa long long
+    int dem = 0, tong = 0, lon = 0;
+    do {                            // do-while để n = 0 vẫn đếm được 1 chữ số
+        int d = n % 10;
+        dem++; tong += d; lon = max(lon, d);
+        n /= 10;
+    } while (n > 0);
+    cout << dem << " " << tong << " " << lon << "\n";
+}
+```
+
+</details>
+
+<details><summary>Lời giải 3.2</summary>
+
+Kiểm tra nguyên tố bằng cách thử ước lẻ tới √x. Đoạn chỉ có 1001 số, và hợp số dừng rất sớm, chỉ số nguyên tố (khoảng 40 số) mới chạy hết √x ≈ 10^6 bước → rất nhanh.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+bool laNguyenTo(long long x) {
+    if (x < 2) return false;
+    if (x % 2 == 0) return x == 2;
+    for (long long i = 3; i * i <= x; i += 2)   // chỉ thử ước lẻ tới √x (≤ 10^6)
+        if (x % i == 0) return false;           // gặp ước là dừng ngay
+    return true;
+}
+int main() {
+    long long a, b; cin >> a >> b;
+    for (long long x = a; x <= b; x++)
+        if (laNguyenTo(x)) cout << x << " ";
+    cout << "\n";
+}
+```
+
+</details>
+
+<details><summary>Lời giải 3.3</summary>
+
+Duyệt x = n+1, n+2, … cho tới khi gặp số đặc biệt. Tổng bình phương chữ số ≤ 10·81 = 810 nên kiểm tra nguyên tố rất nhanh, và số đặc biệt xuất hiện dày nên chỉ cần vài bước.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+bool laNguyenTo(int x) {
+    if (x < 2) return false;
+    for (int i = 2; i * i <= x; i++)
+        if (x % i == 0) return false;
+    return true;
+}
+bool dacBiet(long long x) {
+    int s = 0;                      // tổng bình phương chữ số ≤ 10·81 = 810
+    while (x > 0) { int d = x % 10; s += d * d; x /= 10; }
+    return laNguyenTo(s);
+}
+int main() {
+    long long n; cin >> n;
+    long long x = n + 1;            // số đặc biệt rất dày nên vòng lặp dừng sau vài bước
+    while (!dacBiet(x)) x++;
+    cout << x << "\n";
+}
+```
+
+</details>
+
 <details><summary>Lời giải 3.4</summary>
+
+Lấy dư sau **mỗi** phép nhân để số không vượt `long long`. `1 % c` để đúng cả khi c = 1.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -123,8 +198,9 @@ using namespace std;
 int main() {
     long long a, b, c; cin >> a >> b >> c;
     long long r = 1 % c;
-    for (long long i = a; i <= b; i++) r = r * (i % c) % c;   // r < 1e9, i%c < 1e9 -> tích < 1e18
+    for (long long i = a; i <= b; i++) r = r * (i % c) % c;   // r < 10^9, i%c < 10^9 -> tích < 10^18
     cout << r << "\n";
 }
 ```
+
 </details>

@@ -155,7 +155,33 @@ main()
 
 **1.4.** Nhập số giây `t` (t ≤ 10^9). In ra dạng `hh:mm:ss` (giờ có thể lớn hơn 99).
 
+<details><summary>Lời giải 1.1</summary>
+
+Python không tràn số; đọc cả input một lần nên số nằm trên 3 dòng hay 1 dòng đều được.
+
+```python
+import sys
+a, b, c = map(int, sys.stdin.read().split())   # 3 dòng hay 1 dòng đều đọc được
+print(a + b + c)                               # int Python không tràn
+```
+
+</details>
+
+<details><summary>Lời giải 1.2</summary>
+
+Duyệt `for line in fin` đọc từng dòng; `line.split()` tách số (bỏ luôn `\r`, `\n`). Dòng trống cho tổng 0.
+
+```python
+with open("TONG.INP") as fin, open("TONG.OUT", "w") as fout:
+    for line in fin:                           # đọc từng dòng cho tới hết file
+        fout.write(f"{sum(map(int, line.split()))}\n")
+```
+
+</details>
+
 <details><summary>Lời giải 1.3</summary>
+
+Đọc theo dòng bằng `readline`, chỉ cắt ký tự xuống dòng (không `strip()` hết vì sẽ mất dấu cách đầu/cuối nếu có). So sánh bằng `>` để giữ người xuất hiện trước.
 
 ```python
 import sys
@@ -163,18 +189,22 @@ input = sys.stdin.readline
 n = int(input())
 best = ""
 for _ in range(n):
-    s = input().rstrip("\r\n")
+    s = input().rstrip("\r\n")  # chỉ bỏ ký tự xuống dòng, giữ dấu cách trong tên
     if len(s) > len(best):      # dùng > (không phải >=) để giữ người xuất hiện trước
         best = s
 print(best)
 ```
+
 </details>
 
 <details><summary>Lời giải 1.4</summary>
 
+Giờ = t // 3600; phút = t % 3600 // 60; giây = t % 60. Định dạng `:02d` in đủ 2 chữ số (giờ lớn hơn 99 vẫn in đủ).
+
 ```python
 t = int(input())
 h, m, s = t // 3600, t % 3600 // 60, t % 60
-print(f"{h:02d}:{m:02d}:{s:02d}")
+print(f"{h:02d}:{m:02d}:{s:02d}")             # :02d -> ít nhất 2 chữ số, thêm 0 bên trái
 ```
+
 </details>

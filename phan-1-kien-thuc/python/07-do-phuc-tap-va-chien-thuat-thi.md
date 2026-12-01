@@ -153,3 +153,58 @@ if __name__ == "__main__":
 
 (a) O(1)/O(log n) – công thức; O(√n) với n = 10^18 là 10^9 bước, quá chậm cả với C++; (b) O(n^2) = 4·10^6 – ổn với Python nếu vòng lặp gọn; (c) O(n + Q) hoặc O(n log n) – **phải** đọc/ghi nhanh (mục 2) và dùng hàm có sẵn tối đa, vòng lặp thuần 2·10^6 lần là vừa đủ; (d) O(2^n · n) ≈ 2·10^7 – sát giới hạn với Python, nên dùng O(2^n) hoặc cắt nhánh.
 </details>
+
+<details><summary>Lời giải 7.2</summary>
+
+`brute.py` — vét cạn O(n²), thử mọi cặp i < j:
+
+```python
+import sys
+data = sys.stdin.read().split()
+n = int(data[0])
+a = list(map(int, data[1:1 + n]))
+best = None
+for i in range(n):                       # vét cạn O(n^2): thử mọi cặp i < j
+    for j in range(i + 1, n):
+        if a[i] < a[j] and (best is None or a[i] * a[j] < best):
+            best = a[i] * a[j]
+print("NO" if best is None else best)
+```
+
+`fast.py` — O(n log n). Duyệt j từ trái sang, giữ các giá trị đã gặp trong một list luôn sắp tăng (Python không có `set` có thứ tự như C++, nên dùng `bisect`):
+
+- aj ≥ 0: ghép với phần tử **nhỏ nhất** đã gặp (nếu nó < aj).
+- aj < 0: ghép với phần tử **lớn nhất còn < aj** (tìm bằng `bisect_left`).
+
+```python
+import sys
+from bisect import bisect_left, insort
+
+def main():
+    data = sys.stdin.buffer.read().split()
+    n = int(data[0])
+    da_gap = []                          # các giá trị đã gặp (khác nhau), luôn sắp tăng — thay cho set<> của C++
+    best = None
+    for x in map(int, data[1:1 + n]):
+        if da_gap:
+            if x >= 0:
+                y = da_gap[0]            # phần tử nhỏ nhất
+                if y < x and (best is None or y * x < best):
+                    best = y * x
+            else:
+                p = bisect_left(da_gap, x)   # da_gap[p-1] = phần tử LỚN NHẤT còn < x
+                if p > 0 and (best is None or da_gap[p - 1] * x < best):
+                    best = da_gap[p - 1] * x
+        p = bisect_left(da_gap, x)
+        if p == len(da_gap) or da_gap[p] != x:
+            insort(da_gap, x)            # |ai| ≤ 10^4 nên da_gap có ≤ 20001 phần tử: chèn nhanh
+    print("NO" if best is None else best)
+
+main()
+```
+
+Đối chiếu: dùng `doi_chieu.py` ở mục 5, chỉ sửa `n = random.randint(2, 8)` vì đề cho n ≥ 2. Kết quả mong đợi: `Khop 1000 test`.
+
+**So sánh thời gian** với n = 10^5 (máy mình đo): `fast.py` khoảng 0,1 giây, `TICHNN.cpp` vài mili giây, còn `brute.py` với n = 10^5 phải xét 5·10^9 cặp — vài giờ cũng chưa xong. Vét cạn chỉ dùng để đối chiếu trên test nhỏ.
+
+</details>

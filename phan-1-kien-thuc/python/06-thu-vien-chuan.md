@@ -162,19 +162,51 @@ print(math.comb(5, 2), math.perm(5, 2), math.factorial(5))   # 10 20 120
 
 **6.4. (HONSO – THT 2022)** Cho 3 số nguyên, hoán vị thành hỗn số a b/c (c ≠ 0) lớn nhất. *(dùng `permutations`, so sánh bằng `Fraction` — không sợ tràn)*
 
+<details><summary>Lời giải 6.1</summary>
+
+Cách 1: `len(set(...))`, làm thẳng trên bytes không cần đổi ra int. Cách 2: mảng đánh dấu `bytearray` (mỗi ô 1 byte), đáp số = tổng các ô. Cả hai chạy khoảng 0,15 giây với n = 10^6.
+
+**Cách 1:**
+
+```python
+import sys
+data = sys.stdin.buffer.read().split()
+n = int(data[0])
+print(len(set(data[1:1 + n])))      # Cách 1: set; so sánh trên bytes, không cần đổi ra int
+```
+
+**Cách 2:**
+
+```python
+import sys
+data = sys.stdin.buffer.read().split()
+n = int(data[0])
+seen = bytearray(10**6 + 1)         # Cách 2: mảng đánh dấu (ai ≤ 10^6), mỗi ô 1 byte
+for x in map(int, data[1:1 + n]):
+    seen[x] = 1
+print(sum(seen))                    # số ô đã đánh dấu = số giá trị khác nhau
+```
+
+</details>
+
 <details><summary>Lời giải 6.2</summary>
+
+`Counter` đếm số tấm của từng giá trị, sắp giảm dần, cộng k giá trị đầu. Ví dụ của đề TAMBIA cho 13.
 
 ```python
 import sys
 from collections import Counter
 data = sys.stdin.buffer.read().split()
 m, n, k = int(data[0]), int(data[1]), int(data[2])
-f = sorted(Counter(data[3:3 + m * n]).values(), reverse=True)   # đếm trên byte, không cần int
+f = sorted(Counter(data[3:3 + m * n]).values(), reverse=True)   # đếm trên bytes, không cần int
 print(sum(f[:k]))                                               # f[:k] tự cắt nếu k > len(f)
 ```
+
 </details>
 
 <details><summary>Lời giải 6.3</summary>
+
+Sắp xếp một lần; `bisect_right(a, x)` = số phần tử ≤ x. O((n + q) log n). Input: n, dãy a, q, rồi q số x.
 
 ```python
 import sys
@@ -183,17 +215,21 @@ data = sys.stdin.buffer.read().split()
 n = int(data[0])
 a = sorted(map(int, data[1:1 + n]))
 q = int(data[1 + n])
-out = [bisect_right(a, int(x)) for x in data[2 + n:2 + n + q]]
+out = [bisect_right(a, int(x)) for x in data[2 + n:2 + n + q]]   # số phần tử ≤ x
 print("\n".join(map(str, out)))
 ```
+
 </details>
 
 <details><summary>Lời giải 6.4</summary>
 
+Thử các hoán vị bằng `permutations`, so sánh bằng `Fraction` — chính xác tuyệt đối, không lo tràn số hay sai số.
+
 ```python
+import sys
 from fractions import Fraction
 from itertools import permutations
-v = sorted(map(int, input().split()))
+v = sorted(map(int, sys.stdin.read().split()))
 best = None
 for a, b, c in permutations(v):          # thứ tự từ điển, như next_permutation
     if c == 0:
@@ -203,4 +239,5 @@ for a, b, c in permutations(v):          # thứ tự từ điển, như next_pe
         best = (val, a, b, c)
 print(-1 if best is None else f"{best[1]} {best[2]} {best[3]}")
 ```
+
 </details>

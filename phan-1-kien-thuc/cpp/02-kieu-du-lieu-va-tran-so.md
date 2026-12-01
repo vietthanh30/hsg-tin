@@ -109,23 +109,90 @@ int main() {
 
 **2.5. (kiểu DRB)** Hai robot ở vị trí S1, S2 chạy cùng chiều với vận tốc V1, V2. In phần nguyên thời gian gặp nhau, hoặc -1.
 
-<details><summary>Lời giải 2.4 và 2.5</summary>
+<details><summary>Lời giải 2.1</summary>
+
+**Không tràn:** A/3 ≤ 3,4·10^17 và B/2 ≤ 5·10^17, nên tổng < 9,2·10^18 (giới hạn của `long long`). Điều bắt buộc là A, B phải khai báo `long long`, vì 10^18 không vừa `int`.
 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-long long floorDiv(long long a, long long b) {   // b > 0
-    return a >= 0 ? a / b : -((-a + b - 1) / b);
+int main() {
+    long long A, B; cin >> A >> B;
+    // A/3 ≤ 3.4·10^17, B/2 ≤ 5·10^17 -> tổng < 9.2·10^18: KHÔNG tràn long long.
+    // Nhưng A, B phải là long long (10^18 không vừa int), và chia trước rồi mới cộng.
+    cout << A / 3 + B / 2 << "\n";
+}
+```
+
+</details>
+
+<details><summary>Lời giải 2.2</summary>
+
+12·10^9 > 2,1·10^9 nên `int` tràn; dùng `long long` (hoặc viết `12LL * n`).
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    long long n; cin >> n;          // n·12 tới 1.2·10^10 > 2.1·10^9 -> int sẽ tràn
+    cout << n * 12 << "\n";
+}
+```
+
+</details>
+
+<details><summary>Lời giải 2.3</summary>
+
+a·b ≤ 10^18 vẫn vừa `long long`; lấy dư từng thừa số trước khi nhân là thói quen tốt (khi a, b đã là số dư < 10^9+7 thì tích luôn < 10^18).
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+const long long MOD = 1000000007;
+int main() {
+    long long a, b; cin >> a >> b;
+    // a·b ≤ 10^18 < 9.2·10^18 nên vừa long long; lấy dư từng số trước cho an toàn
+    cout << (a % MOD) * (b % MOD) % MOD << "\n";
+}
+```
+
+</details>
+
+<details><summary>Lời giải 2.4</summary>
+
+Tổng tới 3·10^9 → `long long`. C++ chia số âm làm tròn **về 0** (−7/3 = −2), nên phải tự lùi thêm 1 khi tổng âm và không chia hết.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+long long floorDiv(long long a, long long b) {   // làm tròn xuống, b > 0
+    long long q = a / b;                          // C++ làm tròn về 0
+    if (a % b != 0 && a < 0) q--;                 // a âm, không chia hết -> lùi thêm 1
+    return q;
 }
 int main() {
-    long long a, b, c; cin >> a >> b >> c;
-    cout << floorDiv(a + b + c, 3) << "\n";
+    long long a, b, c; cin >> a >> b >> c;        // tổng tới 3·10^9 -> long long
+    cout << floorDiv(a + b + c, 3) << "\n";       // -7/3: C++ cho -2, đúng phải là -3
+}
+```
 
-    long long s1, v1, s2, v2; cin >> s1 >> v1 >> s2 >> v2;
-    // robot sau đuổi kịp robot trước khi vận tốc lớn hơn
-    if (s1 < s2 && v1 > v2) cout << (s2 - s1) / (v1 - v2) << "\n";
+</details>
+
+<details><summary>Lời giải 2.5</summary>
+
+Robot ở phía sau đuổi kịp chỉ khi chạy nhanh hơn; thời gian = khoảng cách / hiệu vận tốc, cả hai đều dương nên phép chia nguyên chính là phần nguyên. Các trường hợp còn lại in −1. Input theo đề DRB: 4 dòng S1, V1, S2, V2.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    long long s1, v1, s2, v2;
+    cin >> s1 >> v1 >> s2 >> v2;
+    // Robot đi sau chỉ đuổi kịp khi chạy nhanh hơn. Thời gian = khoảng cách / hiệu vận tốc.
+    if (s1 < s2 && v1 > v2) cout << (s2 - s1) / (v1 - v2) << "\n";   // số dương: / là phần nguyên
     else if (s2 < s1 && v2 > v1) cout << (s1 - s2) / (v2 - v1) << "\n";
     else cout << -1 << "\n";
 }
 ```
+
 </details>

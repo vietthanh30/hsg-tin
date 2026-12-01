@@ -109,3 +109,44 @@ int main() {
 
 (a) O(1)/O(log n)/O(√n) – công thức hoặc duyệt ước tới 10^9 là quá chậm, chỉ duyệt được tới ~10^7–10^8; (b) O(n^2); (c) O(n log n) hoặc O(n + Q) – tiền xử lý rồi trả lời O(1)/O(log n); (d) O(2^n · n).
 </details>
+
+<details><summary>Lời giải 7.2</summary>
+
+Lời giải nhanh O(n log n) chính là [`TICHNN.cpp`](../../phan-3-phan-dang-de/loi-giai/TICHNN/TICHNN.cpp), chép ra thành `fast.cpp`. Vét cạn thử mọi cặp i < j:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {                          // vét cạn O(n^2): thử mọi cặp i < j
+    int n; cin >> n;
+    vector<long long> a(n); for (auto &x : a) cin >> x;
+    long long best = LLONG_MAX;
+    for (int i = 0; i < n; i++)
+        for (int j = i + 1; j < n; j++)
+            if (a[i] < a[j]) best = min(best, a[i] * a[j]);
+    if (best == LLONG_MAX) cout << "NO\n"; else cout << best << "\n";
+}
+```
+
+Sinh test: dùng `gen.cpp` ở mục 4, chỉ sửa `n = rng() % 8 + 2` vì đề cho n ≥ 2. Trên Windows chạy file `.bat` ở mục 4; trên macOS/Linux dùng script sau (để 4 file `gen.cpp`, `brute.cpp`, `fast.cpp`, `doi_chieu.sh` cùng thư mục):
+
+```bash
+#!/bin/bash
+# doi_chieu.sh — macOS/Linux, chạy: bash doi_chieu.sh
+# macOS không có <bits/stdc++.h>: thêm  -I <thư mục repo>/scripts/include  vào CXX
+CXX="g++ -O2 -std=c++17"
+$CXX gen.cpp -o gen && $CXX brute.cpp -o brute && $CXX fast.cpp -o fast || exit 1
+for i in $(seq 1 1000); do
+    ./gen > in.txt
+    ./brute < in.txt > out1.txt
+    ./fast  < in.txt > out2.txt
+    if ! cmp -s out1.txt out2.txt; then
+        echo "SAI o test $i"; cat in.txt; exit 1
+    fi
+done
+echo "Khop 1000 test"
+```
+
+Kết quả mong đợi: `Khop 1000 test`. Thử cố ý làm sai `fast.cpp` (ví dụ đổi `lower_bound` thành `upper_bound`) để thấy script in ra test sai.
+
+</details>

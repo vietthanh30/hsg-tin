@@ -126,37 +126,103 @@ int main() {
 
 **6.4. (HONSO – THT 2022)** Cho 3 số nguyên, hoán vị thành hỗn số a b/c (c ≠ 0) lớn nhất. *(dùng `next_permutation`, so sánh phân số bằng nhân chéo với `__int128` hoặc `long double`)*
 
+<details><summary>Lời giải 6.1</summary>
+
+Cách 1: `sort` rồi `unique` (dồn các giá trị khác nhau lên đầu), O(n log n). Cách 2: ai ≤ 10^6 nên dùng mảng đánh dấu `seen`, O(n). Với n = 10^6 nhớ tắt đồng bộ `cin`.
+
+**Cách 1:**
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {                          // Cách 1: sort + unique, O(n log n)
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; cin >> n;
+    vector<int> a(n); for (auto &x : a) cin >> x;
+    sort(a.begin(), a.end());
+    cout << unique(a.begin(), a.end()) - a.begin() << "\n";   // unique dồn phần tử khác nhau lên đầu
+}
+```
+
+**Cách 2:**
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+bool seen[1000001];                   // ai ≤ 10^6 -> mảng đánh dấu, O(n)
+int main() {                          // Cách 2: mảng đánh dấu
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; cin >> n;
+    int dem = 0;
+    for (int i = 0; i < n; i++) {
+        int x; cin >> x;
+        if (!seen[x]) { seen[x] = true; dem++; }   // lần đầu gặp x
+    }
+    cout << dem << "\n";
+}
+```
+
+</details>
+
 <details><summary>Lời giải 6.2</summary>
+
+Lật một tấm ghi v thì mọi tấm ghi v đều lật, nên mỗi lần lật được đúng "số tấm ghi v". Đếm tần suất bằng `map`, sắp giảm dần, cộng k giá trị đầu. Ví dụ của đề TAMBIA cho 13.
 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
 int main() {
     int m, n; long long k; cin >> m >> n >> k;
-    map<int, long long> cnt;
+    map<int, long long> cnt;                      // cnt[giá trị] = số tấm ghi giá trị đó
     for (int i = 0; i < m * n; i++) { int x; cin >> x; cnt[x]++; }
     vector<long long> f;
     for (auto [v, c] : cnt) f.push_back(c);
-    sort(f.rbegin(), f.rend());
+    sort(f.rbegin(), f.rend());                   // giảm dần
     long long s = 0;
-    for (long long i = 0; i < (long long)f.size() && i < k; i++) s += f[i];
+    for (long long i = 0; i < (long long)f.size() && i < k; i++) s += f[i];   // lật k giá trị nhiều tấm nhất
     cout << s << "\n";
 }
 ```
+
+</details>
+
+<details><summary>Lời giải 6.3</summary>
+
+Sắp xếp một lần; với mỗi truy vấn x, `upper_bound` trả vị trí phần tử đầu tiên > x, nên số phần tử ≤ x chính là vị trí đó. O((n + q) log n). Input: n, dãy a, q, rồi q số x.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; cin >> n;
+    vector<long long> a(n); for (auto &x : a) cin >> x;
+    sort(a.begin(), a.end());
+    int q; cin >> q;
+    while (q--) {
+        long long x; cin >> x;
+        // upper_bound: vị trí phần tử đầu tiên > x -> trước nó toàn phần tử ≤ x
+        cout << upper_bound(a.begin(), a.end(), x) - a.begin() << "\n";
+    }
+}
+```
+
 </details>
 
 <details><summary>Lời giải 6.4</summary>
+
+Thử cả 6 hoán vị bằng `next_permutation`, bỏ hoán vị có c = 0. Giá trị hỗn số là (a·c + b)/c; so sánh hai phân số bằng nhân chéo (sau khi đưa mẫu về dương). Tử số tới 10^18 nên tích chéo tới 10^27, phải dùng `__int128`.
 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
 int main() {
     vector<long long> v(3); for (auto &x : v) cin >> x;
-    sort(v.begin(), v.end());
+    sort(v.begin(), v.end());                     // next_permutation cần bắt đầu từ dãy tăng
     bool found = false; long long A = 0, B = 0, C = 1;
     do {
         long long a = v[0], b = v[1], c = v[2];
-        if (c == 0) continue;
+        if (c == 0) continue;                     // trong do-while, continue nhảy tới điều kiện
         // giá trị = (a*c + b)/c. Đưa mẫu về dương để so sánh nhân chéo.
         __int128 num = (__int128)a * c + b, den = c;
         if (den < 0) { num = -num; den = -den; }
@@ -167,4 +233,5 @@ int main() {
     if (!found) cout << -1 << "\n"; else cout << A << " " << B << " " << C << "\n";
 }
 ```
+
 </details>

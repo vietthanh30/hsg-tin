@@ -168,13 +168,78 @@ print(dem_thanh_phan([[1], [0], [3], [2], []], 5))   # 3
 
 <details><summary>Lời giải 3.1</summary>
 
+Tách chữ số bằng `% 10` và `// 10`, vòng `while True ... break` thay cho do-while của C++ để n = 0 vẫn có 1 chữ số.
+
 ```python
-s = input().strip()
-print(len(s), sum(map(int, s)), max(s))
+n = int(input())
+dem = tong = lon = 0
+while True:                   # giống do-while: n = 0 vẫn đếm được 1 chữ số
+    d = n % 10
+    dem += 1
+    tong += d
+    lon = max(lon, d)
+    n //= 10
+    if n == 0:
+        break
+print(dem, tong, lon)
+# Cách ngắn: s = input().strip(); print(len(s), sum(map(int, s)), max(s))
 ```
+
+</details>
+
+<details><summary>Lời giải 3.2</summary>
+
+Như C++, nhưng chạy chậm hơn: ở đoạn khó nhất gần 10^12, máy mình đo khoảng 0,7 giây. Hai mẹo bắt buộc: chỉ thử ước lẻ (`range(3, ..., 2)`) và `return` ngay khi gặp ước.
+
+```python
+from math import isqrt
+
+def la_nguyen_to(x):
+    if x < 2:
+        return False
+    if x % 2 == 0:
+        return x == 2
+    for i in range(3, isqrt(x) + 1, 2):   # chỉ thử ước lẻ tới √x
+        if x % i == 0:
+            return False                  # gặp ước là dừng ngay
+    return True
+
+a, b = map(int, input().split())
+print(*[x for x in range(a, b + 1) if la_nguyen_to(x)])
+```
+
+</details>
+
+<details><summary>Lời giải 3.3</summary>
+
+Duyệt x = n+1, n+2, … cho tới khi gặp số đặc biệt. Tổng bình phương chữ số ≤ 10·81 = 810 nên kiểm tra nguyên tố rất nhanh, và số đặc biệt xuất hiện dày nên chỉ cần vài bước.
+
+```python
+def la_nguyen_to(x):
+    if x < 2:
+        return False
+    i = 2
+    while i * i <= x:
+        if x % i == 0:
+            return False
+        i += 1
+    return True
+
+def dac_biet(x):
+    return la_nguyen_to(sum(int(d) ** 2 for d in str(x)))   # tổng ≤ 10·81 = 810
+
+n = int(input())
+x = n + 1                      # số đặc biệt rất dày nên vòng lặp dừng sau vài bước
+while not dac_biet(x):
+    x += 1
+print(x)
+```
+
 </details>
 
 <details><summary>Lời giải 3.4</summary>
+
+Lấy dư sau **mỗi** phép nhân: Python không tràn, nhưng tích 10^4 số sẽ có hàng chục nghìn chữ số và nhân rất chậm.
 
 ```python
 a, b, c = map(int, input().split())
@@ -183,4 +248,5 @@ for i in range(a, b + 1):
     r = r * i % c          # lấy dư MỖI bước để số không phình to
 print(r)
 ```
+
 </details>

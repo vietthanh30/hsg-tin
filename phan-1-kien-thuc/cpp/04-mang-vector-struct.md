@@ -93,14 +93,37 @@ int main() {
 
 **4.4. (DCC – HSG 2016)** Bảng m×n các loại cây, giữ lại các cây thuộc một dãy ≥ t cây liền nhau cùng loại theo hàng hoặc cột. Đếm số cây phải di chuyển.
 
+<details><summary>Lời giải 4.1</summary>
+
+Max của a1..ak = max(max của a1..a(k−1), ak), nên cập nhật một biến `mx` trong lúc đọc, không cần lưu mảng. Đề DIEMTHUONG in tất cả trên **một dòng**.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n; cin >> n;
+    int mx = 0;                     // a[i] dương nên 0 là "âm vô cùng"
+    for (int i = 0; i < n; i++) {
+        int x; cin >> x;
+        mx = max(mx, x);            // max của a1..ak cập nhật dần, không cần lưu mảng
+        cout << mx << (i + 1 < n ? " " : "\n");
+    }
+}
+```
+
+</details>
+
 <details><summary>Lời giải 4.2</summary>
+
+Các số khác nhau đôi một, |a| ≤ 10^5: đánh dấu `has[x + 10^5]` (dịch chỉ số để số âm thành chỉ số không âm), rồi đếm x > 0 có cả x và −x. n tới 10^6 nên tắt đồng bộ `cin`.
 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
 const int OFF = 100000;
-bool has[2 * OFF + 1];
+bool has[2 * OFF + 1];              // has[x + OFF] = true nếu x có trong dãy
 int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);   // n tới 10^6
     int n; cin >> n;
     for (int i = 0; i < n; i++) { int x; cin >> x; has[x + OFF] = true; }
     int cnt = 0;
@@ -108,9 +131,53 @@ int main() {
     cout << cnt << "\n";
 }
 ```
+
+</details>
+
+<details><summary>Lời giải 4.3</summary>
+
+`cnt[j]` = số phiếu của người j. Đề nói phiếu không hợp lệ coi như không bầu, nên chỉ ô đúng bằng "X" mới được tính. Bảng tới 5000 × 5000 = 25 triệu ô (khoảng 50 MB) nên tự đọc qua bộ đệm `fread`; `getchar` trên macOS mất gần 2 giây.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+// 25 triệu ô (~50 MB) -> tự đọc qua bộ đệm fread, nhanh hơn cin/getchar nhiều lần.
+static char buf[1 << 16];
+int len = 0, pos = 0;
+int gc() {
+    if (pos == len) { len = fread(buf, 1, sizeof buf, stdin); pos = 0; if (len <= 0) return EOF; }
+    return buf[pos++];
+}
+int cnt[5005];
+int main() {
+    int n = 0, ch = gc();
+    while (ch < '0' || ch > '9') ch = gc();
+    while (ch >= '0' && ch <= '9') { n = n * 10 + (ch - '0'); ch = gc(); }
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++) {
+            while (ch == ' ' || ch == '\n' || ch == '\r' || ch == '\t') ch = gc();
+            int dai = 0; bool toanX = true;          // một ô = một "từ" ngăn bởi dấu cách
+            while (ch != EOF && ch != ' ' && ch != '\n' && ch != '\r' && ch != '\t') {
+                if (ch != 'X') toanX = false;
+                dai++; ch = gc();
+            }
+            if (toanX && dai == 1) cnt[j]++;        // chỉ đúng "X" là phiếu hợp lệ
+        }
+    int mx = *max_element(cnt, cnt + n), soNguoi = 0;
+    for (int j = 0; j < n; j++) if (cnt[j] == mx) soNguoi++;
+    printf("%d %d\n", soNguoi, mx);
+    bool dau = true;
+    for (int j = 0; j < n; j++)
+        if (cnt[j] == mx) { printf(dau ? "%d" : " %d", j + 1); dau = false; }
+    printf("\n");
+}
+```
+
 </details>
 
 <details><summary>Lời giải 4.4</summary>
+
+Quét từng hàng tìm các "đoạn chạy" cùng loại [j, k); đoạn nào có cây và dài ≥ t thì đánh dấu giữ lại. Làm tương tự với từng cột. Đáp số = số ô có cây mà chưa được đánh dấu. Với ví dụ của đề DCC cho 10.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -122,7 +189,7 @@ int main() {
     vector<vector<bool>> keep(m, vector<bool>(n, false));
     for (int i = 0; i < m; i++)                       // các dãy theo hàng
         for (int j = 0; j < n;) {
-            int k = j; while (k < n && a[i][k] == a[i][j]) k++;
+            int k = j; while (k < n && a[i][k] == a[i][j]) k++;   // [j, k) cùng loại
             if (a[i][j] != 0 && k - j >= t) for (int c = j; c < k; c++) keep[i][c] = true;
             j = k;
         }
@@ -137,4 +204,5 @@ int main() {
     cout << cnt << "\n";
 }
 ```
+
 </details>

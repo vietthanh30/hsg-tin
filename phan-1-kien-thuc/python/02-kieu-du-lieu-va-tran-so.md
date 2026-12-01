@@ -136,19 +136,58 @@ print(pow(3, 10**18, m))   # lũy thừa nhanh có sẵn: pow(a, n, m)
 
 <details><summary>Lời giải 2.1</summary>
 
-Không đúng: `A/3` là `float`, mất chữ số khi A ~10^18. Phải viết `A // 3 + B // 2`.
+**Không đúng:** `A/3` là `float`, chỉ giữ khoảng 15–16 chữ số, nên với A ~ 10^18 kết quả bị sai ở các chữ số cuối. Phải dùng `//`.
+
+```python
+A, B = map(int, input().split())
+print(A // 3 + B // 2)        # KHÔNG viết int(A/3 + B/2): / ra float, mất chữ số khi A ~ 10^18
+```
+
 </details>
 
-<details><summary>Lời giải 2.4 và 2.5</summary>
+<details><summary>Lời giải 2.2</summary>
+
+Python không tràn số, chỉ cần nhân.
+
+```python
+n = int(input())
+print(n * 12)                 # Python không tràn số; C++ phải dùng long long
+```
+
+</details>
+
+<details><summary>Lời giải 2.3</summary>
+
+Python tính đúng tích lớn, chỉ cần `% MOD`. Với số rất lớn có thể dùng `pow(a, b, MOD)` cho lũy thừa.
+
+```python
+MOD = 10**9 + 7
+a, b = map(int, input().split())
+print(a * b % MOD)            # a*b tới 10^18: Python tính đúng, không cần lấy dư trước
+```
+
+</details>
+
+<details><summary>Lời giải 2.4</summary>
+
+`//` của Python đã làm tròn **xuống**, kể cả với số âm (−7 // 3 = −3), nên không cần xử lý gì thêm.
 
 ```python
 import sys
-data = list(map(int, sys.stdin.read().split()))
-a, b, c = data[0:3]
-print((a + b + c) // 3)          # Python // đã làm tròn xuống, kể cả số âm
+a, b, c = map(int, sys.stdin.read().split())
+print((a + b + c) // 3)       # // của Python đã làm tròn xuống, kể cả số âm: -7 // 3 = -3
+```
 
-s1, v1, s2, v2 = data[3:7]
-# robot sau đuổi kịp robot trước khi vận tốc lớn hơn
+</details>
+
+<details><summary>Lời giải 2.5</summary>
+
+Robot ở phía sau đuổi kịp chỉ khi chạy nhanh hơn; thời gian = khoảng cách / hiệu vận tốc, cả hai đều dương nên phép chia nguyên chính là phần nguyên. Các trường hợp còn lại in −1. Input theo đề DRB: 4 dòng S1, V1, S2, V2.
+
+```python
+import sys
+s1, v1, s2, v2 = map(int, sys.stdin.read().split())
+# Robot đi sau chỉ đuổi kịp khi chạy nhanh hơn. Thời gian = khoảng cách / hiệu vận tốc.
 if s1 < s2 and v1 > v2:
     print((s2 - s1) // (v1 - v2))
 elif s2 < s1 and v2 > v1:
@@ -156,4 +195,5 @@ elif s2 < s1 and v2 > v1:
 else:
     print(-1)
 ```
+
 </details>
