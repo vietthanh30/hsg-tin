@@ -1,0 +1,14 @@
+{
+  "polygon_name": "hsg-maxpro1",
+  "title": "Tích lớn nhất",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [
+    1,
+    2
+  ],
+  "legend": "Cho ba số nguyên $a$, $b$, $c$ và một số nguyên dương $M$. Hãy tìm tích lớn nhất được tạo bởi hai trong ba số $a$, $b$, $c$. Vì kết quả có thể rất lớn nên chỉ cần in ra phần dư khi chia cho $M$.",
+  "input": "Gồm bốn số nguyên $a$, $b$, $c$, $M$.",
+  "output": "Ghi một số nguyên duy nhất là kết quả của bài toán (số dư không âm).",
+  "notes": "Ví dụ 1: tích lớn nhất $3 \\times 5 = 15$, chia 4 dư 3. Ví dụ 2: tích lớn nhất $(-2) \\times (-3) = 6$, chia 100 dư 6.\n\n\\textbf{Giới hạn:} 70\\% test có $|a|, |b|, |c| \\le 10^9$, $1 \\le M \\le 10^9$; 30\\% test còn lại có $|a|, |b|, |c| \\le 10^{18}$, $1 \\le M \\le 10^{18}$.\n\n\\textit{Nguồn: HSG lớp 9 TP Hà Nội 2021, bài 1.}"
+}

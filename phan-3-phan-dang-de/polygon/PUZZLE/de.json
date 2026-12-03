@@ -1,0 +1,14 @@
+{
+  "polygon_name": "hsg-puzzle",
+  "title": "Ghép hình",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [
+    1,
+    2
+  ],
+  "legend": "Cho ba mảnh ghép hình chữ nhật, hãy kiểm tra xem có thể ghép lại thành một hình chữ nhật to không; nếu có, hãy tính đường chéo của hình chữ nhật đó.\n\nChú ý: không được xếp các hình chữ nhật chồng lên nhau; nếu có nhiều cách xếp thì chọn cách xếp tạo ra đường chéo lớn hơn.",
+  "input": "Gồm ba dòng, mỗi dòng gồm hai số nguyên dương $a$, $b$ mô tả kích thước của hai cạnh kề nhau của một hình chữ nhật ($0 < a, b \\le 2 \\cdot 10^9$).",
+  "output": "\\begin{itemize}\n\\item Nếu ghép được thành hình chữ nhật thì in ra độ dài đường chéo của hình chữ nhật đó (phần nguyên, làm tròn xuống).\n\\item Nếu không ghép được thành hình chữ nhật thì in ra $-1$.\n\\end{itemize}",
+  "notes": "Ví dụ 1: ghép được hình chữ nhật $2 \\times 4$, đường chéo $\\sqrt{20} \\approx 4.47$.\n\n\\textbf{Ràng buộc:} 50\\% test có $a, b \\le 10^3$; 30\\% test có $a, b \\le 10^6$; 20\\% test có $a, b \\le 2 \\cdot 10^9$.\n\n\\textit{Nguồn: Tin học trẻ 2021 vòng chung khảo, bài 1.}"
+}

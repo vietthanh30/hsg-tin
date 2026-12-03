@@ -1,0 +1,13 @@
+{
+  "polygon_name": "hsg-evenpair",
+  "title": "Cặp số chẵn",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [
+    1
+  ],
+  "legend": "Cho một số nguyên dương $N$. Hãy đếm xem có bao nhiêu bộ số $(A, B)$ thỏa mãn điều kiện sau:\n\\begin{itemize}\n\\item $1 \\le A \\le B \\le N$;\n\\item $A \\times B$ là số chẵn.\n\\end{itemize}",
+  "input": "Gồm một dòng chứa một số nguyên dương $N$ ($N \\le 10^9$).",
+  "output": "Gồm một dòng chứa một số nguyên duy nhất là số bộ số thỏa mãn.",
+  "notes": "Với $N = 5$ có 9 bộ: $(1,2)$, $(1,4)$, $(2,2)$, $(2,3)$, $(2,4)$, $(2,5)$, $(3,4)$, $(4,4)$, $(4,5)$.\n\n\\textbf{Ràng buộc:} 60\\% test có $N \\le 10^3$; 20\\% test có $N \\le 10^6$; 20\\% test không có ràng buộc gì thêm.\n\n\\textit{Nguồn: Tin học trẻ 2022 vòng chung khảo, bài 1.}"
+}

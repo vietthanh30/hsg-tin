@@ -35,6 +35,23 @@ for dir in "$SOL"/*/; do
   done
   if [[ $ok -eq 1 ]]; then echo "[OK ] $name ($n test)"; pass=$((pass+1)); else fail=$((fail+1)); failed+=("$name"); fi
 done
+# Lời giải Python (nếu có): loi-giai/<TEN>/<TEN>.py
+for dir in "$SOL"/*/; do
+  name="$(basename "$dir")"
+  [[ $# -gt 0 && "$name" != "$1" ]] && continue
+  py="$dir/$name.py"
+  [[ -f "$py" ]] || continue
+  ok=1; n=0
+  for inp in "$dir"/tests/*.inp; do
+    [[ -f "$inp" ]] || continue
+    n=$((n+1))
+    got="$(cd "$BUILD" && python3 "$py" < "$inp")"
+    if [[ "$(echo "$got" | sed 's/[[:space:]]*$//')" != "$(sed 's/[[:space:]]*$//' "${inp%.inp}.out")" ]]; then
+      ok=0; echo "[WA ] $name.py  test $(basename "$inp")"
+    fi
+  done
+  if [[ $ok -eq 1 ]]; then echo "[OK ] $name.py ($n test)"; pass=$((pass+1)); else fail=$((fail+1)); failed+=("$name.py"); fi
+done
 echo "-----"
 echo "Đạt: $pass   Sai: $fail ${failed[*]:-}"
 [[ $fail -eq 0 ]]

@@ -1,0 +1,11 @@
+{
+  "polygon_name": "hsg-hoahoc",
+  "title": "Hóa học",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [1],
+  "legend": "Cho phương trình hóa học sau: $3\\,\\mathrm{Fe} + 2\\,\\mathrm{O_2} \\rightarrow \\mathrm{Fe_3O_4}$.\n\nBiết số mol của $\\mathrm{Fe}$ là $A$, số mol của $\\mathrm{O_2}$ là $B$. Hãy đưa ra phần nguyên số mol của chất sản phẩm $\\mathrm{Fe_3O_4}$.",
+  "input": "Gồm hai số tự nhiên $A$, $B$ ($0 \\le A, B \\le 10^{18}$).",
+  "output": "Ghi kết quả bài toán.",
+  "notes": "\\textit{Nguồn: HSG lớp 9 TP Hà Nội 2024, bài 1.}"
+}

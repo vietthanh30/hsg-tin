@@ -1,0 +1,11 @@
+{
+  "polygon_name": "hsg-cathinh",
+  "title": "Cắt hình",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [1],
+  "legend": "Cho một tờ giấy hình chữ nhật kích thước $M$ (cm) $\\times$ $N$ (cm) và một số tự nhiên $K$.\n\nNếu cắt những hình vuông có kích thước $K$ (cm) $\\times$ $K$ (cm) từ tờ giấy này thì diện tích còn lại nhỏ nhất là bao nhiêu cm$^2$?",
+  "input": "Gồm ba số tự nhiên $M$, $N$, $K$, mỗi số trên một dòng ($1 \\le M, N, K \\le 10^9$).",
+  "output": "Ghi một số nguyên duy nhất là kết quả của bài toán.",
+  "notes": "Tờ giấy $8 \\times 7$, cắt được $2 \\times 2 = 4$ hình vuông $3 \\times 3$, phần còn lại có diện tích $56 - 36 = 20$.\n\n\\textit{Nguồn: HSG lớp 9 TP Hà Nội 2025, bài 1.}"
+}

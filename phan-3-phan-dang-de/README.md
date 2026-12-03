@@ -4,7 +4,22 @@ Phân tích **64 bài** (đánh số 1–66, bài 36 trống, bỏ bài 35 EGGS)
 
 - 📋 [Danh sách 66 bài – tra cứu nhanh](danh-sach-bai.md)
 - 📄 Mỗi bài trong các file dạng hiện sẵn đề gốc đầy đủ (ảnh trong [`de-goc/`](de-goc/)); hướng giải được ẩn trong mục **"💡 Hướng giải"** — tự làm trước rồi mới mở
-- 💻 [Lời giải C++ đã kiểm thử](loi-giai/) (41 bài; chạy `./scripts/test.sh` ở thư mục gốc)
+- 💻 [Lời giải C++ đã kiểm thử](loi-giai/) (48 bài C++, 12 bài có thêm bản Python; chạy `./scripts/test.sh` ở thư mục gốc)
+- 🧪 **Bộ test cho cả 64 bài** (9–15 test mỗi bài, tổng 720) trong `loi-giai/<MA_BAI>/tests/` — kể cả 23 bài chưa có lời giải mẫu. Tự làm bài trong `exe/` rồi chấm bằng `make cham BAI=<MA_BAI>`. Chấm cả lớp bằng Themis: `make themis` xuất toàn bộ test sang cấu trúc thư mục của Themis (`.build/themis/` và `.build/themis.zip`).
+
+<details><summary>Test được tạo thế nào, và các chỗ đề chưa rõ</summary>
+
+- Mỗi bài có: ví dụ trong đề, trường hợp biên (giá trị nhỏ nhất/lớn nhất, "không tồn tại"), test ngẫu nhiên nhỏ và test lớn theo từng subtask.
+- Đáp án được tính bằng một lời giải vét cạn viết độc lập. Bài có lời giải mẫu: vét cạn và lời giải mẫu phải cho cùng kết quả trên mọi test vét cạn chạy kịp; test lớn lấy đáp án từ lời giải mẫu. Bài chưa có lời giải mẫu: đáp án lấy từ vét cạn (và đối chiếu thêm với lời giải ở Phần 1 nếu có), nên test lớn nhất chỉ ở cỡ vét cạn chạy được, chưa đủ để kiểm tra giới hạn thời gian.
+- File test lớn được giữ dưới khoảng 2 MB, nên nhiều bài chưa có test đúng giới hạn tối đa của đề.
+- Cách hiểu đã chọn ở những chỗ đề chưa rõ:
+  - **DOANTOT:** đoạn mới chạm nhiều tập đẹp thì gộp tất cả thành một tập (đúng quy tắc "hai tập giao nhau thì gộp").
+  - **MHKM:** khi nhiều cách mua cùng đạt giá trị lớn nhất, chọn cách có k₁ lớn nhất, rồi k₂ lớn nhất, …
+  - **TBG:** ví dụ 2 trong đề ghi thiếu số ("10 2"); test dùng "10 3 2" cho khớp lời giải thích.
+  - **DUONGBANG:** đường băng được đặt theo cả hai chiều (d hàng × r cột hoặc r hàng × d cột).
+  - **XCLN:** in số đã bỏ chữ số 0 ở đầu; không có xâu chung toàn chữ số thì in -1.
+
+</details>
 
 ## 1. Thống kê theo dạng
 

@@ -26,25 +26,25 @@ Bấm vào **mã bài** để xem đề gốc đầy đủ (ảnh trích từ PD
 | 17 | [TPS](de-goc/TPS.png) | Trạm phát sóng | HSG 2023 | 3 | [5.9](dang-05-sap-xep-tham-lam-nhi-phan.md#59-tps--trạm-phát-sóng--hsg-2023-bài-3--) | ★★★ | ✅ |
 | 18 | [TL](de-goc/TL.png) | Triển lãm | HSG 2023 | 4 | [5.6](dang-05-sap-xep-tham-lam-nhi-phan.md#56-tl--triển-lãm--hsg-2023-bài-4--) | ★★★ | ✅ |
 | 19 | [DD](de-goc/DD.png) | Dãy đẹp | HSG 2023 | 5 | [4.11](dang-04-dem-cong-don.md#411-dd--dãy-đẹp--hsg-2023-bài-5--) | ★★★ | |
-| 20 | [HONSO](de-goc/HONSO.png) | Hỗn số | THT-SK 2022 | 1 | [1.12](dang-01-co-ban.md#112-honso--hỗn-số--tht-2022-vòng-sk-bài-1--) | ★★ | (P1) |
+| 20 | [HONSO](de-goc/HONSO.png) | Hỗn số | THT-SK 2022 | 1 | [1.12](dang-01-co-ban.md#112-honso--hỗn-số--tht-2022-vòng-sk-bài-1--) | ★★ | ✅ |
 | 21 | [TIMSO3](de-goc/TIMSO3.png) | Tìm số | THT-SK 2022 | 2 | [2.12](dang-02-so-hoc-chu-so.md#212-timso3--tìm-số--tht-2022-vòng-sk-bài-2--) | ★★ | ✅ |
 | 22 | [CHIAMANG](de-goc/CHIAMANG.png) | Chia mảng | THT-SK 2022 | 3 | [4.7](dang-04-dem-cong-don.md#47-chiamang--chia-mảng--tht-2022-vòng-sk-bài-3--) | ★★★ | |
 | 23 | [EVENPAIR](de-goc/EVENPAIR.png) | Cặp số chẵn | THT-CK 2022 | 1 | [1.7](dang-01-co-ban.md#17-evenpair--cặp-số-chẵn--tht-2022-vòng-ck-bài-1--) | ★ | ✅ |
 | 24 | [BONUS2](de-goc/BONUS2.png) | Phần thưởng | THT-CK 2022 | 2 | [4.10](dang-04-dem-cong-don.md#410-bonus2--phần-thưởng--tht-2022-vòng-ck-bài-2--) | ★★ | ✅ |
 | 25 | [IMPPOS](de-goc/IMPPOS.png) | Vị trí quan trọng | THT-CK 2022 | 3 | [6.4](dang-06-quy-hoach-dong.md#64-imppos--vị-trí-quan-trọng--tht-2022-vòng-ck-bài-3--) | ★★★ | ✅ |
-| 26 | [DRB](de-goc/DRB.png) | Đua robot | HSG 2022 | 1 | [1.8](dang-01-co-ban.md#18-drb--đua-robot--hsg-2022-bài-1--) | ★ | (P1) |
+| 26 | [DRB](de-goc/DRB.png) | Đua robot | HSG 2022 | 1 | [1.8](dang-01-co-ban.md#18-drb--đua-robot--hsg-2022-bài-1--) | ★ | ✅ |
 | 27 | [ARN](de-goc/ARN.png) | Chuỗi ARN | HSG 2022 | 2 | [3.3](dang-03-xau.md#33-arn--chuỗi-arn--hsg-2022-bài-2--) | ★ | (P1) |
-| 28 | [TBG](de-goc/TBG.png) | Tải bài giảng | HSG 2022 | 3 | [1.9](dang-01-co-ban.md#19-tbg--tải-bài-giảng--hsg-2022-bài-3--) | ★ | |
+| 28 | [TBG](de-goc/TBG.png) | Tải bài giảng | HSG 2022 | 3 | [1.9](dang-01-co-ban.md#19-tbg--tải-bài-giảng--hsg-2022-bài-3--) | ★ | ✅ |
 | 29 | [HCN1](de-goc/HCN1.png) | Hình chữ nhật | HSG 2022 | 4 | [7.4](dang-07-bang-loang-tap-doan.md#74-hcn1--hình-chữ-nhật--hsg-2022-bài-4--) | ★★★ | |
 | 30 | [VNI](de-goc/VNI.png) | Cổ phiếu VNI | HSG 2022 | 5 | [5.4](dang-05-sap-xep-tham-lam-nhi-phan.md#54-vni--cổ-phiếu-vni--hsg-2022-bài-5--) | ★★ | ✅ |
 | 31 | [MAXPRO1](de-goc/MAXPRO1.png) | Tích lớn nhất | HSG 2021 | 1 | [1.10](dang-01-co-ban.md#110-maxpro1--tích-lớn-nhất--hsg-2021-bài-1--) | ★★ | ✅ |
-| 32 | [VOTE](de-goc/VOTE.png) | Bỏ phiếu | HSG 2021 | 2 | [1.11](dang-01-co-ban.md#111-vote--bỏ-phiếu--hsg-2021-bài-2--) | ★ | |
+| 32 | [VOTE](de-goc/VOTE.png) | Bỏ phiếu | HSG 2021 | 2 | [1.11](dang-01-co-ban.md#111-vote--bỏ-phiếu--hsg-2021-bài-2--) | ★ | ✅ |
 | 33 | [DELROW](de-goc/DELROW.png) | Xóa dòng | HSG 2021 | 3 | [3.9](dang-03-xau.md#39-delrow--xóa-dòng--hsg-2021-bài-3--) | ★★★ | |
 | 34 | [ITABLE1](de-goc/ITABLE1.png) | Tăng bảng | HSG 2021 | 4 | [4.9](dang-04-dem-cong-don.md#49-itable1--tăng-bảng--hsg-2021-bài-4--) | ★★★ | ✅ |
 | 35 | — | (đã bỏ: EGGS – Đếm trứng) | | | | | |
 | 36 | — | (trống trong tài liệu) | | | | | |
 | 37 | [DCB](de-goc/DCB.png) | Đoạn cân bằng | THT-SK 2021 | 2 | [4.8](dang-04-dem-cong-don.md#48-dcb--đoạn-cân-bằng--tht-2021-vòng-sk-bài-2--) | ★★★ | ✅ |
-| 38 | [PUZZLE](de-goc/PUZZLE.png) | Ghép hình | THT-CK 2021 | 1 | [1.13](dang-01-co-ban.md#113-puzzle--ghép-hình--tht-2021-vòng-ck-bài-1--) | ★★ | |
+| 38 | [PUZZLE](de-goc/PUZZLE.png) | Ghép hình | THT-CK 2021 | 1 | [1.13](dang-01-co-ban.md#113-puzzle--ghép-hình--tht-2021-vòng-ck-bài-1--) | ★★ | ✅ |
 | 39 | [GROBOT](de-goc/GROBOT.png) | Robot tặng quà | THT-CK 2021 | 2 | [2.14](dang-02-so-hoc-chu-so.md#214-grobot--robot-tặng-quà--tht-2021-vòng-ck-bài-2--) | ★★★ | ✅ |
 | 40 | [KCSD](de-goc/KCSD.png) | Tìm k chữ số đầu | HSG 2020 | 1 | [2.9](dang-02-so-hoc-chu-so.md#29-kcsd--tìm-k-chữ-số-đầu--hsg-2020-bài-1--) | ★★ | ✅ |
 | 41 | [CHUDE](de-goc/CHUDE.png) | Chủ đề | HSG 2020 | 2 | [4.1](dang-04-dem-cong-don.md#41-chude--chủ-đề--hsg-2020-bài-2--) | ★ | |
@@ -65,8 +65,8 @@ Bấm vào **mã bài** để xem đề gốc đầy đủ (ảnh trích từ PD
 | 56 | [SIEUTHI](de-goc/SIEUTHI.png) | Siêu thị | HSG 2017 | 2 | [5.2](dang-05-sap-xep-tham-lam-nhi-phan.md#52-sieuthi--siêu-thị--hsg-2017-bài-2--) | ★ | ✅ |
 | 57 | [BDXKT](de-goc/BDXKT.png) | Biến đổi xâu ký tự | HSG 2017 | 3 | [3.4](dang-03-xau.md#34-bdxkt--biến-đổi-xâu-ký-tự--hsg-2017-bài-3--) | ★★ | (P1) |
 | 58 | [DUONGBANG](de-goc/DUONGBANG.png) | Xây dựng đường băng | HSG 2017 | 4 | [4.6](dang-04-dem-cong-don.md#46-duongbang--xây-dựng-đường-băng--hsg-2017-bài-4--) | ★★ | ✅ |
-| 59 | [TICHDU](de-goc/TICHDU.png) | Tích lấy dư | HSG 2016 | 1 | [1.6](dang-01-co-ban.md#16-tichdu--tích-lấy-dư--hsg-2016-bài-1--) | ★ | (P1) |
-| 60 | [DIEMTHUONG](de-goc/DIEMTHUONG.png) | Điểm thưởng | HSG 2016 | 2 | [1.5](dang-01-co-ban.md#15-diemthuong--điểm-thưởng--hsg-2016-bài-2--) | ★ | |
+| 59 | [TICHDU](de-goc/TICHDU.png) | Tích lấy dư | HSG 2016 | 1 | [1.6](dang-01-co-ban.md#16-tichdu--tích-lấy-dư--hsg-2016-bài-1--) | ★ | ✅ |
+| 60 | [DIEMTHUONG](de-goc/DIEMTHUONG.png) | Điểm thưởng | HSG 2016 | 2 | [1.5](dang-01-co-ban.md#15-diemthuong--điểm-thưởng--hsg-2016-bài-2--) | ★ | ✅ |
 | 61 | [TIMXAU](de-goc/TIMXAU.png) | Tìm xâu | HSG 2016 | 3 | [3.6](dang-03-xau.md#36-timxau--tìm-xâu--hsg-2016-bài-3--) | ★★ | (P1) |
 | 62 | [DCC](de-goc/DCC.png) | Di chuyển cây | HSG 2016 | 4 | [7.1](dang-07-bang-loang-tap-doan.md#71-dcc--di-chuyển-cây--hsg-2016-bài-4--) | ★ | (P1) |
 | 63 | [PHUONGTRINH](de-goc/PHUONGTRINH.png) | Phương trình | HSG 2015 | 1 | [2.13](dang-02-so-hoc-chu-so.md#213-phuongtrinh--phương-trình--hsg-2015-bài-1--) | ★★★ | ✅ |

@@ -32,7 +32,7 @@ make cham BAI=CATHINH
 Lệnh này biên dịch `exe/CATHINH/CATHINH.cpp` (file chạy được để trong `.build/exe/`, không làm bẩn thư mục) rồi chạy với:
 
 1. test tự tạo trong `exe/CATHINH/tests/` (nếu có);
-2. test của lời giải mẫu `phan-3-phan-dang-de/loi-giai/CATHINH/tests/` (nếu bài đó có lời giải mẫu).
+2. test của bài trong `phan-3-phan-dang-de/loi-giai/CATHINH/tests/` (cả 64 bài của Phần 3 đều có, kể cả bài chưa có lời giải mẫu).
 
 Không có test nào thì chỉ kiểm tra biên dịch. Chạy tay: `.build/exe/CATHINH < input.txt`.
 

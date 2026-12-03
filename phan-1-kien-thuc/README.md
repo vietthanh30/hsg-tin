@@ -4,7 +4,7 @@ Phần này có **hai bản song song**, cùng 7 bài và cùng bộ bài tập,
 
 | Ngôn ngữ | Vào học | Điểm khác biệt chính |
 |---|---|---|
-| **C++** | [cpp/](cpp/README.md) | `freopen`, tràn số (`long long`, `__int128`), STL |
+| **C++** | [cpp/](cpp/README.md) | `freopen`, tràn số (`long long`, nhân Ấn Độ), STL |
 | **Python** | [python/](python/README.md) | đọc dữ liệu bằng `sys.stdin`, không tràn số nhưng có bẫy `/` và `//` với số âm, thư viện chuẩn (`bisect`, `Counter`, `deque`, `heapq`), viết code cho đủ nhanh |
 
 | # | Bài | C++ | Python |

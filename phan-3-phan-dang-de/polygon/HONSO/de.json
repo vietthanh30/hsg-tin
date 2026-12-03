@@ -1,0 +1,14 @@
+{
+  "polygon_name": "hsg-honso",
+  "title": "Hỗn số",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [
+    1,
+    2
+  ],
+  "legend": "Hỗn số $a\\,\\frac{b}{c}$ ($c \\ne 0$) có $a$ là phần nguyên, $b$ là tử số, $c$ là mẫu số. Ta có cách chuyển từ hỗn số thành phân số như sau: $a\\,\\frac{b}{c} = \\frac{a \\times c + b}{c}$.\n\nCho ba số nguyên $x$, $y$, $z$. Tìm hỗn số lớn nhất được tạo bởi ba số đó.",
+  "input": "Gồm ba dòng, mỗi dòng gồm một số nguyên tương ứng với ba số $x$, $y$, $z$ ($|x|, |y|, |z| \\le 10^9$).",
+  "output": "Một dòng chứa ba số tương ứng với phần nguyên, tử số và mẫu số của hỗn số tìm được. Nếu không tìm được hỗn số, in ra $-1$.",
+  "notes": "Ví dụ 1: hỗn số lớn nhất là $6\\,\\frac{4}{2}$. Ví dụ 2: hỗn số lớn nhất là $8\\,\\frac{0}{6}$.\n\n\\textit{Nguồn: Tin học trẻ 2022 vòng sơ khảo, bài 1.}"
+}

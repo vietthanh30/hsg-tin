@@ -1,0 +1,13 @@
+{
+  "polygon_name": "hsg-tichdu",
+  "title": "Tích lấy dư",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [
+    1
+  ],
+  "legend": "Cho ba số nguyên dương $a$, $b$, $c$. Tìm số dư của phép chia tích các số nguyên trong đoạn $[a, b]$ cho số $c$.",
+  "input": "Chứa ba số $a$, $b$, $c$ ($1 \\le a < b \\le 10^4$, $1 < c \\le 10^9$).",
+  "output": "Ghi ra số dư tìm được.",
+  "notes": "$5 \\times 6 \\times 7 \\times 8 \\times 9 \\times 10 \\bmod 11 = 5$.\n\n\\textit{Nguồn: HSG lớp 9 TP Hà Nội 2016, bài 1.}"
+}

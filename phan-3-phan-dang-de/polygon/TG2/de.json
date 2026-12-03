@@ -1,0 +1,11 @@
+{
+  "polygon_name": "hsg-tg2",
+  "title": "Thời gian",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [1],
+  "legend": "Trung tâm lái xe tổ chức một đợt sát hạch vào lúc 8 giờ 00 phút sáng. Thời gian thực hiện bài sát hạch tối đa 100 phút. Đợt sát hạch gồm $N$ thí sinh được đánh số từ $1$ đến $N$. Thí sinh thứ $i$ hoàn thành bài sát hạch đúng $T_i$ phút ($1 \\le i \\le N$).\n\nHãy lập trình đưa ra thời điểm kết thúc bài sát hạch của mỗi thí sinh.",
+  "input": "\\begin{itemize}\n\\item Dòng đầu tiên chứa một số nguyên $N$ là số lượng thí sinh ($1 \\le N \\le 20$).\n\\item Dòng thứ $i$ trong $N$ dòng tiếp theo chứa một số nguyên $T_i$ là thời gian hoàn thành bài sát hạch của thí sinh thứ $i$ ($0 < T_i \\le 100$).\n\\end{itemize}",
+  "output": "Gồm $N$ dòng, mỗi dòng là thời điểm kết thúc bài sát hạch của từng thí sinh theo dạng \\texttt{giờ:phút} (không chứa dấu cách). Nếu giờ hoặc phút nhỏ hơn 10 thì ghi thêm một chữ số 0 ở đầu (ví dụ: 8 giờ 5 phút viết là \\texttt{08:05}).",
+  "notes": "\\textit{Nguồn: HSG lớp 9 TP Hà Nội 2023, bài 1.}"
+}

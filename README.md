@@ -6,7 +6,7 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 |---|---|---|
 | **1. Kiến thức để thi** | Ngôn ngữ + kỹ năng thi, **hai bản C++ và Python**: nhập/xuất, tràn số (C++) / bẫy chia và tốc độ (Python), xâu, STL / thư viện chuẩn, độ phức tạp, chiến thuật subtask. Mỗi bài có lý thuyết, code mẫu, bài tập + lời giải | [phan-1-kien-thuc](phan-1-kien-thuc/README.md) |
 | **2. Thuật toán tham khảo** | Toàn văn *Cẩm nang thuật toán* (14 chương, 65 bài luyện) + bản PDF đầy đủ, **hai bản**: C++ (chép nguyên văn, code mẫu C++/Pascal) và Python (code viết lại, đã chạy thử): kỹ thuật nhập/xuất, số lớn, công thức toán, mảng đếm, đoạn con, bảng con, số học, tổ hợp, sắp xếp – TKNP, QHĐ, quay lui – chia để trị, stack/queue/deque, loang, CTDL nâng cao | [phan-2-thuat-toan](phan-2-thuat-toan/README.md) |
-| **3. Phân dạng đề thi** | 64 bài của bộ đề Hà Nội (2015–2025) chia thành 7 dạng theo Tập 2 (đánh số bài trùng Tập 2), hướng giải + subtask từng bài, **41 lời giải C++ đã kiểm thử** | [phan-3-phan-dang-de](phan-3-phan-dang-de/README.md) |
+| **3. Phân dạng đề thi** | 64 bài của bộ đề Hà Nội (2015–2025) chia thành 7 dạng theo Tập 2 (đánh số bài trùng Tập 2), hướng giải + subtask từng bài, **48 lời giải C++ (12 bài có thêm Python) đã kiểm thử** | [phan-3-phan-dang-de](phan-3-phan-dang-de/README.md) |
 
 ## Cấu trúc thư mục
 
@@ -25,7 +25,7 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 │   ├── danh-sach-bai.md       bảng tra 66 bài
 │   ├── dang-01 … dang-07      từng dạng: đề đầy đủ (ảnh), dấu hiệu, kỹ thuật, hướng giải
 │   ├── de-goc/<MA_BAI>.png    ảnh đề gốc trích từ PDF
-│   └── loi-giai/<MA_BAI>/     <MA_BAI>.cpp + tests/*.inp, *.out
+│   └── loi-giai/<MA_BAI>/     <MA_BAI>.cpp (48 bài), <MA_BAI>.py (12 bài) + tests/*.inp, *.out (cả 64 bài)
 ├── exe/                       bài tập tự làm: exe/<MA_BAI>/<MA_BAI>.cpp (make bai / make cham)
 └── scripts/
     ├── test.sh                biên dịch và chấm các lời giải
@@ -42,7 +42,7 @@ make test                 # chấm tất cả lời giải  (hoặc ./scripts/te
 make test BAI=DAYDEN      # chấm một bài
 make docs                 # kiểm tra code mẫu C++ và Python trong các file .md
 make bai BAI=DAYDEN       # tạo bài tự làm exe/DAYDEN/DAYDEN.cpp từ khung
-make cham BAI=DAYDEN      # chấm bài tự làm (test tự tạo + test của lời giải mẫu)
+make cham BAI=DAYDEN      # chấm bài tự làm (test tự tạo + test của bài trong Phần 3)
 ```
 
 Trích lại ảnh đề (ví dụ khi có bản PDF mới):

@@ -9,11 +9,12 @@ Tràn số là nguyên nhân mất điểm số 1 của học sinh. Đề Hà N�
 | `int` | ≈ ±2,1·10^9 | chỉ số mảng, số ≤ 10^9 **và** không nhân với nhau |
 | `long long` | ≈ ±9,2·10^18 | **mặc định** khi đề cho số ≥ 10^9 hoặc có phép nhân/tổng |
 | `unsigned long long` | 0 … 1,8·10^19 | hiếm, khi cần gấp đôi phạm vi |
-| `__int128` | ≈ ±1,7·10^38 | nhân hai số 10^18 (bài MAXPRO1). Không `cin/cout` trực tiếp được |
 | `double` | ~15 chữ số chính xác | số thực; **không** dùng cho số nguyên lớn |
 | `long double` | ~18 chữ số | `sqrtl`, so sánh phân số lớn |
 
 > **Quy tắc vàng:** đề có số ≥ 10^9, có tổng của nhiều số, hoặc có phép nhân → dùng `long long` cho **mọi** biến liên quan.
+
+> **Không dùng `__int128` khi thi HSG.** Đây là kiểu riêng của trình dịch GCC bản **64-bit**, không thuộc C++ chuẩn. Máy chấm (Themis kèm trình dịch cài sẵn) có thể là bản 32-bit, khi đó bài dùng `__int128` **lỗi biên dịch và mất trọn điểm**. Khi số vượt `long long`, dùng các cách ở mục 2 bên dưới: nhân Ấn Độ, so sánh bằng phép chia, hoặc xét dấu.
 
 ## 2. Các bẫy tràn số
 
@@ -34,6 +35,33 @@ int main() {
 ```
 
 **Kiểm tra nhanh trước khi nộp:** với giới hạn lớn nhất, kết quả lớn cỡ nào? Ví dụ bài CATHINH: M·N ≤ 10^18 < 9,2·10^18 → `long long` vừa đủ.
+
+**Khi tích vượt cả `long long`** (hai số tới 10^18, tích tới 10^36), có ba kỹ thuật thay cho `__int128`:
+
+1. **Nhân Ấn Độ** để tính a·b mod m với a, b, m tới 10^18. Tách b theo các bit, cộng dồn a·2^k; mỗi phép cộng < 2·10^18 nên không tràn.
+2. **So sánh bằng phép chia:** muốn kiểm tra a·b ≤ M (a > 0) thì kiểm tra b ≤ M / a (chia nguyên), không cần nhân.
+3. **Xét dấu thay vì tính tích:** ví dụ bài MAXPRO1 chỉ cần biết cặp nào cho tích lớn nhất, nên không phải nhân ra.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+long long nhanAnDo(long long a, long long b, long long m) {   // a, b >= 0, m <= 10^18
+    a %= m; b %= m;
+    long long r = 0;
+    while (b > 0) {
+        if (b & 1) r = (r + a) % m;   // r + a < 2*10^18: không tràn
+        a = (a + a) % m;
+        b >>= 1;
+    }
+    return r;
+}
+int main() {
+    long long a = 1000000000000000000LL, b = 999999999999999999LL, m = 1000000007;
+    cout << nhanAnDo(a, b, m) << "\n";                     // a*b mod m, dù a*b ~ 10^36
+    long long M = 4000000000000000000LL;
+    cout << (b <= M / a ? "a*b <= M" : "a*b > M") << "\n"; // so sánh không cần nhân
+}
+```
 
 ## 3. Chia nguyên, chia lấy dư, làm tròn
 

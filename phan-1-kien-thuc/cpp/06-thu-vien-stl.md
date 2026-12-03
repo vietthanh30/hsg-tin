@@ -124,7 +124,7 @@ int main() {
 
 **6.3.** Cho n số và q truy vấn x: in số phần tử ≤ x.
 
-**6.4. (HONSO – THT 2022)** Cho 3 số nguyên, hoán vị thành hỗn số a b/c (c ≠ 0) lớn nhất. *(dùng `next_permutation`, so sánh phân số bằng nhân chéo với `__int128` hoặc `long double`)*
+**6.4. (HONSO – THT 2022)** Cho 3 số nguyên, hoán vị thành hỗn số a b/c (c ≠ 0) lớn nhất. *(dùng `next_permutation`; so sánh phân số mà không tràn `long long`)*
 
 <details><summary>Lời giải 6.1</summary>
 
@@ -211,24 +211,32 @@ int main() {
 
 <details><summary>Lời giải 6.4</summary>
 
-Thử cả 6 hoán vị bằng `next_permutation`, bỏ hoán vị có c = 0. Giá trị hỗn số là (a·c + b)/c; so sánh hai phân số bằng nhân chéo (sau khi đưa mẫu về dương). Tử số tới 10^18 nên tích chéo tới 10^27, phải dùng `__int128`.
+Thử cả 6 hoán vị bằng `next_permutation`, bỏ hoán vị có c = 0. Giá trị hỗn số là (a·c + b)/c, tử số tới 10^18. Nếu nhân chéo hai phân số thì tích tới 10^27, tràn `long long`. **Không dùng `__int128`** (xem Bài 2). Thay vào đó, viết mỗi phân số thành *phần nguyên q + phần dư r/d* (d > 0, 0 ≤ r < d), so q trước; nếu bằng nhau mới so r₁·d₂ với r₂·d₁. Vì r < d ≤ 10^9 nên tích < 10^18, không tràn.
 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+struct HonSo { long long q, r, d; };            // giá trị = q + r/d
+HonSo tao(long long a, long long b, long long c) {
+    long long t = a * c + b, d = c;              // |a*c + b| <= 10^18 + 10^9: vừa long long
+    if (d < 0) { t = -t; d = -d; }               // đưa mẫu về dương
+    long long q = t / d, r = t % d;
+    if (r < 0) { q--; r += d; }                  // C++ chia làm tròn về 0 -> chỉnh thành làm tròn xuống
+    return {q, r, d};
+}
+bool lonHon(HonSo x, HonSo y) {
+    if (x.q != y.q) return x.q > y.q;
+    return x.r * y.d > y.r * x.d;                // r < d <= 10^9 -> tích < 10^18
+}
 int main() {
     vector<long long> v(3); for (auto &x : v) cin >> x;
-    sort(v.begin(), v.end());                     // next_permutation cần bắt đầu từ dãy tăng
-    bool found = false; long long A = 0, B = 0, C = 1;
+    sort(v.begin(), v.end());                    // next_permutation cần bắt đầu từ dãy tăng
+    bool found = false; long long A = 0, B = 0, C = 1; HonSo best{};
     do {
         long long a = v[0], b = v[1], c = v[2];
-        if (c == 0) continue;                     // trong do-while, continue nhảy tới điều kiện
-        // giá trị = (a*c + b)/c. Đưa mẫu về dương để so sánh nhân chéo.
-        __int128 num = (__int128)a * c + b, den = c;
-        if (den < 0) { num = -num; den = -den; }
-        __int128 bn = (__int128)A * C + B, bd = C;
-        if (bd < 0) { bn = -bn; bd = -bd; }
-        if (!found || num * bd > bn * den) { found = true; A = a; B = b; C = c; }
+        if (c == 0) continue;                    // trong do-while, continue nhảy tới điều kiện
+        HonSo h = tao(a, b, c);
+        if (!found || lonHon(h, best)) { found = true; best = h; A = a; B = b; C = c; }
     } while (next_permutation(v.begin(), v.end()));
     if (!found) cout << -1 << "\n"; else cout << A << " " << B << " " << C << "\n";
 }

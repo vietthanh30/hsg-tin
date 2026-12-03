@@ -1,0 +1,13 @@
+{
+  "polygon_name": "hsg-diemthuong",
+  "title": "Điểm thưởng",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [
+    1
+  ],
+  "legend": "Trong cuộc thi Tin học trẻ, mỗi thí sinh phải trả lời $n$ câu hỏi. Ban tổ chức đưa ra $n$ số điểm thưởng $a_1, a_2, \\ldots, a_n$. Theo thể lệ, thí sinh trả lời đúng $k$ câu hỏi ($1 \\le k \\le n$) sẽ nhận được số điểm thưởng bằng số lớn nhất trong các số $a_1, a_2, \\ldots, a_k$.\n\nHãy xác định số điểm thưởng của thí sinh tương ứng với mỗi giá trị $k$ từ $1$ đến $n$.",
+  "input": "\\begin{itemize}\n\\item Dòng đầu chứa số nguyên dương $n$ không vượt quá $30000$;\n\\item Dòng thứ hai chứa $n$ số nguyên dương $a_1, a_2, \\ldots, a_n$, mỗi số không vượt quá $10^3$.\n\\end{itemize}",
+  "output": "Một dòng gồm $n$ số là điểm thưởng cho thí sinh trả lời đúng lần lượt $1, 2, \\ldots, n$ câu hỏi.",
+  "notes": "\\textit{Nguồn: HSG lớp 9 TP Hà Nội 2016, bài 2.}"
+}

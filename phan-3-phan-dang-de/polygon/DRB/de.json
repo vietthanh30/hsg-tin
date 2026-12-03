@@ -1,0 +1,14 @@
+{
+  "polygon_name": "hsg-drb",
+  "title": "Đua robot",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [
+    1,
+    2
+  ],
+  "legend": "Có hai con robot đang chuyển động thẳng đều, cùng chiều trên cùng một con đường: robot thứ nhất đang ở vị trí $S_1$ di chuyển với vận tốc $V_1$ m/s, robot thứ hai đang ở vị trí $S_2$ di chuyển với vận tốc $V_2$ m/s. Hỏi sau bao lâu thì hai robot gặp nhau?",
+  "input": "\\begin{itemize}\n\\item Dòng đầu tiên gồm số nguyên dương $S_1$ mô tả vị trí của robot thứ nhất;\n\\item Dòng thứ hai gồm số nguyên dương $V_1$ mô tả vận tốc của robot thứ nhất;\n\\item Dòng thứ ba gồm số nguyên dương $S_2$ mô tả vị trí của robot thứ hai;\n\\item Dòng thứ tư gồm số nguyên dương $V_2$ mô tả vận tốc của robot thứ hai.\n\\end{itemize}\nKhoảng cách tính bằng mét, thời gian tính bằng giây; $S_1 \\ne S_2$; $S_1, S_2, V_1, V_2 \\le 10^9$.",
+  "output": "In ra một số nguyên là phần nguyên của thời gian mà hai robot gặp nhau. Nếu hai robot không thể gặp nhau thì in ra $-1$.",
+  "notes": "Ví dụ 1: sau $2.5$ giây hai robot gặp nhau ($2 + 5 \\times 2.5 = 14.5$ và $7 + 3 \\times 2.5 = 14.5$), phần nguyên là $2$.\n\nVí dụ 2: hai robot đi càng xa nhau.\n\n\\textit{Nguồn: HSG lớp 9 TP Hà Nội 2022, bài 1.}"
+}
