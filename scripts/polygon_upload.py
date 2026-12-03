@@ -4,6 +4,7 @@
     python3 scripts/polygon_upload.py CATHINH HOAHOC TG2
     python3 scripts/polygon_upload.py --dry CATHINH      # chỉ kiểm tra dữ liệu, không gửi gì
     python3 scripts/polygon_upload.py --chi-de CATHINH   # chỉ cập nhật đề (không tải lại test, lời giải)
+    python3 scripts/polygon_upload.py --chi-phu-tro CATHINH   # chỉ gắn tag + test cho validator
 
 Mỗi bài cần:
     phan-3-phan-dang-de/polygon/<BAI>/de.json        đề (dạng chữ, markup kiểu TeX của Polygon) + giới hạn
@@ -74,7 +75,25 @@ def load(bai):
     return de, val, sol, tests
 
 
-def upload(pg, bai, chi_de=False):
+def the_va_test_validator(pg, pid, bai, tests):
+    """Gắn thẻ (tag) và thêm test cho chính validator, để Polygon hết cảnh báo
+    "No tags" / "No validator tests"."""
+    dang = None
+    for f in sorted(glob.glob(os.path.join(P3, "dang-*.md"))):
+        if f" {bai} – " in open(f, encoding="utf-8").read():
+            dang = os.path.basename(f).split("-")[1]          # dang-01-co-ban.md -> "01"
+    tags = ["hsg-ha-noi"] + ([f"dang-{int(dang)}"] if dang else [])
+    pg.call("problem.saveTags", problemId=pid, tags=",".join(tags))
+    hop_le = open(tests[0], encoding="utf-8").read()
+    vtests = [(hop_le, "VALID"),                 # test ví dụ: phải hợp lệ
+              ("abc\n", "INVALID"),              # sai kiểu dữ liệu
+              (hop_le + "0\n", "INVALID"),       # thừa dữ liệu ở cuối
+              (hop_le.replace("\n", " \n", 1), "INVALID")]   # thừa dấu cách cuối dòng
+    for k, (inp, verdict) in enumerate(vtests, 1):
+        pg.call("problem.saveValidatorTest", problemId=pid, testIndex=k, testInput=inp, testVerdict=verdict)
+
+
+def upload(pg, bai, chi_de=False, chi_phu_tro=False):
     de, val, sol, tests = load(bai)
     name = de["polygon_name"]
     found = [p for p in pg.call("problems.list", name=name) if p["name"] == name]
@@ -89,6 +108,11 @@ def upload(pg, bai, chi_de=False):
     for lang in ("vietnamese", "english"):
         pg.call("problem.saveStatement", problemId=pid, lang=lang, encoding="UTF-8",
                 name=de["title"], legend=de["legend"], input=de["input"], output=de["output"], notes=de.get("notes", ""))
+    if chi_phu_tro:
+        the_va_test_validator(pg, pid, bai, tests)
+        pg.call("problem.commitChanges", problemId=pid, minorChanges=True, message="Thêm tag và test cho validator")
+        pg.call("problem.buildPackage", problemId=pid, full=False, verify=True)
+        print(f"{bai}: đã thêm tag và test cho validator"); return
     if chi_de:
         pg.call("problem.commitChanges", problemId=pid, minorChanges=True, message="Cập nhật đề")
         pg.call("problem.buildPackage", problemId=pid, full=False, verify=True)
@@ -108,6 +132,7 @@ def upload(pg, bai, chi_de=False):
         pg.call("problem.saveTest", problemId=pid, testset="tests", testIndex=k,
                 testInput=open(f, encoding="utf-8").read(), testUseInStatements=(k in samples))
     print(f"{bai}: đã tải {len(tests)} test ({len(samples)} test ví dụ)")
+    the_va_test_validator(pg, pid, bai, tests)
     pg.call("problem.commitChanges", problemId=pid, minorChanges=True, message="Tải lên từ repo HSG")
     pg.call("problem.buildPackage", problemId=pid, full=False, verify=True)
     print(f"{bai}: đã commit và yêu cầu build package (kiểm tra kết quả trên Polygon)")
@@ -117,6 +142,7 @@ def main():
     args = sys.argv[1:]
     dry = "--dry" in args
     chi_de = "--chi-de" in args
+    chi_phu_tro = "--chi-phu-tro" in args
     names = [a for a in args if not a.startswith("--")]
     if not names:
         raise SystemExit(__doc__)
@@ -130,7 +156,7 @@ def main():
     k = json.load(open(KEYFILE))
     pg = Polygon(k["key"], k["secret"])
     for b in names:
-        upload(pg, b, chi_de)
+        upload(pg, b, chi_de, chi_phu_tro)
 
 
 if __name__ == "__main__":
