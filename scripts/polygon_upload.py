@@ -132,6 +132,17 @@ def upload(pg, bai, chi_de=False, chi_phu_tro=False):
         pg.call("problem.saveTest", problemId=pid, testset="tests", testIndex=k,
                 testInput=open(f, encoding="utf-8").read(), testUseInStatements=(k in samples))
     print(f"{bai}: đã tải {len(tests)} test ({len(samples)} test ví dụ)")
+    # Test quá lớn để tải lên: Polygon tự sinh bằng generator (khai báo "generated_tests" trong de.json)
+    gts = de.get("generated_tests", [])
+    if gts:
+        dong = []
+        for i, g in enumerate(gts, len(tests) + 1):
+            ten = g["generator"]
+            code = open(os.path.join(P3, "polygon", bai, ten), encoding="utf-8").read()
+            pg.call("problem.saveFile", problemId=pid, type="source", name=ten, file=code, sourceType="cpp.g++17")
+            dong.append(f"{os.path.splitext(ten)[0]} {g['args']} > {i}")
+        pg.call("problem.saveScript", problemId=pid, testset="tests", source="\n".join(dong))
+        print(f"{bai}: thêm {len(gts)} test sinh trên Polygon")
     the_va_test_validator(pg, pid, bai, tests)
     pg.call("problem.commitChanges", problemId=pid, minorChanges=True, message="Tải lên từ repo HSG")
     pg.call("problem.buildPackage", problemId=pid, full=False, verify=True)

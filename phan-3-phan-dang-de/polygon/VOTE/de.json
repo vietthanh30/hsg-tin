@@ -9,5 +9,12 @@
   "legend": "Chuẩn bị Gala mừng năm mới của công ty HiTech, ban giám đốc quyết định có giải thưởng đặc biệt cho thành viên của công ty; việc bầu chọn được thực hiện bằng cách tất cả các thành viên bỏ phiếu cho nhau.\n\nDanh sách các thành viên được đánh số từ $1$ đến $N$, tương ứng với $N$ ô trên phiếu bầu. Trong mỗi phiếu, ô ở vị trí tương ứng ghi \\texttt{X} là bầu chọn cho người đó, ô ghi \\texttt{0} là không bầu chọn (coi các trường hợp bầu chọn không hợp lệ là không bầu chọn).\n\nHãy đưa ra danh sách các nhân viên có phiếu bầu chọn cao nhất.",
   "input": "\\begin{itemize}\n\\item Dòng đầu tiên gồm một số nguyên dương $N$ ($1 \\le N \\le 5000$) là số lượng phiếu bầu chọn.\n\\item $N$ dòng tiếp theo, mỗi dòng gồm $N$ giá trị của một phiếu bầu, các giá trị cách nhau một dấu cách.\n\\end{itemize}",
   "output": "\\begin{itemize}\n\\item Dòng đầu tiên ghi số lượng người được nhiều phiếu nhất và số lượng phiếu.\n\\item Dòng thứ hai ghi thứ tự của những người được nhiều phiếu nhất theo thứ tự tăng dần.\n\\end{itemize}",
-  "notes": "Người số 3 và số 4 cùng được 3 phiếu, nhiều nhất.\n\n\\textbf{Giới hạn:} 70\\% test có $N \\le 1000$; 30\\% test còn lại có $N \\le 5000$.\n\n\\textit{Nguồn: HSG lớp 9 TP Hà Nội 2021, bài 2.}"
+  "notes": "Người số 3 và số 4 cùng được 3 phiếu, nhiều nhất.\n\n\\textbf{Giới hạn:} 70\\% test có $N \\le 1000$; 30\\% test còn lại có $N \\le 5000$.\n\n\\textit{Nguồn: HSG lớp 9 TP Hà Nội 2021, bài 2.}",
+  "generated_tests": [
+    {
+      "generator": "gen.cpp",
+      "args": "2800 50 1"
+    }
+  ],
+  "_ghi_chu": "Polygon từ chối test trên ~16 MB: N = 3000 (18 MB) lỗi FL, N = 2800 (15,7 MB) chạy được. Vì vậy không có test N = 5000 (48 MB); cảnh báo 'N didn't hit maximal value' là không tránh được."
 }
