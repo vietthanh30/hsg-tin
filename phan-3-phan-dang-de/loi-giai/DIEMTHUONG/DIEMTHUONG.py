@@ -1,12 +1,11 @@
-# DIEMTHUONG - Điểm thưởng. accumulate(a, max) = dãy max tiền tố.
-import sys, os
-from itertools import accumulate
+n = int(input())
+a = list(map(int, input().split()))
 
-def main():
-    if os.path.exists("DIEMTHUONG.INP"):
-        sys.stdin = open("DIEMTHUONG.INP"); sys.stdout = open("DIEMTHUONG.OUT", "w")
-    d = sys.stdin.read().split()
-    n = int(d[0])
-    print(*accumulate(map(int, d[1:1 + n]), max))
+mx = 0
+res = []
 
-main()
+for x in a:
+    mx = max(mx, x)
+    res.append(mx)
+
+print(*res)

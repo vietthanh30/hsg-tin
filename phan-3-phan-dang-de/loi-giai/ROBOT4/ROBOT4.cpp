@@ -1,34 +1,56 @@
-// ROBOT4 - Thử thách robot (HSG9 Hà Nội 2023-2024, bài 4)
-// Dạng 8: Quy hoạch động - quy về dãy con không giảm dài nhất (LIS).
-// Robot chỉ đi phải / xuống / chéo xuống-phải => tập ô robot đi qua là một "chuỗi" ô
-//   có hàng không giảm và cột không giảm. Ngược lại mọi chuỗi như vậy đều đi được.
-// => Với mỗi số dư X: lấy các ô có A mod K = X theo thứ tự hàng rồi cột,
-//    đáp án = độ dài dãy con KHÔNG GIẢM dài nhất của chỉ số cột.
-// Tính trước cho mọi số dư xuất hiện (tổng N*M ô), truy vấn tra map, không có -> 0.
-// Subtask M = 1: đếm số ô có A mod K = X.  M,N,K <= 300: QHĐ bảng cho mỗi X.
-// Độ phức tạp: O(NM log(NM) + Q log).
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    ios::sync_with_stdio(false); cin.tie(nullptr);
-    if (fopen("ROBOT4.INP", "r")) { freopen("ROBOT4.INP", "r", stdin); freopen("ROBOT4.OUT", "w", stdout); }
-    int n, m, q; long long k;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, m, q;
+    ll k;
     cin >> n >> m >> q >> k;
-    unordered_map<long long, vector<int>> cols;
-    for (int i = 0; i < n; i++)
-        for (int j = 0; j < m; j++) { long long a; cin >> a; cols[a % k].push_back(j); }
-    unordered_map<long long, int> ans;
-    for (auto &[r, c] : cols) {
-        vector<int> tail;                       // LIS không giảm: dùng upper_bound
-        for (int x : c) {
-            auto it = upper_bound(tail.begin(), tail.end(), x);
-            if (it == tail.end()) tail.push_back(x); else *it = x;
+
+    // cot[x] = chỉ số cột của các ô có A mod k = x, theo thứ tự hàng rồi cột
+    unordered_map<ll, vector<int>> cot;
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= m; j++) {
+            ll a;
+            cin >> a;
+            cot[a % k].push_back(j);
         }
-        ans[r] = tail.size();
     }
+
+    // Robot đi qua các ô có hàng và cột không giảm
+    // => đáp án = dãy con không giảm dài nhất của chỉ số cột
+    unordered_map<ll, int> kq;
+
+    for (auto &it : cot) {
+        vector<int> lis;
+
+        for (int x : it.second) {
+            int p = upper_bound(lis.begin(), lis.end(), x) - lis.begin();
+
+            if (p == (int)lis.size())
+                lis.push_back(x);
+            else
+                lis[p] = x;
+        }
+
+        kq[it.first] = lis.size();
+    }
+
+    // Trả lời truy vấn
     while (q--) {
-        long long x; cin >> x;
-        auto it = ans.find(x);
-        cout << (it == ans.end() ? 0 : it->second) << "\n";
+        ll x;
+        cin >> x;
+
+        if (kq.count(x))
+            cout << kq[x] << '\n';
+        else
+            cout << 0 << '\n';
     }
+
+    return 0;
 }

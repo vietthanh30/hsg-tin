@@ -1,11 +1,16 @@
-// TBG - Tải bài giảng (HSG9 Hà Nội 2021-2022, bài 3)
-// Dạng 1: công thức. Đợi T0 giây rồi xem: tại giây t phải có (T0 + t)*Y >= t*X với mọi t = 1..Z.
-// Vì X > Y, điều kiện chặt nhất ở t = Z  =>  T0 = ceil(Z*(X - Y) / Y).
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    if (fopen("TBG.INP", "r")) { freopen("TBG.INP", "r", stdin); freopen("TBG.OUT", "w", stdout); }
-    long long x, y, z;
+    ll x, y, z;
     cin >> x >> y >> z;
-    cout << (z * (x - y) + y - 1) / y << "\n";   // chia làm tròn lên với số dương
+
+    // Điều kiện chặt nhất ở giây cuối: T0 * y + z * y >= z * x
+    ll can = z * (x - y);
+    ll ans = (can + y - 1) / y;
+
+    cout << ans << '\n';
+    return 0;
 }

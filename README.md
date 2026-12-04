@@ -57,7 +57,7 @@ pip install pymupdf
 python3 scripts/trich_de.py "Bo de Ha Noi debai.pdf" phan-3-phan-dang-de/de-goc
 ```
 
-Mỗi lời giải đọc từ bàn phím, **hoặc** từ file `MA_BAI.INP` nếu file đó tồn tại (ghi ra `MA_BAI.OUT`) — đúng thể thức phòng thi.
+Lời giải mẫu (Phần 1, Phần 3) viết theo phong cách code của *Tuyển tập đề thi Tin 9* (chuyentin.pro): đọc bàn phím, in màn hình, không có `freopen`. Khi đề yêu cầu đọc/ghi file, thêm hai dòng `freopen` (C++) hoặc đổi `sys.stdin`/`sys.stdout` (Python) như hướng dẫn ở [Phần 1 – Bài 1](phan-1-kien-thuc/cpp/01-cau-truc-chuong-trinh-va-nhap-xuat.md).
 Lời giải mẫu của Phần 3 hiện viết bằng C++; người học Python dùng phần hướng giải trong từng dạng và tự đối chiếu với các file test trong `loi-giai/<MA_BAI>/tests/`.
 Ngoài test ví dụ của đề, các lời giải khó (MUAHANG, TROCHOI1, TROCHOI3, TONGLN1, IMPPOS, PHUONGTRINH, TPS, TL, DCB, ITABLE1, TICHNN, CAPSO2, CX) đã được **đối chiếu với lời giải vét cạn** trên hàng trăm test ngẫu nhiên.
 

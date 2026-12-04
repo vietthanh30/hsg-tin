@@ -4,6 +4,7 @@
 
 ```python
 d = 8
+
 if d >= 9:
     print("Gioi")
 elif d >= 7:
@@ -11,16 +12,18 @@ elif d >= 7:
 else:
     print("TB")
 
-# biểu thức điều kiện: gọn cho các phép chọn đơn giản
+# Biểu thức điều kiện: gọn cho các phép chọn đơn giản
 a, b = 3, 7
-mx = a if a > b else b          # hoặc max(a, b)
+mx = a if a > b else b    # hoặc max(a, b)
 print(mx)
 
 # Python không có switch (match-case chỉ có từ 3.10) -> dùng dict, vừa gọn vừa nhanh
-bo_sung = {"A": "T", "T": "A", "G": "C", "C": "G"}   # bài DNA
+bo_sung = {"A": "T", "T": "A", "G": "C", "C": "G"}    # bài DNA
+
 print(bo_sung["A"])
-print("".join(bo_sung[c] for c in "ATGC"))            # TACG
-# hoặc dùng str.translate cho cả xâu (nhanh nhất):
+print("".join(bo_sung[c] for c in "ATGC"))    # TACG
+
+# Hoặc dùng str.translate cho cả xâu (nhanh nhất)
 print("ATGC".translate(str.maketrans("ATGC", "TACG")))
 ```
 
@@ -32,19 +35,26 @@ Tách chữ số là thao tác xuất hiện **rất nhiều** (MQSO, TONGCS1, T
 
 ```python
 n = 2019
+
 # Cách 1: chia lấy dư (giống C++)
-s = cnt = rev = 0
+s = 0
+cnt = 0
+rev = 0
 t = n
+
 while t > 0:
     d = t % 10              # chữ số hàng đơn vị
-    s += d; cnt += 1
+    s += d
+    cnt += 1
     rev = rev * 10 + d      # số đảo ngược
     t //= 10
+
 print(s, cnt, rev)          # 12 4 9102
 
 # Cách 2: đổi sang xâu (ngắn, thường còn NHANH hơn trong Python)
 st = str(n)
-print(sum(map(int, st)), len(st), int(st[::-1]))   # 12 4 9102
+
+print(sum(map(int, st)), len(st), int(st[::-1]))    # 12 4 9102
 ```
 
 **Lưu ý:** với cách 1, `n = 0` cho `cnt = 0` → xử lý riêng; cách 2 thì `str(0) = "0"` có 1 chữ số, tự đúng. Số âm: `str(-12)` có dấu `-` → dùng `str(abs(n))`.
@@ -52,21 +62,32 @@ print(sum(map(int, st)), len(st), int(st[::-1]))   # 12 4 9102
 ### `for` trong Python
 
 ```python
-for i in range(5):            print(i, end=" ")   # 0 1 2 3 4
+for i in range(5):
+    print(i, end=" ")      # 0 1 2 3 4
 print()
-for i in range(1, 11, 3):     print(i, end=" ")   # 1 4 7 10
+
+for i in range(1, 11, 3):
+    print(i, end=" ")      # 1 4 7 10
 print()
-for i in range(10, 0, -2):    print(i, end=" ")   # 10 8 6 4 2
+
+for i in range(10, 0, -2):
+    print(i, end=" ")      # 10 8 6 4 2
 print()
+
 a = [5, 7, 9]
-for i, x in enumerate(a):     print(i, x)          # chỉ số và giá trị
-for x, y in zip(a, a[1:]):    print(x, y)          # các cặp liền kề
+
+for i, x in enumerate(a):
+    print(i, x)            # chỉ số và giá trị
+
+for x, y in zip(a, a[1:]):
+    print(x, y)            # các cặp liền kề
 ```
 
 `for ... else`: khối `else` chạy khi vòng lặp **không** bị `break` — tiện cho "tìm không thấy":
 
 ```python
 n = 91
+
 for i in range(2, n):
     if n % i == 0:
         print("chia het cho", i)
@@ -78,31 +99,41 @@ else:
 ## 3. Hàm
 
 ```python
-def is_prime(n):                     # O(sqrt n)
+# Kiểm tra nguyên tố, O(sqrt n)
+def ktnt(n):
     if n < 2:
         return False
+
     i = 2
     while i * i <= n:
         if n % i == 0:
             return False
         i += 1
+
     return True
 
-def digit_square_sum(n):             # bài TSDB
+
+# Tổng bình phương các chữ số (bài TSDB)
+def tong_cs(n):
     return sum(int(c) ** 2 for c in str(n))
 
-def doi_cho(a, b):                   # Python trả về NHIỀU giá trị bằng tuple
+
+# Python trả về NHIỀU giá trị bằng tuple
+def doi_cho(a, b):
     return b, a
 
-x, y = doi_cho(1, 2)
-x, y = y, x                          # đổi chỗ không cần hàm
-print(x, y, is_prime(97))
 
-n = 11
-n += 1
-while not is_prime(digit_square_sum(n)):   # số đặc biệt nhỏ nhất > 11
+x, y = doi_cho(1, 2)
+x, y = y, x    # đổi chỗ không cần hàm
+print(x, y, ktnt(97))
+
+# Số đặc biệt nhỏ nhất lớn hơn 11
+n = 12
+
+while not ktnt(tong_cs(n)):
     n += 1
-print(n)                                    # 12
+
+print(n)    # 12
 ```
 
 - **Truyền tham số:** `list`, `dict`, `set` được truyền "tham chiếu" — sửa bên trong hàm (`a.append`, `a[i] = ...`) thì biến bên ngoài **cũng đổi**, và **không tốn thời gian sao chép**. `int`, `str`, `tuple` thì không sửa được tại chỗ → trả kết quả về bằng `return`.
@@ -113,45 +144,65 @@ print(n)                                    # 12
 
 ```python
 import sys
-sys.setrecursionlimit(10000)          # mặc định chỉ ~1000 tầng!
+from math import gcd
 
-def gcd_rec(a, b):
-    return a if b == 0 else gcd_rec(b, a % b)
+sys.setrecursionlimit(10000)    # mặc định chỉ ~1000 tầng!
 
-def power(a, n, m):                   # a^n mod m, O(log n)
+
+def ucln(a, b):
+    if b == 0:
+        return a
+
+    return ucln(b, a % b)
+
+
+# a^n mod m, O(log n)
+def power(a, n, m):
     if n == 0:
         return 1 % m
+
     h = power(a, n // 2, m)
     h = h * h % m
-    return h * (a % m) % m if n % 2 else h
 
-print(gcd_rec(30, 40), power(2, 10, 1000))   # 10 24
-import math
-print(math.gcd(30, 40), pow(2, 10, 1000))    # có sẵn, nên dùng
+    if n % 2 == 1:
+        h = h * (a % m) % m
+
+    return h
+
+
+print(ucln(30, 40), power(2, 10, 1000))    # 10 24
+print(gcd(30, 40), pow(2, 10, 1000))       # có sẵn, nên dùng
 ```
 
 > **Đệ quy trong Python rất "đắt":** mặc định chỉ cho ~1000 tầng (vượt → `RecursionError`). Tăng `setrecursionlimit(10**6)` thì lại có thể **tràn stack thật** và chương trình chết không báo lỗi. Đệ quy sâu (DFS trên bảng 1000×1000, QHĐ có nhớ trên 10^5 trạng thái) → **viết lại bằng vòng lặp / BFS / stack tự quản lý**. Đệ quy nông (quay lui n ≤ 20, chia đôi log n tầng) thì dùng thoải mái.
 
 ```python
 # DFS bằng stack tự quản lý, thay cho đệ quy
-def dem_thanh_phan(g, n):            # g: danh sách kề, đỉnh 0..n-1
-    seen = [False] * n
+# g: danh sách kề, đỉnh 0..n-1
+def dem_thanh_phan(g, n):
+    vs = [False] * n
     cnt = 0
+
     for s in range(n):
-        if seen[s]:
+        if vs[s]:
             continue
+
         cnt += 1
-        seen[s] = True
+        vs[s] = True
         st = [s]
+
         while st:
             u = st.pop()
+
             for v in g[u]:
-                if not seen[v]:
-                    seen[v] = True
+                if not vs[v]:
+                    vs[v] = True
                     st.append(v)
+
     return cnt
 
-print(dem_thanh_phan([[1], [0], [3], [2], []], 5))   # 3
+
+print(dem_thanh_phan([[1], [0], [3], [2], []], 5))    # 3
 ```
 
 ---
@@ -172,17 +223,26 @@ Tách chữ số bằng `% 10` và `// 10`, vòng `while True ... break` thay ch
 
 ```python
 n = int(input())
-dem = tong = lon = 0
-while True:                   # giống do-while: n = 0 vẫn đếm được 1 chữ số
+
+dem = 0
+tong = 0
+lon = 0
+
+# Giống do-while: n = 0 vẫn đếm được 1 chữ số
+while True:
     d = n % 10
+
     dem += 1
     tong += d
     lon = max(lon, d)
+
     n //= 10
     if n == 0:
         break
+
 print(dem, tong, lon)
-# Cách ngắn: s = input().strip(); print(len(s), sum(map(int, s)), max(s))
+
+# Cách ngắn: s = input(); print(len(s), sum(map(int, s)), max(s))
 ```
 
 </details>
@@ -194,18 +254,25 @@ Như C++, nhưng chạy chậm hơn: ở đoạn khó nhất gần 10^12, máy m
 ```python
 from math import isqrt
 
-def la_nguyen_to(x):
+
+def ktnt(x):
     if x < 2:
         return False
+
     if x % 2 == 0:
         return x == 2
-    for i in range(3, isqrt(x) + 1, 2):   # chỉ thử ước lẻ tới √x
+
+    # Chỉ thử ước lẻ tới căn x, gặp ước là dừng ngay
+    for i in range(3, isqrt(x) + 1, 2):
         if x % i == 0:
-            return False                  # gặp ước là dừng ngay
+            return False
+
     return True
 
+
 a, b = map(int, input().split())
-print(*[x for x in range(a, b + 1) if la_nguyen_to(x)])
+
+print(*[x for x in range(a, b + 1) if ktnt(x)])
 ```
 
 </details>
@@ -215,23 +282,32 @@ print(*[x for x in range(a, b + 1) if la_nguyen_to(x)])
 Duyệt x = n+1, n+2, … cho tới khi gặp số đặc biệt. Tổng bình phương chữ số ≤ 10·81 = 810 nên kiểm tra nguyên tố rất nhanh, và số đặc biệt xuất hiện dày nên chỉ cần vài bước.
 
 ```python
-def la_nguyen_to(x):
+def ktnt(x):
     if x < 2:
         return False
+
     i = 2
     while i * i <= x:
         if x % i == 0:
             return False
         i += 1
+
     return True
 
+
+# Tổng bình phương chữ số <= 10 * 81 = 810
 def dac_biet(x):
-    return la_nguyen_to(sum(int(d) ** 2 for d in str(x)))   # tổng ≤ 10·81 = 810
+    return ktnt(sum(int(d) ** 2 for d in str(x)))
+
 
 n = int(input())
-x = n + 1                      # số đặc biệt rất dày nên vòng lặp dừng sau vài bước
+
+# Số đặc biệt rất dày nên vòng lặp dừng sau vài bước
+x = n + 1
+
 while not dac_biet(x):
     x += 1
+
 print(x)
 ```
 
@@ -243,9 +319,13 @@ Lấy dư sau **mỗi** phép nhân: Python không tràn, nhưng tích 10^4 số
 
 ```python
 a, b, c = map(int, input().split())
+
 r = 1 % c
+
+# Lấy dư MỖI bước để số không phình to
 for i in range(a, b + 1):
-    r = r * i % c          # lấy dư MỖI bước để số không phình to
+    r = r * i % c
+
 print(r)
 ```
 

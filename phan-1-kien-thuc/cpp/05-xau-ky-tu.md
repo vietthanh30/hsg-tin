@@ -23,14 +23,19 @@ Bài 2 của đề Hà Nội thường là bài xâu: DNA (2025), MM (2023), ARN
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
     char c = '7';
-    int d = c - '0';                 // chữ số -> số: 7
-    char up = 'a' - 'a' + 'A';       // 'A'
-    cout << d << " " << up << " " << (char)('a' + 2) << "\n";   // 7 A c
+    int d = c - '0';              // chữ số -> số: 7
+    char up = 'a' - 'a' + 'A';    // 'A'
+
+    cout << d << ' ' << up << ' ' << (char)('a' + 2) << '\n';    // 7 A c
+
     // isdigit/isalpha trả về "khác 0" (không nhất thiết là 1) -> ép kiểu bool khi in
-    cout << (bool)isdigit('5') << (bool)isalpha('x') << (bool)islower('Q') << "\n";   // 110
-    cout << (char)toupper('q') << "\n";
+    cout << (bool)isdigit('5') << (bool)isalpha('x') << (bool)islower('Q') << '\n';    // 110
+
+    cout << (char)toupper('q') << '\n';
+    return 0;
 }
 ```
 
@@ -39,17 +44,35 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
     string s = "as00023dkrf23smk1asd23sam09aa9";
-    vector<long long> nums;
-    long long cur = 0; bool in = false;
+
+    s += '#';    // ký tự chặn cuối: đừng quên số ở cuối xâu!
+
+    vector<ll> so;
+    ll x = 0;
+    bool co_so = false;
+
     for (char c : s) {
-        if (isdigit(c)) { cur = cur * 10 + (c - '0'); in = true; }
-        else if (in) { nums.push_back(cur); cur = 0; in = false; }
+        if (isdigit(c)) {
+            x = x * 10 + (c - '0');
+            co_so = true;
+        }
+        else if (co_so) {
+            so.push_back(x);
+            x = 0;
+            co_so = false;
+        }
     }
-    if (in) nums.push_back(cur);              // đừng quên số ở cuối xâu!
-    for (auto x : nums) cout << x << " ";     // 23 23 1 23 9 9
-    cout << "\n";
+
+    for (ll v : so)
+        cout << v << ' ';    // 23 23 1 23 9 9
+
+    cout << '\n';
+    return 0;
 }
 ```
 
@@ -58,11 +81,20 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
     string s = "AUAUGXXAUGXGX", x = "AUGX";
-    int cnt = 0;
-    for (size_t p = s.find(x); p != string::npos; p = s.find(x, p + x.size())) cnt++;
-    cout << cnt << "\n";   // 2
+
+    int d = 0;
+    int k = s.find(x);
+
+    while (k != -1) {
+        d++;
+        k = s.find(x, k + x.size());
+    }
+
+    cout << d << '\n';    // 2
+    return 0;
 }
 ```
 
@@ -71,15 +103,30 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
     string s = "abcba";
-    string r(s.rbegin(), s.rend());
-    cout << (s == r ? "doi xung" : "khong") << "\n";
 
+    string r = s;
+    reverse(r.begin(), r.end());
+
+    if (s == r)
+        cout << "doi xung\n";
+    else
+        cout << "khong\n";
+
+    // Mảng đếm chữ cái
     int cnt[26] = {};
-    for (char c : s) cnt[c - 'a']++;            // mảng đếm chữ cái
-    for (int i = 0; i < 26; i++) if (cnt[i]) cout << char('a' + i) << cnt[i] << " ";
-    cout << "\n";
+
+    for (char c : s)
+        cnt[c - 'a']++;
+
+    for (int i = 0; i < 26; i++)
+        if (cnt[i] > 0)
+            cout << char('a' + i) << cnt[i] << ' ';
+
+    cout << '\n';
+    return 0;
 }
 ```
 
@@ -88,13 +135,25 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
-    string x = "ABC"; int k = 2;
+    string x = "ABC";
+    int k = 2;
+
     vector<string> rot;
-    for (size_t i = 0; i < x.size(); i++) rot.push_back(x.substr(i) + x.substr(0, i));
+
+    for (int i = 0; i < (int)x.size(); i++)
+        rot.push_back(x.substr(i) + x.substr(0, i));
+
     sort(rot.begin(), rot.end());
-    rot.erase(unique(rot.begin(), rot.end()), rot.end());   // bỏ trùng
-    cout << (k <= (int)rot.size() ? rot[k - 1] : "-1") << "\n";   // BCA
+    rot.erase(unique(rot.begin(), rot.end()), rot.end());    // bỏ trùng
+
+    if (k <= (int)rot.size())
+        cout << rot[k - 1] << '\n';    // BCA
+    else
+        cout << -1 << '\n';
+
+    return 0;
 }
 ```
 
@@ -121,17 +180,29 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
-    string line; getline(cin, line);
+    string line;
+    getline(cin, line);
+
     stringstream ss(line);
-    string w, res;
-    while (ss >> w) {                 // >> tự bỏ mọi dấu cách
-        for (auto &c : w) c = tolower(c);
+    string w, res = "";
+
+    // >> tự bỏ mọi dấu cách thừa
+    while (ss >> w) {
+        for (int i = 0; i < (int)w.size(); i++)
+            w[i] = tolower(w[i]);
+
         w[0] = toupper(w[0]);
-        if (!res.empty()) res += ' ';
+
+        if (res != "")
+            res += ' ';
+
         res += w;
     }
-    cout << res << "\n";
+
+    cout << res << '\n';
+    return 0;
 }
 ```
 
@@ -139,24 +210,38 @@ int main() {
 
 <details><summary>Lời giải 5.2</summary>
 
-Duyệt xâu, gom **các chữ số liên tiếp** thành `cnt` (bẫy: `11T` là 11 chữ T, không phải 1 + 1); gặp chữ cái thì thêm `cnt` ký tự bù (A↔T, G↔C) rồi đặt lại `cnt = 0`.
+Duyệt xâu, gom **các chữ số liên tiếp** thành `so` (bẫy: `11T` là 11 chữ T, không phải 1 + 1); gặp chữ cái thì thêm `so` ký tự bổ sung (A↔T, G↔C) rồi đặt lại `so = 0`.
 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+char bo_sung(char x) {
+    if (x == 'A') return 'T';
+    if (x == 'T') return 'A';
+    if (x == 'G') return 'C';
+    return 'G';
+}
+
 int main() {
-    string s; cin >> s;
-    string res;
-    long long cnt = 0;
-    for (char c : s) {
-        if (isdigit(c)) cnt = cnt * 10 + (c - '0');   // gom NHIỀU chữ số: "11T" -> 11
+    string s;
+    cin >> s;
+
+    string ans = "";
+    long long so = 0;
+
+    for (char x : s) {
+        if (isdigit(x)) {
+            so = so * 10 + (x - '0');
+        }
         else {
-            char bu = c == 'A' ? 'T' : c == 'T' ? 'A' : c == 'G' ? 'C' : 'G';
-            res.append(cnt, bu);                     // thêm cnt ký tự bù
-            cnt = 0;
+            ans.append(so, bo_sung(x));
+            so = 0;
         }
     }
-    cout << res << "\n";
+
+    cout << ans << '\n';
+    return 0;
 }
 ```
 
@@ -169,15 +254,22 @@ Tham lam: luôn cắt lần xuất hiện **sớm nhất**, rồi tìm tiếp t�
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
-    string s, x; cin >> s >> x;
-    int dem = 0;
-    size_t p = s.find(x);
-    while (p != string::npos) {       // tham lam: cắt lần xuất hiện sớm nhất
-        dem++;
-        p = s.find(x, p + x.size());  // tìm tiếp SAU đoạn vừa cắt -> không chồng nhau
+    string s, x;
+    cin >> s >> x;
+
+    int d = 0;
+    int k = s.find(x);
+
+    // Tham lam: cắt lần xuất hiện sớm nhất, tìm tiếp SAU đoạn vừa cắt
+    while (k != -1) {
+        d++;
+        k = s.find(x, k + x.size());
     }
-    cout << dem << "\n";
+
+    cout << d << '\n';
+    return 0;
 }
 ```
 
@@ -190,15 +282,27 @@ Tập các phép quay của x trùng với tập các phép quay của s. Vậy 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
-    int k; string x; cin >> k >> x;
-    // Các phép quay của x cũng chính là các phép quay của s.
+    int k;
+    string x;
+    cin >> k >> x;
+
+    // Các phép quay của x cũng chính là các phép quay của s
     vector<string> rot;
-    for (size_t i = 0; i < x.size(); i++) rot.push_back(x.substr(i) + x.substr(0, i));
+
+    for (int i = 0; i < (int)x.size(); i++)
+        rot.push_back(x.substr(i) + x.substr(0, i));
+
     sort(rot.begin(), rot.end());
-    rot.erase(unique(rot.begin(), rot.end()), rot.end());   // bỏ trùng -> m xâu khác nhau
-    if (k <= (int)rot.size()) cout << rot[k - 1] << "\n";
-    else cout << -1 << "\n";
+    rot.erase(unique(rot.begin(), rot.end()), rot.end());    // bỏ trùng
+
+    if (k <= (int)rot.size())
+        cout << rot[k - 1] << '\n';
+    else
+        cout << -1 << '\n';
+
+    return 0;
 }
 ```
 
@@ -211,11 +315,21 @@ Hai xâu là hoán vị của nhau khi và chỉ khi sắp xếp xong chúng gi�
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
-    string a, b; cin >> a >> b;
-    sort(a.begin(), a.end());         // hai xâu là hoán vị của nhau <=> sắp xếp xong giống nhau
+    string a, b;
+    cin >> a >> b;
+
+    // Hai xâu là hoán vị của nhau <=> sắp xếp xong giống nhau
+    sort(a.begin(), a.end());
     sort(b.begin(), b.end());
-    cout << (a == b ? "YES" : "NO") << "\n";
+
+    if (a == b)
+        cout << "YES\n";
+    else
+        cout << "NO\n";
+
+    return 0;
 }
 ```
 
@@ -228,22 +342,57 @@ Thử từng xâu i làm xâu đích: mỗi vị trí k sai cần đúng 1 phép
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+string a[105];
+
 int main() {
-    int n; cin >> n;
-    vector<string> s(n); for (auto &x : s) cin >> x;
-    string t; cin >> t;
-    int d = t.size(), best = INT_MAX;
-    for (int i = 0; i < n; i++) {                 // thử xâu i làm xâu đích
-        int ops = 0; bool ok = true;
+    int n;
+    cin >> n;
+
+    for (int i = 1; i <= n; i++)
+        cin >> a[i];
+
+    string s;
+    cin >> s;
+
+    int d = s.size();
+    int ans = INT_MAX;
+
+    // Thử xâu i làm xâu đích
+    for (int i = 1; i <= n; i++) {
+        int so_phep = 0;
+        bool ok = true;
+
         for (int k = 0; k < d && ok; k++) {
-            if (s[i][k] == t[k]) continue;
-            bool found = false;
-            for (int j = 0; j < n; j++) if (j != i && s[j][k] == t[k]) { found = true; break; }
-            if (found) ops++; else ok = false;
+            if (a[i][k] == s[k])
+                continue;
+
+            // Cần một xâu j khác i có ký tự đúng ở vị trí k
+            bool co = false;
+
+            for (int j = 1; j <= n; j++) {
+                if (j != i && a[j][k] == s[k]) {
+                    co = true;
+                    break;
+                }
+            }
+
+            if (co)
+                so_phep++;
+            else
+                ok = false;
         }
-        if (ok) best = min(best, ops);
+
+        if (ok)
+            ans = min(ans, so_phep);
     }
-    cout << (best == INT_MAX ? -1 : best) << "\n";
+
+    if (ans == INT_MAX)
+        cout << -1 << '\n';
+    else
+        cout << ans << '\n';
+
+    return 0;
 }
 ```
 

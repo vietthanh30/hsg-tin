@@ -3,74 +3,104 @@
 ## 1. Khung chương trình dùng khi đi thi
 
 ```python
-import sys, os
+a, b = map(int, input().split())
 
-def main():
-    # Đọc/ghi file nếu có file .INP, nếu không thì dùng bàn phím/màn hình.
-    if os.path.exists("TENBAI.INP"):
-        sys.stdin = open("TENBAI.INP", "r")
-        sys.stdout = open("TENBAI.OUT", "w")
-
-    data = sys.stdin.read().split()   # đọc TẤT CẢ dữ liệu, tách theo dấu cách/xuống dòng
-    a, b = int(data[0]), int(data[1])
-    print(a + b)
-
-main()
+print(a + b)
 ```
 
 **Ghi nhớ:**
 
 | Việc | Lưu ý |
 |---|---|
+| Viết thẳng, không cần hàm `main` | Đọc dữ liệu → xử lý → in, mỗi khối cách nhau một dòng trống cho dễ đọc. |
+| `import` | Đặt ở đầu chương trình: `from math import isqrt`, `from collections import deque`, … |
+| `input()` | Đọc **một dòng**. Dòng có nhiều số: `map(int, input().split())`. |
 | Tên file | Phải **đúng** tên đề cho: `CATHINH.PY`, `CATHINH.INP`, `CATHINH.OUT`. Sai tên là 0 điểm. |
-| `os.path.exists` | Tương đương `if (fopen(...))` của C++: vừa chạy thử trên máy (gõ tay) vừa nộp bài được. |
-| Đặt code trong `main()` | Biến cục bộ trong hàm được truy cập **nhanh hơn** biến toàn cục (~20–30%). |
-| `sys.stdin.read().split()` | Cách đọc **an toàn nhất**: không phụ thuộc dữ liệu nằm trên một dòng hay nhiều dòng (giống `cin >>`). |
 | Phiên bản Python | Hỏi trước máy chấm dùng Python mấy. Code trong tài liệu chạy được từ Python 3.8; chỗ nào cần bản mới hơn sẽ ghi chú. |
 
-> Đề Hà Nội ghi "Vào từ thiết bị nhập chuẩn" → đọc bàn phím; ghi "đọc từ tệp X.INP" → dùng file. Khung trên làm được **cả hai**.
+### 1.1. Khi đề yêu cầu đọc/ghi file
 
-### Bẫy số 1 của người viết Python: `input()` đọc theo DÒNG
-
-`cin >> a >> b` của C++ không quan tâm `a`, `b` nằm cùng dòng hay hai dòng. `input()` thì **có**:
+Đề Hà Nội ghi "Vào từ thiết bị nhập chuẩn" → đọc bàn phím, dùng nguyên khung trên. Đề ghi "đọc từ tệp `X.INP`, ghi ra tệp `X.OUT`" → thêm hai dòng đổi `sys.stdin`, `sys.stdout` ở đầu chương trình, phần còn lại giữ nguyên:
 
 ```python
-# Đề: "dòng đầu chứa hai số a b" — nhưng file test lại ghi a và b trên 2 dòng
-# a, b = map(int, input().split())   # -> ValueError: not enough values to unpack
 import sys
-data = sys.stdin.read().split()       # luôn đúng, dù dữ liệu xuống dòng ở đâu
-a, b = int(data[0]), int(data[1])
+
+sys.stdin = open("TENBAI.INP")
+sys.stdout = open("TENBAI.OUT", "w")
+
+a, b = map(int, input().split())
+
 print(a + b)
 ```
 
-Chỉ dùng đọc theo dòng (`input()` / `sys.stdin.readline()`) khi **thật sự** cần dòng: dòng có dấu cách (họ tên, câu văn), hoặc số lượng số trên mỗi dòng có ý nghĩa.
+> Khi chạy thử trên máy, đặt tạm `#` trước hai dòng `open` để gõ dữ liệu từ bàn phím; **nhớ bỏ `#` trước khi nộp**. Các lời giải mẫu trong tài liệu này đều đọc bàn phím (giống đề "thiết bị nhập chuẩn").
+
+### Bẫy số 1 của người viết Python: `input()` đọc theo DÒNG
+
+`cin >> a >> b` của C++ không quan tâm `a`, `b` nằm cùng dòng hay hai dòng. `input()` thì **có**: phải đọc đúng theo cách đề xuống dòng.
+
+```python
+# Đề: "dòng 1 chứa số a, dòng 2 chứa số b" -> đọc hai lần
+a = int(input())
+b = int(input())
+
+# Đề: "dòng đầu chứa hai số a b" -> đọc một lần rồi tách
+# a, b = map(int, input().split())
+
+print(a + b)
+```
+
+Khi đề không nói rõ dữ liệu nằm trên mấy dòng, đọc **tất cả** rồi tách, cách này không phụ thuộc chỗ xuống dòng:
+
+```python
+import sys
+
+data = sys.stdin.read().split()
+
+a = int(data[0])
+b = int(data[1])
+
+print(a + b)
+```
 
 ## 2. Các kiểu đọc dữ liệu hay gặp
 
 ### 2.1. Đọc n rồi đọc n số
 
 ```python
-import sys
-data = sys.stdin.buffer.read().split()   # .buffer: đọc dạng byte, nhanh hơn; int(b"12") vẫn chạy
-n = int(data[0])
-a = list(map(int, data[1:1 + n]))
-print(sum(a))                            # số nguyên Python không tràn
+n = int(input())
+a = list(map(int, input().split()))
+
+print(sum(a))    # số nguyên Python không tràn
 ```
 
-Đọc lần lượt nhiều khối dữ liệu bằng một "con trỏ" chạy trên `data`:
+Nếu mỗi số nằm trên **một dòng riêng**:
+
+```python
+n = int(input())
+a = [int(input()) for _ in range(n)]
+
+print(sum(a))
+```
+
+Đọc lần lượt nhiều khối dữ liệu không rõ cách xuống dòng: đọc tất cả rồi dùng một "con trỏ" chạy trên `data`:
 
 ```python
 import sys
+
 data = sys.stdin.read().split()
 pos = 0
-def next_int():
-    global pos
-    pos += 1
-    return int(data[pos - 1])
 
-n, m = next_int(), next_int()
-a = [next_int() for _ in range(n)]
-b = [next_int() for _ in range(m)]
+n = int(data[pos])
+m = int(data[pos + 1])
+pos += 2
+
+a = [int(x) for x in data[pos:pos + n]]
+pos += n
+
+b = [int(x) for x in data[pos:pos + m]]
+pos += m
+
 print(sum(a), sum(b))
 ```
 
@@ -78,28 +108,31 @@ print(sum(a), sum(b))
 
 ```python
 import sys
-print(sum(map(int, sys.stdin.read().split())))   # đọc tất cả, cộng lại
+
+# Đọc tất cả, cộng lại
+print(sum(map(int, sys.stdin.read().split())))
 ```
 
 ### 2.3. Đọc cả dòng có dấu cách
 
 ```python
-import sys
-input = sys.stdin.readline            # nhanh hơn input() gốc nhiều lần
 n = int(input())
+
 for _ in range(n):
-    line = input().rstrip("\n")       # readline giữ lại ký tự xuống dòng -> phải cắt
+    line = input()
     print(len(line))
 ```
 
-> **Bẫy:** `sys.stdin.readline()` trả về xâu **có** `"\n"` ở cuối (file từ Windows còn có cả `"\r\n"`). Dùng `.rstrip("\r\n")` nếu cần giữ dấu cách cuối dòng, `.strip()` nếu không cần. Không có bẫy "getline bỏ đi" như C++, vì `int(input())` đã lấy trọn dòng chứa n.
+> `input()` đã tự bỏ ký tự xuống dòng ở cuối; không có bẫy "getline bỏ đi" như C++, vì `int(input())` đã lấy trọn dòng chứa n. File soạn trên Windows có thể còn `"\r"` ở cuối dòng: dùng `input().rstrip("\r")` nếu độ dài dòng quan trọng.
 
 ### 2.4. Đọc từng dòng, mỗi dòng không biết có bao nhiêu số
 
 ```python
 import sys
-for line in sys.stdin:                # duyệt từng dòng tới hết file
-    if line.strip():                  # bỏ dòng trống
+
+# Duyệt từng dòng tới hết file, bỏ dòng trống
+for line in sys.stdin:
+    if line.strip():
         print(sum(map(int, line.split())))
 ```
 
@@ -108,46 +141,57 @@ for line in sys.stdin:                # duyệt từng dòng tới hết file
 ```python
 x = 3.14159
 print(f"{x:.2f}")              # 3.14
+
 h, m = 8, 5
 print(f"{h:02d}:{m:02d}")      # 08:05  (bài TG - HSG 2022)
+
 print(f"{42:05d}")             # 00042
+
 print(1, 2, 3)                 # 1 2 3   (print tự thêm dấu cách)
 print(1, 2, 3, sep="")         # 123
 print("a", end="")             # không xuống dòng
 print()
+
 a = [5, 7, 9]
 print(*a)                      # 5 7 9   (dấu * "trải" danh sách ra)
 ```
 
 ## 4. Nhập/xuất nhanh khi dữ liệu lớn (≥ 10^5 dòng)
 
-Gọi `print` 10^5 lần đã mất cỡ 0,1–0,3 giây. Gom kết quả vào list rồi in **một lần**:
+`input()` gốc khá chậm khi phải đọc hàng trăm nghìn dòng; gọi `print` 10^5 lần cũng mất cỡ 0,1–0,3 giây. Hai thay đổi nhỏ là đủ:
 
 ```python
 import sys
-def main():
-    data = sys.stdin.buffer.read().split()
-    q = int(data[0])
-    out = []
-    for i in range(1, q + 1):
-        out.append(str(int(data[i]) * 2))
-    sys.stdout.write("\n".join(out) + "\n")
-main()
+
+input = sys.stdin.readline    # đọc dòng nhanh hơn input() gốc nhiều lần
+
+q = int(input())
+
+res = []
+
+for _ in range(q):
+    x = int(input())
+    res.append(x * 2)
+
+# Gom kết quả rồi in một lần
+print("\n".join(map(str, res)))
 ```
 
 | Cách | 10^6 số | Ghi chú |
 |---|---|---|
-| `input()` từng dòng | chậm (~1 s) | chỉ dùng khi dữ liệu nhỏ |
-| `sys.stdin.readline` | khá | khi cần đọc theo dòng |
-| `sys.stdin.buffer.read().split()` | **nhanh nhất** (~0,2 s) | mặc định khi đi thi |
+| `input()` từng dòng | chậm (~1 s) | đủ cho dữ liệu nhỏ, cách viết mặc định |
+| `input = sys.stdin.readline` | khá | khi phải đọc rất nhiều dòng |
+| `sys.stdin.read().split()` | **nhanh nhất** (~0,2 s) | khi có hàng triệu số |
 | `print` từng dòng | chậm | |
-| `"\n".join(...)` + một lần `write` | **nhanh nhất** | |
+| `"\n".join(...)` rồi `print` một lần | **nhanh nhất** | |
+
+> Với `input = sys.stdin.readline`, xâu đọc được **còn** `"\n"` ở cuối: `int(...)` và `.split()` không bị ảnh hưởng, nhưng khi đọc xâu phải dùng `input().strip()`.
 
 ---
 
 ## Bài tập
 
-**1.1.** Nhập 3 số nguyên `a, b, c` (|a|,|b|,|c| ≤ 10^9) trên 3 dòng, in tổng. *(Python không lo tràn số, nhưng hãy đọc bằng `read().split()` để không phụ thuộc cách xuống dòng.)*
+**1.1.** Nhập 3 số nguyên `a, b, c` (|a|,|b|,|c| ≤ 10^9) trên 3 dòng, in tổng. *(Python không lo tràn số, nhưng phải đọc đúng 3 dòng.)*
 
 **1.2.** File `TONG.INP` chứa nhiều dòng, mỗi dòng có một số số nguyên. Ghi ra `TONG.OUT` tổng từng dòng.
 
@@ -157,41 +201,50 @@ main()
 
 <details><summary>Lời giải 1.1</summary>
 
-Python không tràn số; đọc cả input một lần nên số nằm trên 3 dòng hay 1 dòng đều được.
+Mỗi số nằm trên một dòng nên gọi `input()` ba lần. Số nguyên Python không tràn.
 
 ```python
-import sys
-a, b, c = map(int, sys.stdin.read().split())   # 3 dòng hay 1 dòng đều đọc được
-print(a + b + c)                               # int Python không tràn
+a = int(input())
+b = int(input())
+c = int(input())
+
+print(a + b + c)
 ```
 
 </details>
 
 <details><summary>Lời giải 1.2</summary>
 
-Duyệt `for line in fin` đọc từng dòng; `line.split()` tách số (bỏ luôn `\r`, `\n`). Dòng trống cho tổng 0.
+Đề bắt đọc/ghi file nên đổi `sys.stdin`, `sys.stdout`. Duyệt `for line in sys.stdin` đọc từng dòng; `line.split()` tách số (bỏ luôn `\r`, `\n`). Dòng trống cho tổng 0.
 
 ```python
-with open("TONG.INP") as fin, open("TONG.OUT", "w") as fout:
-    for line in fin:                           # đọc từng dòng cho tới hết file
-        fout.write(f"{sum(map(int, line.split()))}\n")
+import sys
+
+sys.stdin = open("TONG.INP")
+sys.stdout = open("TONG.OUT", "w")
+
+# Đọc từng dòng cho tới hết file
+for line in sys.stdin:
+    print(sum(map(int, line.split())))
 ```
 
 </details>
 
 <details><summary>Lời giải 1.3</summary>
 
-Đọc theo dòng bằng `readline`, chỉ cắt ký tự xuống dòng (không `strip()` hết vì sẽ mất dấu cách đầu/cuối nếu có). So sánh bằng `>` để giữ người xuất hiện trước.
+`input()` đọc cả dòng kể cả dấu cách trong tên; chỉ cắt `"\r"` (file Windows), không `strip()` hết vì sẽ mất dấu cách đầu/cuối nếu có. So sánh bằng `>` để giữ người xuất hiện trước.
 
 ```python
-import sys
-input = sys.stdin.readline
 n = int(input())
+
 best = ""
+
 for _ in range(n):
-    s = input().rstrip("\r\n")  # chỉ bỏ ký tự xuống dòng, giữ dấu cách trong tên
-    if len(s) > len(best):      # dùng > (không phải >=) để giữ người xuất hiện trước
+    s = input().rstrip("\r")
+
+    if len(s) > len(best):
         best = s
+
 print(best)
 ```
 
@@ -203,8 +256,12 @@ Giờ = t // 3600; phút = t % 3600 // 60; giây = t % 60. Định dạng `:02d`
 
 ```python
 t = int(input())
-h, m, s = t // 3600, t % 3600 // 60, t % 60
-print(f"{h:02d}:{m:02d}:{s:02d}")             # :02d -> ít nhất 2 chữ số, thêm 0 bên trái
+
+h = t // 3600
+m = t % 3600 // 60
+s = t % 60
+
+print(f"{h:02d}:{m:02d}:{s:02d}")
 ```
 
 </details>

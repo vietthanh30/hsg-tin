@@ -1,13 +1,9 @@
-# TICHDU - Tích lấy dư. Lấy dư mỗi bước để số không phình to.
-import sys, os
+a, b, c = map(int, input().split())
 
-def main():
-    if os.path.exists("TICHDU.INP"):
-        sys.stdin = open("TICHDU.INP"); sys.stdout = open("TICHDU.OUT", "w")
-    a, b, c = map(int, sys.stdin.read().split())
-    r = 1 % c
-    for i in range(a, b + 1):
-        r = r * i % c
-    print(r)
+r = 1 % c
 
-main()
+# Lấy dư sau mỗi phép nhân để số không phình to
+for i in range(a, b + 1):
+    r = r * i % c
+
+print(r)

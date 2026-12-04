@@ -19,12 +19,14 @@ Hàm có sẵn của Python chạy bằng C bên trong → **nhanh hơn hàng ch
 
 ```python
 a = [5, 1, 4, 1, 5, 9, 2]
-a.sort()                              # sắp tại chỗ: 1 1 2 4 5 5 9
-b = sorted(a, reverse=True)           # trả về list MỚI, giảm dần
-u = sorted(set(a))                    # bỏ trùng + sắp xếp: 1 2 4 5 9
+
+a.sort()                          # sắp tại chỗ: 1 1 2 4 5 5 9
+b = sorted(a, reverse=True)       # trả về list MỚI, giảm dần
+u = sorted(set(a))                # bỏ trùng + sắp xếp: 1 2 4 5 9
 print(a, b, u)
-print(max(a), sum(a), max(3, 7, 2), min(a, key=lambda x: abs(x - 3)))   # 9 27 7 2
-print(a.index(max(a)))                # vị trí phần tử lớn nhất đầu tiên
+
+print(max(a), sum(a), max(3, 7, 2), min(a, key=lambda x: abs(x - 3)))    # 9 27 7 2
+print(a.index(max(a)))            # vị trí phần tử lớn nhất đầu tiên
 ```
 
 ## 2. bisect – tìm kiếm nhị phân (mảng ĐÃ sắp xếp)
@@ -35,41 +37,56 @@ print(a.index(max(a)))                # vị trí phần tử lớn nhất đầ
 
 ```python
 from bisect import bisect_left, bisect_right, insort
+
 a = [1, 3, 3, 5, 8]
+
+# Số phần tử trong đoạn [L, R]
 L, R = 2, 5
-print(bisect_right(a, R) - bisect_left(a, L))   # 3
-x = 4                                           # phần tử lớn nhất <= x:
+print(bisect_right(a, R) - bisect_left(a, L))    # 3
+
+# Phần tử lớn nhất <= x
+x = 4
 i = bisect_right(a, x)
+
 if i > 0:
-    print(a[i - 1])                             # 3
-insort(a, 4)                                    # chèn giữ thứ tự: O(n) do dời phần tử
+    print(a[i - 1])    # 3
+
+insort(a, 4)    # chèn giữ thứ tự: O(n) do dời phần tử
 print(a)
 ```
 
 Tìm kiếm nhị phân **theo kết quả** (TKNP giá trị) thì tự viết:
 
 ```python
-def tim_min_thoa(lo, hi, ok):        # số nhỏ nhất x trong [lo, hi] mà ok(x) đúng (ok đơn điệu)
-    while lo < hi:
-        mid = (lo + hi) // 2
-        if ok(mid):
-            hi = mid
-        else:
-            lo = mid + 1
-    return lo
+# Số nhỏ nhất x trong [l, r] mà ok(x) đúng (ok đơn điệu)
+def ok(x):
+    return x * x >= 2 * 10**12
 
-print(tim_min_thoa(0, 10**18, lambda x: x * x >= 2 * 10**12))   # 1414214
+
+l, r = 0, 10**18
+
+while l < r:
+    mid = (l + r) // 2
+
+    if ok(mid):
+        r = mid
+    else:
+        l = mid + 1
+
+print(l)    # 1414214
 ```
 
 ## 3. set và "multiset"
 
 ```python
 s = {5, 1, 3}
-s.add(3)                       # không thêm trùng
-print(len(s), min(s), max(s))  # 3 1 5   — min/max của set là O(n)!
-print(3 in s)                  # True, O(1)
-s.discard(7)                   # xóa nếu có (remove() thì báo lỗi nếu không có)
-print(s | {7}, s & {1, 9}, s - {1})   # hợp, giao, hiệu
+s.add(3)                         # không thêm trùng
+
+print(len(s), min(s), max(s))    # 3 1 5   — min/max của set là O(n)!
+print(3 in s)                    # True, O(1)
+
+s.discard(7)                     # xóa nếu có (remove() thì báo lỗi nếu không có)
+print(s | {7}, s & {1, 9}, s - {1})    # hợp, giao, hiệu
 ```
 
 Python **không có** `set`/`multiset` **có thứ tự** (lấy phần tử nhỏ nhất, `lower_bound` trên tập đang thay đổi). Cách thay thế:
@@ -84,34 +101,51 @@ Python **không có** `set`/`multiset` **có thứ tự** (lấy phần tử nh�
 ```python
 import heapq
 from collections import Counter
+
 # multiset hỗ trợ: thêm, xóa một phần tử, lấy min — kỹ thuật "xóa lười"
-heap, xoa = [], Counter()
+hp = []
+xoa = Counter()
+
 for x in [2, 2, 7]:
-    heapq.heappush(heap, x)
-xoa[2] += 1                          # xóa MỘT số 2: chỉ ghi nhận, chưa xóa thật
+    heapq.heappush(hp, x)
+
+xoa[2] += 1    # xóa MỘT số 2: chỉ ghi nhận, chưa xóa thật
+
+
 def lay_min():
-    while xoa[heap[0]]:              # bỏ các phần tử đã bị đánh dấu xóa ở đỉnh heap
-        xoa[heap[0]] -= 1
-        heapq.heappop(heap)
-    return heap[0]
-print(lay_min())                     # 2   (còn lại 2, 7)
+    # Bỏ các phần tử đã bị đánh dấu xóa ở đỉnh heap
+    while xoa[hp[0]] > 0:
+        xoa[hp[0]] -= 1
+        heapq.heappop(hp)
+
+    return hp[0]
+
+
+print(lay_min())    # 2   (còn lại 2, 7)
 ```
 
 ## 4. dict, Counter, defaultdict – đếm tần suất
 
 ```python
 from collections import Counter, defaultdict
+
 a = [10**12, 5, 5, -3, 5]
+
 cnt = Counter(a)
-for v in sorted(cnt):                       # dict KHÔNG sắp theo khóa -> sorted khi cần
+
+# dict KHÔNG sắp theo khóa -> sorted khi cần
+for v in sorted(cnt):
     print(f"{v}:{cnt[v]}", end=" ")
+
 print()
-print(cnt.most_common(1))                   # [(5, 3)] — giá trị xuất hiện nhiều nhất
+print(cnt.most_common(1))    # [(5, 3)] — giá trị xuất hiện nhiều nhất
 
 d = {}
-d[7] = d.get(7, 0) + 1                      # dict thường: dùng get với giá trị mặc định
-g = defaultdict(list)                       # tự tạo list rỗng khi gặp khóa mới
+d[7] = d.get(7, 0) + 1       # dict thường: dùng get với giá trị mặc định
+
+g = defaultdict(list)        # tự tạo list rỗng khi gặp khóa mới
 g["a"].append(1)
+
 print(d, dict(g))
 ```
 
@@ -120,19 +154,30 @@ print(d, dict(g))
 ## 5. deque, stack, heapq
 
 ```python
-from collections import deque
 import heapq
-q = deque([1, 2]); q.append(3); print(q.popleft(), end=" ")   # hàng đợi: 1
-st = [1, 2]; st.append(3); print(st.pop(), end=" ")            # ngăn xếp: 3
-dq = deque([1]); dq.appendleft(0); print(dq[0], dq[-1], end=" ")   # 0 1
+from collections import deque
 
-h = []
-heapq.heappush(h, 3); heapq.heappush(h, 9)
-print(h[0], end=" ")                    # 3  — heapq là heap NHỎ NHẤT
-mx = []
+q = deque([1, 2])        # hàng đợi
+q.append(3)
+print(q.popleft())       # 1
+
+st = [1, 2]              # ngăn xếp
+st.append(3)
+print(st.pop())          # 3
+
+dq = deque([1])
+dq.appendleft(0)
+print(dq[0], dq[-1])     # 0 1
+
+h = []                   # heapq là heap NHỎ NHẤT
+heapq.heappush(h, 3)
+heapq.heappush(h, 9)
+print(h[0])              # 3
+
+mx = []                  # heap LỚN NHẤT: lưu số đối
 for x in (3, 9):
-    heapq.heappush(mx, -x)              # heap LỚN NHẤT: lưu số đối
-print(-mx[0])                           # 9
+    heapq.heappush(mx, -x)
+print(-mx[0])            # 9
 ```
 
 > **Đừng** dùng `list.pop(0)` hay `list.insert(0, x)` làm hàng đợi: mỗi lần O(n) → BFS 10^6 đỉnh thành 10^12 phép. Dùng `deque`.
@@ -140,12 +185,14 @@ print(-mx[0])                           # 9
 ## 6. itertools – sinh hoán vị, tổ hợp, tích Descartes
 
 ```python
+from math import comb, perm, factorial
 from itertools import permutations, combinations, product
-print(*["".join(map(str, p)) for p in permutations([1, 2, 3])])   # 123 132 213 231 312 321
-print(list(combinations("abcd", 2)))      # 6 cặp không thứ tự
-print(len(list(product(range(2), repeat=4))))   # 16 = mọi xâu nhị phân độ dài 4
-import math
-print(math.comb(5, 2), math.perm(5, 2), math.factorial(5))   # 10 20 120
+
+print(*["".join(map(str, p)) for p in permutations([1, 2, 3])])    # 123 132 213 231 312 321
+print(list(combinations("abcd", 2)))              # 6 cặp không thứ tự
+print(len(list(product(range(2), repeat=4))))     # 16 = mọi xâu nhị phân độ dài 4
+
+print(comb(5, 2), perm(5, 2), factorial(5))       # 10 20 120
 ```
 
 > `permutations([1, 1, 2])` sinh **cả hoán vị trùng nhau** (6 cái), khác `next_permutation` của C++ (3 cái). Muốn bỏ trùng: `sorted(set(permutations(...)))`.
@@ -164,27 +211,31 @@ print(math.comb(5, 2), math.perm(5, 2), math.factorial(5))   # 10 20 120
 
 <details><summary>Lời giải 6.1</summary>
 
-Cách 1: `len(set(...))`, làm thẳng trên bytes không cần đổi ra int. Cách 2: mảng đánh dấu `bytearray` (mỗi ô 1 byte), đáp số = tổng các ô. Cả hai chạy khoảng 0,15 giây với n = 10^6.
+Cách 1: `len(set(...))`, làm thẳng trên xâu không cần đổi ra int. Cách 2: mảng đánh dấu `bytearray` (mỗi ô 1 byte), đáp số = tổng các ô. Cả hai chạy khoảng 0,15 giây với n = 10^6.
 
 **Cách 1:**
 
 ```python
-import sys
-data = sys.stdin.buffer.read().split()
-n = int(data[0])
-print(len(set(data[1:1 + n])))      # Cách 1: set; so sánh trên bytes, không cần đổi ra int
+n = int(input())
+a = input().split()
+
+# Cách 1: set (so sánh trên xâu, không cần đổi ra int)
+print(len(set(a)))
 ```
 
 **Cách 2:**
 
 ```python
-import sys
-data = sys.stdin.buffer.read().split()
-n = int(data[0])
-seen = bytearray(10**6 + 1)         # Cách 2: mảng đánh dấu (ai ≤ 10^6), mỗi ô 1 byte
-for x in map(int, data[1:1 + n]):
-    seen[x] = 1
-print(sum(seen))                    # số ô đã đánh dấu = số giá trị khác nhau
+n = int(input())
+a = map(int, input().split())
+
+# Cách 2: mảng đánh dấu (ai <= 10^6), mỗi ô 1 byte
+danh_dau = bytearray(10**6 + 1)
+
+for x in a:
+    danh_dau[x] = 1
+
+print(sum(danh_dau))    # số ô đã đánh dấu = số giá trị khác nhau
 ```
 
 </details>
@@ -194,29 +245,47 @@ print(sum(seen))                    # số ô đã đánh dấu = số giá tr�
 `Counter` đếm số tấm của từng giá trị, sắp giảm dần, cộng k giá trị đầu. Ví dụ của đề TAMBIA cho 13.
 
 ```python
-import sys
 from collections import Counter
-data = sys.stdin.buffer.read().split()
-m, n, k = int(data[0]), int(data[1]), int(data[2])
-f = sorted(Counter(data[3:3 + m * n]).values(), reverse=True)   # đếm trên bytes, không cần int
-print(sum(f[:k]))                                               # f[:k] tự cắt nếu k > len(f)
+
+m, n, k = map(int, input().split())
+
+# d[v] = số tấm bìa ghi số v
+d = Counter()
+
+for _ in range(m):
+    d.update(input().split())
+
+# Lật k giá trị có nhiều tấm nhất (f[:k] tự cắt nếu k > len(f))
+f = sorted(d.values(), reverse=True)
+
+print(sum(f[:k]))
 ```
 
 </details>
 
 <details><summary>Lời giải 6.3</summary>
 
-Sắp xếp một lần; `bisect_right(a, x)` = số phần tử ≤ x. O((n + q) log n). Input: n, dãy a, q, rồi q số x.
+Sắp xếp một lần; `bisect_right(a, x)` = số phần tử ≤ x. O((n + q) log n). Input: n, dãy a trên một dòng, q, rồi q dòng mỗi dòng một số x (nhiều dòng nên dùng `sys.stdin.readline`).
 
 ```python
 import sys
 from bisect import bisect_right
-data = sys.stdin.buffer.read().split()
-n = int(data[0])
-a = sorted(map(int, data[1:1 + n]))
-q = int(data[1 + n])
-out = [bisect_right(a, int(x)) for x in data[2 + n:2 + n + q]]   # số phần tử ≤ x
-print("\n".join(map(str, out)))
+
+input = sys.stdin.readline
+
+n = int(input())
+a = sorted(map(int, input().split()))
+
+q = int(input())
+
+res = []
+
+# Số phần tử <= x = vị trí phần tử đầu tiên > x
+for _ in range(q):
+    x = int(input())
+    res.append(bisect_right(a, x))
+
+print("\n".join(map(str, res)))
 ```
 
 </details>
@@ -226,18 +295,33 @@ print("\n".join(map(str, out)))
 Thử các hoán vị bằng `permutations`, so sánh bằng `Fraction` — chính xác tuyệt đối, không lo tràn số hay sai số.
 
 ```python
-import sys
 from fractions import Fraction
 from itertools import permutations
-v = sorted(map(int, sys.stdin.read().split()))
+
+x = int(input())
+y = int(input())
+z = int(input())
+
+v = sorted([x, y, z])
+
 best = None
-for a, b, c in permutations(v):          # thứ tự từ điển, như next_permutation
+ans = -1
+
+# Thử các hoán vị theo thứ tự từ điển, bỏ hoán vị có mẫu bằng 0
+for a, b, c in permutations(v):
     if c == 0:
         continue
-    val = Fraction(a * c + b, c)         # giá trị hỗn số a b/c = (a*c + b)/c
-    if best is None or val > best[0]:
-        best = (val, a, b, c)
-print(-1 if best is None else f"{best[1]} {best[2]} {best[3]}")
+
+    gt = Fraction(a * c + b, c)
+
+    if best is None or gt > best:
+        best = gt
+        ans = (a, b, c)
+
+if best is None:
+    print(-1)
+else:
+    print(*ans)
 ```
 
 </details>

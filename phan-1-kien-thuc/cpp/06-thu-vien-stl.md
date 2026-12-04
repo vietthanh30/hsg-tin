@@ -20,15 +20,24 @@ Dùng STL đúng chỗ giúp code ngắn, ít lỗi, và đủ nhanh. Bảng tó
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
     vector<int> a = {5, 1, 4, 1, 5, 9, 2};
-    sort(a.begin(), a.end());                          // 1 1 2 4 5 5 9
-    sort(a.begin(), a.end(), greater<int>());          // giảm dần
+
+    sort(a.begin(), a.end());                        // 1 1 2 4 5 5 9
+    sort(a.begin(), a.end(), greater<int>());        // giảm dần
+
+    // Bỏ trùng (phải sort trước): 1 2 4 5 9
     sort(a.begin(), a.end());
-    a.erase(unique(a.begin(), a.end()), a.end());      // bỏ trùng (sau khi sort): 1 2 4 5 9
-    cout << *max_element(a.begin(), a.end()) << " "
-         << accumulate(a.begin(), a.end(), 0LL) << " "
-         << max({3, 7, 2}) << "\n";
+    a.erase(unique(a.begin(), a.end()), a.end());
+
+    cout << *max_element(a.begin(), a.end()) << ' ';
+    cout << accumulate(a.begin(), a.end(), 0LL) << ' ';
+    cout << max({3, 7, 2}) << '\n';
+
+    return 0;
 }
 ```
 
@@ -41,14 +50,22 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
     vector<int> a = {1, 3, 3, 5, 8};
+
+    // Số phần tử trong đoạn [L, R]
     int L = 2, R = 5;
-    cout << upper_bound(a.begin(), a.end(), R) - lower_bound(a.begin(), a.end(), L) << "\n";  // 3
-    // phần tử lớn nhất <= x:
+    cout << upper_bound(a.begin(), a.end(), R) - lower_bound(a.begin(), a.end(), L) << '\n';    // 3
+
+    // Phần tử lớn nhất <= x
     int x = 4;
-    auto it = upper_bound(a.begin(), a.end(), x);
-    if (it != a.begin()) cout << *prev(it) << "\n";   // 3
+    int it = upper_bound(a.begin(), a.end(), x) - a.begin();
+
+    if (it > 0)
+        cout << a[it - 1] << '\n';    // 3
+
+    return 0;
 }
 ```
 
@@ -57,16 +74,20 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
     set<int> s = {5, 1, 3};
-    s.insert(3);                       // không thêm trùng
-    cout << s.size() << " " << *s.begin() << " " << *s.rbegin() << "\n";  // 3 1 5
-    cout << s.count(3) << "\n";        // 1
-    auto it = s.lower_bound(2);        // 3
-    cout << *it << "\n";
+    s.insert(3);    // không thêm trùng
+
+    cout << s.size() << ' ' << *s.begin() << ' ' << *s.rbegin() << '\n';    // 3 1 5
+    cout << s.count(3) << '\n';                                             // 1
+    cout << *s.lower_bound(2) << '\n';                                      // 3
+
     multiset<int> ms = {2, 2, 7};
-    ms.erase(ms.find(2));              // xóa MỘT phần tử 2 (ms.erase(2) xóa tất cả)
-    cout << ms.size() << "\n";         // 2
+    ms.erase(ms.find(2));    // xóa MỘT phần tử 2 (ms.erase(2) xóa tất cả)
+
+    cout << ms.size() << '\n';    // 2
+    return 0;
 }
 ```
 
@@ -75,12 +96,23 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    vector<long long> a = {1000000000000LL, 5, 5, -3, 5};
-    map<long long, int> cnt;
-    for (auto x : a) cnt[x]++;
-    for (auto [v, c] : cnt) cout << v << ":" << c << " ";   // duyệt theo khóa tăng dần
-    cout << "\n";
+    vector<ll> a = {1000000000000LL, 5, 5, -3, 5};
+
+    map<ll, int> cnt;
+
+    for (ll x : a)
+        cnt[x]++;
+
+    // Duyệt theo khóa tăng dần
+    for (auto it : cnt)
+        cout << it.first << ':' << it.second << ' ';
+
+    cout << '\n';
+    return 0;
 }
 ```
 
@@ -89,13 +121,37 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
-    queue<int> q; q.push(1); q.push(2); cout << q.front(); q.pop();
-    stack<int> st; st.push(1); st.push(2); cout << st.top(); st.pop();
-    deque<int> dq; dq.push_back(1); dq.push_front(0); cout << dq.front() << dq.back();
-    priority_queue<int> pq; pq.push(3); pq.push(9); cout << pq.top();               // 9 (lớn nhất)
-    priority_queue<int, vector<int>, greater<int>> mn; mn.push(3); mn.push(9); cout << mn.top();  // 3
-    cout << "\n";
+    queue<int> q;
+    q.push(1);
+    q.push(2);
+    cout << q.front();    // 1
+    q.pop();
+
+    stack<int> st;
+    st.push(1);
+    st.push(2);
+    cout << st.top();     // 2
+    st.pop();
+
+    deque<int> dq;
+    dq.push_back(1);
+    dq.push_front(0);
+    cout << dq.front() << dq.back();    // 0 1
+
+    priority_queue<int> pq;    // lấy lớn nhất
+    pq.push(3);
+    pq.push(9);
+    cout << pq.top();          // 9
+
+    priority_queue<int, vector<int>, greater<int>> mn;    // lấy nhỏ nhất
+    mn.push(3);
+    mn.push(9);
+    cout << mn.top();          // 3
+
+    cout << '\n';
+    return 0;
 }
 ```
 
@@ -104,13 +160,20 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
-    vector<int> p = {1, 2, 3};          // phải sort trước để sinh đủ
+    vector<int> p = {1, 2, 3};    // phải sort trước để sinh đủ
+
+    // 123 132 213 231 312 321
     do {
-        for (int x : p) cout << x;
-        cout << " ";
-    } while (next_permutation(p.begin(), p.end()));   // 123 132 213 231 312 321
-    cout << "\n";
+        for (int x : p)
+            cout << x;
+
+        cout << ' ';
+    } while (next_permutation(p.begin(), p.end()));
+
+    cout << '\n';
+    return 0;
 }
 ```
 
@@ -128,19 +191,33 @@ int main() {
 
 <details><summary>Lời giải 6.1</summary>
 
-Cách 1: `sort` rồi `unique` (dồn các giá trị khác nhau lên đầu), O(n log n). Cách 2: ai ≤ 10^6 nên dùng mảng đánh dấu `seen`, O(n). Với n = 10^6 nhớ tắt đồng bộ `cin`.
+Cách 1: `sort` rồi `unique` (dồn các giá trị khác nhau lên đầu), O(n log n). Cách 2: ai ≤ 10^6 nên dùng mảng đếm `d`, O(n). Với n = 10^6 nhớ tắt đồng bộ `cin`.
 
 **Cách 1:**
 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-int main() {                          // Cách 1: sort + unique, O(n log n)
-    ios::sync_with_stdio(false); cin.tie(nullptr);
-    int n; cin >> n;
-    vector<int> a(n); for (auto &x : a) cin >> x;
-    sort(a.begin(), a.end());
-    cout << unique(a.begin(), a.end()) - a.begin() << "\n";   // unique dồn phần tử khác nhau lên đầu
+
+const int N = 1000005;
+
+int a[N];
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    // Cách 1: sort + unique, O(n log n)
+    sort(a, a + n);
+
+    cout << unique(a, a + n) - a << '\n';
+    return 0;
 }
 ```
 
@@ -149,16 +226,33 @@ int main() {                          // Cách 1: sort + unique, O(n log n)
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-bool seen[1000001];                   // ai ≤ 10^6 -> mảng đánh dấu, O(n)
-int main() {                          // Cách 2: mảng đánh dấu
-    ios::sync_with_stdio(false); cin.tie(nullptr);
-    int n; cin >> n;
-    int dem = 0;
-    for (int i = 0; i < n; i++) {
-        int x; cin >> x;
-        if (!seen[x]) { seen[x] = true; dem++; }   // lần đầu gặp x
+
+const int MAX = 1000000;
+
+int d[MAX + 1];    // d[x] = số lần x xuất hiện
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+
+    // Cách 2: mảng đếm, O(n)
+    for (int i = 1; i <= n; i++) {
+        int x;
+        cin >> x;
+        d[x]++;
     }
-    cout << dem << "\n";
+
+    int ans = 0;
+
+    for (int i = 1; i <= MAX; i++)
+        if (d[i] > 0)
+            ans++;
+
+    cout << ans << '\n';
+    return 0;
 }
 ```
 
@@ -166,21 +260,41 @@ int main() {                          // Cách 2: mảng đánh dấu
 
 <details><summary>Lời giải 6.2</summary>
 
-Lật một tấm ghi v thì mọi tấm ghi v đều lật, nên mỗi lần lật được đúng "số tấm ghi v". Đếm tần suất bằng `map`, sắp giảm dần, cộng k giá trị đầu. Ví dụ của đề TAMBIA cho 13.
+Lật một tấm ghi v thì mọi tấm ghi v đều lật, nên mỗi lần lật được đúng "số tấm ghi v". Các số ≤ 10^5 nên đếm tần suất bằng mảng `d`, sắp giảm dần, cộng k giá trị đầu. Ví dụ của đề TAMBIA cho 13.
 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
+const int MAX = 100000;
+
+ll d[MAX + 1];    // d[v] = số tấm bìa ghi số v
+
 int main() {
-    int m, n; long long k; cin >> m >> n >> k;
-    map<int, long long> cnt;                      // cnt[giá trị] = số tấm ghi giá trị đó
-    for (int i = 0; i < m * n; i++) { int x; cin >> x; cnt[x]++; }
-    vector<long long> f;
-    for (auto [v, c] : cnt) f.push_back(c);
-    sort(f.rbegin(), f.rend());                   // giảm dần
-    long long s = 0;
-    for (long long i = 0; i < (long long)f.size() && i < k; i++) s += f[i];   // lật k giá trị nhiều tấm nhất
-    cout << s << "\n";
+    int m, n;
+    ll k;
+    cin >> m >> n >> k;
+
+    for (int i = 1; i <= m; i++) {
+        for (int j = 1; j <= n; j++) {
+            int x;
+            cin >> x;
+            d[x]++;
+        }
+    }
+
+    // Lật k giá trị có nhiều tấm nhất
+    sort(d + 1, d + MAX + 1, greater<ll>());
+
+    ll ans = 0;
+
+    for (int i = 1; i <= MAX && i <= k; i++)
+        ans += d[i];
+
+    cout << ans << '\n';
+    return 0;
 }
 ```
 
@@ -193,17 +307,37 @@ Sắp xếp một lần; với mỗi truy vấn x, `upper_bound` trả vị trí
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
+const int N = 100005;
+
+ll a[N];
+
 int main() {
-    ios::sync_with_stdio(false); cin.tie(nullptr);
-    int n; cin >> n;
-    vector<long long> a(n); for (auto &x : a) cin >> x;
-    sort(a.begin(), a.end());
-    int q; cin >> q;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    sort(a, a + n);
+
+    int q;
+    cin >> q;
+
+    // upper_bound: vị trí phần tử đầu tiên > x -> trước nó toàn phần tử <= x
     while (q--) {
-        long long x; cin >> x;
-        // upper_bound: vị trí phần tử đầu tiên > x -> trước nó toàn phần tử ≤ x
-        cout << upper_bound(a.begin(), a.end(), x) - a.begin() << "\n";
+        ll x;
+        cin >> x;
+
+        cout << upper_bound(a, a + n, x) - a << '\n';
     }
+
+    return 0;
 }
 ```
 
@@ -216,29 +350,76 @@ Thử cả 6 hoán vị bằng `next_permutation`, bỏ hoán vị có c = 0. Gi
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-struct HonSo { long long q, r, d; };            // giá trị = q + r/d
-HonSo tao(long long a, long long b, long long c) {
-    long long t = a * c + b, d = c;              // |a*c + b| <= 10^18 + 10^9: vừa long long
-    if (d < 0) { t = -t; d = -d; }               // đưa mẫu về dương
-    long long q = t / d, r = t % d;
-    if (r < 0) { q--; r += d; }                  // C++ chia làm tròn về 0 -> chỉnh thành làm tròn xuống
+
+#define ll long long
+
+// Hỗn số a b/c viết thành q + r/d với d > 0, 0 <= r < d
+struct HonSo {
+    ll q, r, d;
+};
+
+HonSo tao(ll a, ll b, ll c) {
+    ll t = a * c + b;
+    ll d = c;
+
+    if (d < 0) {
+        t = -t;
+        d = -d;
+    }
+
+    ll q = t / d, r = t % d;
+
+    // Chia trong C++ làm tròn về 0, chỉnh thành làm tròn xuống
+    if (r < 0) {
+        q--;
+        r += d;
+    }
+
     return {q, r, d};
 }
-bool lonHon(HonSo x, HonSo y) {
-    if (x.q != y.q) return x.q > y.q;
-    return x.r * y.d > y.r * x.d;                // r < d <= 10^9 -> tích < 10^18
+
+// So sánh không cần __int128: r < d <= 10^9 nên r * d không tràn
+bool lon_hon(HonSo x, HonSo y) {
+    if (x.q != y.q)
+        return x.q > y.q;
+
+    return x.r * y.d > y.r * x.d;
 }
+
 int main() {
-    vector<long long> v(3); for (auto &x : v) cin >> x;
-    sort(v.begin(), v.end());                    // next_permutation cần bắt đầu từ dãy tăng
-    bool found = false; long long A = 0, B = 0, C = 1; HonSo best{};
+    ll v[3];
+    cin >> v[0] >> v[1] >> v[2];
+
+    sort(v, v + 3);
+
+    bool co = false;
+    ll A = 0, B = 0, C = 1;
+    HonSo best;
+
+    // Thử cả 6 hoán vị, bỏ hoán vị có mẫu bằng 0
     do {
-        long long a = v[0], b = v[1], c = v[2];
-        if (c == 0) continue;                    // trong do-while, continue nhảy tới điều kiện
+        ll a = v[0], b = v[1], c = v[2];
+
+        if (c == 0)
+            continue;
+
         HonSo h = tao(a, b, c);
-        if (!found || lonHon(h, best)) { found = true; best = h; A = a; B = b; C = c; }
-    } while (next_permutation(v.begin(), v.end()));
-    if (!found) cout << -1 << "\n"; else cout << A << " " << B << " " << C << "\n";
+
+        if (!co || lon_hon(h, best)) {
+            co = true;
+            best = h;
+            A = a;
+            B = b;
+            C = c;
+        }
+    } while (next_permutation(v, v + 3));
+
+    if (!co)
+        cout << -1 << '\n';
+    else
+        cout << A << ' ' << B << ' ' << C << '\n';
+
+    return 0;
 }
 ```
 

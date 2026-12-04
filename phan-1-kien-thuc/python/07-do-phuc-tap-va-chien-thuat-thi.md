@@ -21,8 +21,8 @@ C++ chạy khoảng 10^8 phép tính đơn giản / giây; **Python chỉ khoả
 
 | Mẹo | Tại sao |
 |---|---|
-| Đặt toàn bộ code trong `def main(): ...` rồi gọi `main()` | biến cục bộ truy cập nhanh hơn biến toàn cục |
-| Đọc một lần: `sys.stdin.buffer.read().split()` | `input()` 10^6 lần rất chậm |
+| Đọc nhanh: `input = sys.stdin.readline`, hoặc đọc một lần `sys.stdin.read().split()` | `input()` gốc 10^6 lần rất chậm |
+| Bài thật nặng: đặt code trong `def main(): ...` rồi gọi `main()` | biến cục bộ truy cập nhanh hơn biến toàn cục (~20–30%) |
 | In một lần: `"\n".join(map(str, kq))` | `print` 10^6 lần rất chậm |
 | Dùng hàm có sẵn thay vòng lặp: `sum`, `max`, `sorted`, `str.count`, `set`, `Counter`, `accumulate` | chạy bằng C |
 | List comprehension `[f(x) for x in a]` thay `for` + `append` | nhanh hơn ~1,5–2 lần |
@@ -35,20 +35,23 @@ C++ chạy khoảng 10^8 phép tính đơn giản / giây; **Python chỉ khoả
 ```python
 import sys
 from itertools import accumulate
-def main():
-    data = sys.stdin.buffer.read().split()
-    n = int(data[0])
-    a = list(map(int, data[1:1 + n]))
-    pre = [0] + list(accumulate(a))          # tiền tố bằng hàm có sẵn
-    q = int(data[1 + n])
-    out = []
-    ap = out.append
-    idx = 2 + n
-    for _ in range(q):
-        l, r = int(data[idx]), int(data[idx + 1]); idx += 2
-        ap(pre[r] - pre[l - 1])              # tổng đoạn [l, r] (đánh số từ 1)
-    sys.stdout.write("\n".join(map(str, out)) + "\n")
-main()
+
+input = sys.stdin.readline
+
+n = int(input())
+a = list(map(int, input().split()))
+
+pre = [0] + list(accumulate(a))    # tiền tố bằng hàm có sẵn
+
+q = int(input())
+
+res = []
+
+for _ in range(q):
+    l, r = map(int, input().split())
+    res.append(pre[r] - pre[l - 1])    # tổng đoạn [l, r] (đánh số từ 1)
+
+print("\n".join(map(str, res)))
 ```
 
 ## 3. Subtask – "ăn điểm từng phần"
@@ -62,16 +65,21 @@ main()
 3. Nếu chưa nghĩ ra lời giải đầy đủ: **ghép** nhiều lời giải theo điều kiện:
 
 ```python
-def brute(n): return n * (n + 1) // 2     # ví dụ minh họa
-def fast(n):  return n * (n + 1) // 2
+# Ví dụ minh họa: hai cách cùng tính 1 + 2 + ... + n
+def vet_can(n):
+    return sum(range(1, n + 1))
 
-def main():
-    n = int(input())
-    if n <= 5000:
-        print(brute(n))     # chắc chắn đúng
-    else:
-        print(fast(n))      # tối ưu (có thể chưa hoàn hảo)
-main()
+
+def toi_uu(n):
+    return n * (n + 1) // 2
+
+
+n = int(input())
+
+if n <= 5000:
+    print(vet_can(n))     # chắc chắn đúng
+else:
+    print(toi_uu(n))      # tối ưu (có thể chưa hoàn hảo)
 ```
 
 ## 4. Phân bổ thời gian 150 phút (đề 5 bài)
@@ -89,28 +97,31 @@ Khi có lời giải tối ưu `fast.py` và vét cạn `brute.py`, sinh test ng
 
 ```python
 # doi_chieu.py — chạy: python doi_chieu.py
-import random, subprocess, sys
+import random
+import subprocess
+import sys
+
 
 def sinh_test():
     n = random.randint(1, 8)
     a = [random.randint(-10, 10) for _ in range(n)]
     return f"{n}\n{' '.join(map(str, a))}\n"
 
+
 def chay(file, inp):
-    return subprocess.run([sys.executable, file], input=inp, capture_output=True,
-                          text=True, timeout=10).stdout.split()
+    kq = subprocess.run([sys.executable, file], input=inp, capture_output=True, text=True, timeout=10)
+    return kq.stdout.split()
 
-def main():
-    for lan in range(1, 1001):
-        inp = sinh_test()
-        if chay("brute.py", inp) != chay("fast.py", inp):
-            print("SAI o test", lan)
-            print(inp)
-            return
+
+for lan in range(1, 1001):
+    inp = sinh_test()
+
+    if chay("brute.py", inp) != chay("fast.py", inp):
+        print("SAI o test", lan)
+        print(inp)
+        break
+else:
     print("Khop 1000 test")
-
-if __name__ == "__main__":
-    main()
 ```
 
 > Project này dùng đúng kỹ thuật đó để kiểm tra các lời giải mẫu ở Phần 3.
@@ -159,16 +170,21 @@ if __name__ == "__main__":
 `brute.py` — vét cạn O(n²), thử mọi cặp i < j:
 
 ```python
-import sys
-data = sys.stdin.read().split()
-n = int(data[0])
-a = list(map(int, data[1:1 + n]))
-best = None
-for i in range(n):                       # vét cạn O(n^2): thử mọi cặp i < j
+n = int(input())
+a = list(map(int, input().split()))
+
+ans = None
+
+# Vét cạn O(n^2): thử mọi cặp i < j
+for i in range(n):
     for j in range(i + 1, n):
-        if a[i] < a[j] and (best is None or a[i] * a[j] < best):
-            best = a[i] * a[j]
-print("NO" if best is None else best)
+        if a[i] < a[j] and (ans is None or a[i] * a[j] < ans):
+            ans = a[i] * a[j]
+
+if ans is None:
+    print("NO")
+else:
+    print(ans)
 ```
 
 `fast.py` — O(n log n). Duyệt j từ trái sang, giữ các giá trị đã gặp trong một list luôn sắp tăng (Python không có `set` có thứ tự như C++, nên dùng `bisect`):
@@ -177,30 +193,40 @@ print("NO" if best is None else best)
 - aj < 0: ghép với phần tử **lớn nhất còn < aj** (tìm bằng `bisect_left`).
 
 ```python
-import sys
 from bisect import bisect_left, insort
 
-def main():
-    data = sys.stdin.buffer.read().split()
-    n = int(data[0])
-    da_gap = []                          # các giá trị đã gặp (khác nhau), luôn sắp tăng — thay cho set<> của C++
-    best = None
-    for x in map(int, data[1:1 + n]):
-        if da_gap:
-            if x >= 0:
-                y = da_gap[0]            # phần tử nhỏ nhất
-                if y < x and (best is None or y * x < best):
-                    best = y * x
-            else:
-                p = bisect_left(da_gap, x)   # da_gap[p-1] = phần tử LỚN NHẤT còn < x
-                if p > 0 and (best is None or da_gap[p - 1] * x < best):
-                    best = da_gap[p - 1] * x
-        p = bisect_left(da_gap, x)
-        if p == len(da_gap) or da_gap[p] != x:
-            insort(da_gap, x)            # |ai| ≤ 10^4 nên da_gap có ≤ 20001 phần tử: chèn nhanh
-    print("NO" if best is None else best)
+n = int(input())
+a = list(map(int, input().split()))
 
-main()
+# Các giá trị đã gặp (khác nhau), luôn sắp tăng — thay cho set<> của C++
+da_gap = []
+ans = None
+
+for x in a:
+    if da_gap:
+        if x >= 0:
+            # Ghép với phần tử nhỏ nhất
+            y = da_gap[0]
+
+            if y < x and (ans is None or y * x < ans):
+                ans = y * x
+        else:
+            # Ghép với phần tử LỚN NHẤT còn < x
+            p = bisect_left(da_gap, x)
+
+            if p > 0 and (ans is None or da_gap[p - 1] * x < ans):
+                ans = da_gap[p - 1] * x
+
+    # |ai| <= 10^4 nên da_gap có <= 20001 phần tử: chèn nhanh
+    p = bisect_left(da_gap, x)
+
+    if p == len(da_gap) or da_gap[p] != x:
+        insort(da_gap, x)
+
+if ans is None:
+    print("NO")
+else:
+    print(ans)
 ```
 
 Đối chiếu: dùng `doi_chieu.py` ở mục 5, chỉ sửa `n = random.randint(2, 8)` vì đề cho n ≥ 2. Kết quả mong đợi: `Khop 1000 test`.

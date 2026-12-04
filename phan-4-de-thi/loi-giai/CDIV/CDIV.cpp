@@ -1,21 +1,35 @@
-// CDIV - Tìm ước chung lớn nhất (HSG9 - Đề kiểm tra số 2, bài 1)
-// Đếm theo ước: cnt[v] = số lần v xuất hiện. Duyệt d từ lớn xuống nhỏ, đếm số phần tử
-// là bội của d (d, 2d, 3d, ...); d đầu tiên có >= 2 bội chính là đáp án.
-// Độ phức tạp: M/1 + M/2 + ... + M/M = O(M log M), M = max ai = 10^6.
 #include <bits/stdc++.h>
 using namespace std;
+
+const int MAX = 1000000;
+
+int cnt[MAX + 1];    // cnt[v] = số lần v xuất hiện
+
 int main() {
-    if (fopen("CDIV.INP", "r")) { freopen("CDIV.INP", "r", stdin); freopen("CDIV.OUT", "w", stdout); }
-    ios::sync_with_stdio(false); cin.tie(nullptr);
-    int n; cin >> n;
-    int M = 0;
-    vector<int> a(n);
-    for (int &x : a) { cin >> x; M = max(M, x); }
-    vector<int> cnt(M + 1, 0);
-    for (int x : a) cnt[x]++;
-    for (int d = M; d >= 1; d--) {
-        int c = 0;
-        for (int v = d; v <= M && c < 2; v += d) c += cnt[v];
-        if (c >= 2) { cout << d << "\n"; return 0; }
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+
+    for (int i = 1; i <= n; i++) {
+        int x;
+        cin >> x;
+        cnt[x]++;
     }
+
+    // d lớn nhất có ít nhất 2 bội trong mảng là đáp án
+    for (int d = MAX; d >= 1; d--) {
+        int dem = 0;
+
+        for (int v = d; v <= MAX && dem < 2; v += d)
+            dem += cnt[v];
+
+        if (dem >= 2) {
+            cout << d << '\n';
+            return 0;
+        }
+    }
+
+    return 0;
 }

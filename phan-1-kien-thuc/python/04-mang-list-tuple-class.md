@@ -4,8 +4,10 @@
 
 ```python
 n = 5
+
 a = [0] * (n + 1)                    # n+1 phần tử 0, đánh chỉ số từ 1 cho dễ làm tiền tố
 g = [[0] * 7 for _ in range(5)]      # mảng 2 chiều 5 x 7 — ĐÚNG
+
 a.append(10)                         # thêm cuối, O(1)
 print(len(a), g[4][6], a[-1])        # a[-1] là phần tử cuối
 
@@ -25,24 +27,34 @@ print(sai)                           # [[9, 0, 0], [9, 0, 0]]  <- cả hai hàng
 
 ```python
 from array import array
-mark = bytearray(10**7 + 1)          # 10 MB, dùng làm mảng đánh dấu/sàng
-mark[5] = 1
+
+danh_dau = bytearray(10**7 + 1)      # 10 MB, dùng làm mảng đánh dấu/sàng
+danh_dau[5] = 1
+
 big = array("q", [0]) * 10**6        # 10^6 số nguyên 8 byte = 8 MB
-print(mark[5], len(big))
+
+print(danh_dau[5], len(big))
 ```
 
 ### List comprehension và các thao tác hay dùng
 
 ```python
-a = [3, 1, 4, 1, 5, 9, 2, 6]
-b = [x * x for x in a if x % 2 == 1]     # bình phương các số lẻ: [9, 1, 1, 25, 81]
-print(b, sum(a), max(a), min(a), a.count(1), a.index(4))
-print(a[2:5], a[::-1], a[::2])            # cắt lát (slice): tạo list MỚI, tốn O(độ dài)
-pre = [0] * (len(a) + 1)                  # mảng tiền tố
-for i, x in enumerate(a):
-    pre[i + 1] = pre[i] + x
 from itertools import accumulate
-print(pre == [0] + list(accumulate(a)))   # True — cách viết ngắn
+
+a = [3, 1, 4, 1, 5, 9, 2, 6]
+
+b = [x * x for x in a if x % 2 == 1]    # bình phương các số lẻ: [9, 1, 1, 25, 81]
+print(b, sum(a), max(a), min(a), a.count(1), a.index(4))
+
+print(a[2:5], a[::-1], a[::2])          # cắt lát (slice): tạo list MỚI, tốn O(độ dài)
+
+# Mảng tiền tố
+pre = [0] * (len(a) + 1)
+
+for i in range(len(a)):
+    pre[i + 1] = pre[i] + a[i]
+
+print(pre == [0] + list(accumulate(a)))    # True — cách viết ngắn
 ```
 
 ## 2. tuple và sắp xếp theo nhiều khóa
@@ -52,19 +64,25 @@ print(pre == [0] + list(accumulate(a)))   # True — cách viết ngắn
 ```python
 # (kích thước, giá trị) - bài TL: sắp xếp tranh theo kích thước
 p = [(9, 2), (2, 3), (4, 5)]
-p.sort()                                  # theo phần tử đầu, bằng nhau thì theo phần tử sau
+
+# Theo phần tử đầu, bằng nhau thì theo phần tử sau
+p.sort()
+
 for a, b in p:
     print(f"{a}:{b}", end=" ")
+
 print()
 ```
 
 ## 3. Sắp xếp bản ghi: `key=` thay cho hàm so sánh
 
 ```python
-ds = [("An", 9, 15), ("Binh", 9, 14), ("Chi", 10, 15)]     # (tên, điểm, tuổi)
-# điểm giảm dần, bằng điểm thì tuổi tăng dần -> khóa (-điểm, tuổi)
+ds = [("An", 9, 15), ("Binh", 9, 14), ("Chi", 10, 15)]    # (tên, điểm, tuổi)
+
+# Điểm giảm dần, bằng điểm thì tuổi tăng dần -> khóa (-điểm, tuổi)
 ds.sort(key=lambda h: (-h[1], h[2]))
-print(*[h[0] for h in ds])                                  # Chi Binh An
+
+print(*[h[0] for h in ds])    # Chi Binh An
 ```
 
 - `key` được tính **một lần** cho mỗi phần tử → nhanh. Đổi dấu (`-x`) để sắp giảm theo một khóa số.
@@ -73,22 +91,40 @@ print(*[h[0] for h in ds])                                  # Chi Binh An
 
 ```python
 from functools import cmp_to_key
+
+
+def cmp(x, y):
+    if x + y > y + x:
+        return -1
+
+    if x + y < y + x:
+        return 1
+
+    return 0
+
+
 nums = ["3", "30", "34", "5", "9"]
-nums.sort(key=cmp_to_key(lambda x, y: -1 if x + y > y + x else (1 if x + y < y + x else 0)))
-print("".join(nums))                                        # 9534330
+nums.sort(key=cmp_to_key(cmp))
+
+print("".join(nums))    # 9534330
 ```
 
 ### Gom nhóm dữ liệu: class gọn với `__slots__`
 
 ```python
 class HocSinh:
-    __slots__ = ("ten", "diem", "tuoi")       # tiết kiệm bộ nhớ, truy cập nhanh hơn
+    __slots__ = ("ten", "diem", "tuoi")    # tiết kiệm bộ nhớ, truy cập nhanh hơn
+
     def __init__(self, ten, diem, tuoi):
-        self.ten, self.diem, self.tuoi = ten, diem, tuoi
+        self.ten = ten
+        self.diem = diem
+        self.tuoi = tuoi
+
 
 ds = [HocSinh("An", 9, 15), HocSinh("Binh", 9, 14), HocSinh("Chi", 10, 15)]
 ds.sort(key=lambda h: (-h.diem, h.tuoi))
-print(*[h.ten for h in ds])                   # Chi Binh An
+
+print(*[h.ten for h in ds])    # Chi Binh An
 ```
 
 > Khi đi thi, **tuple** thường là lựa chọn tốt nhất: nhanh, sắp xếp sẵn, ít bộ nhớ. Dùng class khi bản ghi có nhiều trường và code dài, cần đọc dễ.
@@ -98,26 +134,33 @@ print(*[h.ten for h in ds])                   # Chi Binh An
 ```python
 m, n = 3, 4
 a = [[1] * n for _ in range(m)]
-DIRS = ((-1, 0), (1, 0), (0, -1), (0, 1))     # thêm 4 hướng chéo nếu cần 8 hướng
-i, j, s = 1, 1, 0
-for dx, dy in DIRS:
-    u, v = i + dx, j + dy
-    if 0 <= u < m and 0 <= v < n:             # kiểm tra trong bảng (đừng để chỉ số âm!)
+
+# Thêm 4 hướng chéo nếu cần 8 hướng
+dx = [-1, 1, 0, 0]
+dy = [0, 0, -1, 1]
+
+i, j = 1, 1
+s = 0
+
+for d in range(4):
+    u = i + dx[d]
+    v = j + dy[d]
+
+    # Kiểm tra trong bảng (đừng để chỉ số âm!)
+    if 0 <= u < m and 0 <= v < n:
         s += a[u][v]
+
 print(s)
 ```
 
-Đọc bảng nhanh:
+Đọc bảng m×n (mỗi hàng một dòng):
 
 ```python
-import sys
-data = sys.stdin.read().split()
-# giả sử data = ["2", "3", "1", "2", "3", "4", "5", "6"]
-if data:
-    m, n = int(data[0]), int(data[1])
-    vals = list(map(int, data[2:2 + m * n]))
-    a = [vals[i * n:(i + 1) * n] for i in range(m)]
-    print(a)
+m, n = map(int, input().split())
+
+a = [list(map(int, input().split())) for _ in range(m)]
+
+print(a)
 ```
 
 ---
@@ -134,15 +177,20 @@ if data:
 
 <details><summary>Lời giải 4.1</summary>
 
-`accumulate(a, max)` cho đúng dãy max tiền tố. Đề DIEMTHUONG in tất cả trên **một dòng** nên dùng `print(*...)`.
+Giữ một biến `mx` là max của các số đã đọc (hoặc viết gọn `accumulate(a, max)`). Đề DIEMTHUONG in tất cả trên **một dòng** nên dùng `print(*...)`.
 
 ```python
-import sys
-from itertools import accumulate
-data = sys.stdin.read().split()
-n = int(data[0])
-a = map(int, data[1:1 + n])
-print(*accumulate(a, max))     # accumulate với max = max tiền tố; in trên một dòng
+n = int(input())
+a = list(map(int, input().split()))
+
+mx = 0
+res = []
+
+for x in a:
+    mx = max(mx, x)
+    res.append(mx)
+
+print(*res)
 ```
 
 </details>
@@ -152,41 +200,50 @@ print(*accumulate(a, max))     # accumulate với max = max tiền tố; in trê
 Cho các số vào `set`, đếm x > 0 mà −x cũng có trong set (tra `in` với set là O(1)).
 
 ```python
-import sys
-data = sys.stdin.buffer.read().split()
-n = int(data[0])
-s = set(map(int, data[1:1 + n]))
-print(sum(1 for x in s if x > 0 and -x in s))   # mỗi cặp (x, -x) đếm một lần ở x > 0
+n = int(input())
+s = set(map(int, input().split()))
+
+# Mỗi cặp (x, -x) đếm một lần ở x > 0
+ans = 0
+
+for x in s:
+    if x > 0 and -x in s:
+        ans += 1
+
+print(ans)
 ```
 
 </details>
 
 <details><summary>Lời giải 4.3</summary>
 
-Bảng tới 25 triệu ô: vòng `for` qua từng ô mất vài giây. Mẹo: nối các ô thành một chuỗi bytes dài n·n, khi đó cột j là `bang[j::n]`; phép cắt và `.count()` đều chạy trong C. Máy mình đo khoảng 0,4 giây với N = 5000.
+Bảng tới 25 triệu ô: vòng `for` qua từng ô mất vài giây. Mẹo: nối các ô thành một chuỗi dài n·n, khi đó cột j là `bang[j::n]`; phép cắt và `.count()` đều chạy trong C. Máy mình đo khoảng 0,4 giây với N = 5000.
 
 ```python
-import sys
+n = int(input())
 
-def main():
-    input = sys.stdin.buffer.readline
-    n = int(input())
-    hang = []
-    for _ in range(n):
-        o = input().split()                 # các ô của một phiếu
-        h = b"".join(o)                     # thường mỗi ô 1 ký tự -> h dài đúng n
-        if len(h) != n:                     # có ô không hợp lệ dài nhiều ký tự
-            h = b"".join(b"X" if x == b"X" else b"0" for x in o)
-        hang.append(h)
-    bang = b"".join(hang)                   # n*n ký tự, ô (i, j) ở vị trí i*n + j
-    # bang[j::n] = cột j (cắt bước n). Cắt và đếm đều chạy trong C: nhanh với 25 triệu ô.
-    cnt = [bang[j::n].count(b"X") for j in range(n)]
-    mx = max(cnt)
-    ds = [j + 1 for j in range(n) if cnt[j] == mx]
-    print(len(ds), mx)
-    print(*ds)
+hang = []
 
-main()
+for _ in range(n):
+    o = input().split()    # các ô của một phiếu
+    h = "".join(o)
+
+    # Có ô không hợp lệ dài nhiều ký tự: đổi về "X" hoặc "0"
+    if len(h) != n:
+        h = "".join("X" if x == "X" else "0" for x in o)
+
+    hang.append(h)
+
+# Ô (i, j) ở vị trí i * n + j; cột j là bang[j::n] (cắt và đếm đều chạy nhanh)
+bang = "".join(hang)
+
+d = [bang[j::n].count("X") for j in range(n)]
+
+ma = max(d)
+ds = [j + 1 for j in range(n) if d[j] == ma]
+
+print(len(ds), ma)
+print(*ds)
 ```
 
 </details>
@@ -196,35 +253,51 @@ main()
 Quét từng hàng tìm các "đoạn chạy" cùng loại [j, k); đoạn nào có cây và dài ≥ t thì đánh dấu giữ lại. Làm tương tự với từng cột. Đáp số = số ô có cây mà chưa được đánh dấu. Với ví dụ của đề DCC cho 10.
 
 ```python
-import sys
-def main():
-    data = sys.stdin.read().split()
-    m, n, t = int(data[0]), int(data[1]), int(data[2])
-    vals = list(map(int, data[3:3 + m * n]))
-    a = [vals[i * n:(i + 1) * n] for i in range(m)]
-    keep = [[False] * n for _ in range(m)]
-    for i in range(m):                        # các dãy theo hàng
-        j = 0
-        while j < n:
-            k = j
-            while k < n and a[i][k] == a[i][j]:   # [j, k) cùng loại
-                k += 1
-            if a[i][j] != 0 and k - j >= t:
-                for c in range(j, k):
-                    keep[i][c] = True
-            j = k
-    for j in range(n):                        # các dãy theo cột
-        i = 0
-        while i < m:
-            k = i
-            while k < m and a[k][j] == a[i][j]:
-                k += 1
-            if a[i][j] != 0 and k - i >= t:
-                for r in range(i, k):
-                    keep[r][j] = True
-            i = k
-    print(sum(1 for i in range(m) for j in range(n) if a[i][j] and not keep[i][j]))
-main()
+m, n, t = map(int, input().split())
+
+a = [list(map(int, input().split())) for _ in range(m)]
+giu = [[False] * n for _ in range(m)]
+
+# Các dãy theo hàng: [j, k) cùng loại
+for i in range(m):
+    j = 0
+
+    while j < n:
+        k = j
+
+        while k < n and a[i][k] == a[i][j]:
+            k += 1
+
+        if a[i][j] != 0 and k - j >= t:
+            for c in range(j, k):
+                giu[i][c] = True
+
+        j = k
+
+# Các dãy theo cột
+for j in range(n):
+    i = 0
+
+    while i < m:
+        k = i
+
+        while k < m and a[k][j] == a[i][j]:
+            k += 1
+
+        if a[i][j] != 0 and k - i >= t:
+            for r in range(i, k):
+                giu[r][j] = True
+
+        i = k
+
+ans = 0
+
+for i in range(m):
+    for j in range(n):
+        if a[i][j] != 0 and not giu[i][j]:
+            ans += 1
+
+print(ans)
 ```
 
 </details>

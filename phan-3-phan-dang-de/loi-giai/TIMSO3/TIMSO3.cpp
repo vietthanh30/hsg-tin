@@ -1,25 +1,44 @@
-// TIMSO3 - Tìm số (Tin học trẻ bảng B, vòng sơ khảo 2021-2022, bài 2)
-// Dạng 2: Số học - phân tích thừa số nguyên tố, số chính phương.
-// Viết X = q^2 * f với f không có ước chính phương (f = tích các thừa số nguyên tố có
-//   số mũ lẻ). X*Y chính phương <=> Y = f * k^2. Đếm k với f*k^2 <= N: k = floor(sqrt(N/f)).
-// Bẫy: sqrt của số tới 1e18 bằng double có thể lệch 1 -> chỉnh lại bằng vòng while.
 #include <bits/stdc++.h>
 using namespace std;
-long long isqrt(long long x) {
-    long long r = sqrtl((long double)x);
-    while (r > 0 && r * r > x) r--;
-    while ((r + 1) * (r + 1) <= x) r++;
+
+#define ll long long
+
+// Căn bậc hai nguyên, chỉnh lại sai số của số thực
+ll can_nguyen(ll x) {
+    ll r = sqrtl((long double)x);
+
+    while (r * r > x)
+        r--;
+
+    while ((r + 1) * (r + 1) <= x)
+        r++;
+
     return r;
 }
+
 int main() {
-    if (fopen("TIMSO3.INP", "r")) { freopen("TIMSO3.INP", "r", stdin); freopen("TIMSO3.OUT", "w", stdout); }
-    long long n, x; cin >> n >> x;
-    long long f = 1;
-    for (long long p = 2; p * p <= x; p++) {
-        int e = 0;
-        while (x % p == 0) { x /= p; e++; }
-        if (e % 2) f *= p;
+    ll n, x;
+    cin >> n >> x;
+
+    // base = tích các thừa số nguyên tố có số mũ lẻ trong x
+    ll base = 1;
+
+    for (ll i = 2; i * i <= x; i++) {
+        int cnt = 0;
+
+        while (x % i == 0) {
+            x /= i;
+            cnt++;
+        }
+
+        if (cnt % 2 == 1)
+            base *= i;
     }
-    if (x > 1) f *= x;
-    cout << isqrt(n / f) << "\n";
+
+    if (x > 1)
+        base *= x;
+
+    // Y = base * c^2 <= n
+    cout << can_nguyen(n / base) << '\n';
+    return 0;
 }

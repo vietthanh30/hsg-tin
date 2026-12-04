@@ -27,19 +27,23 @@ Bài 2 của đề Hà Nội thường là bài xâu: DNA (2025), MM (2023), ARN
 
 ```python
 s = "hello"
+
 t = list(s)
 t[0] = "H"
 s = "".join(t)
-print(s)                      # Hello
+
+print(s)    # Hello
 ```
 
 **Bẫy tốc độ:** nối xâu trong vòng lặp `res += c` lặp 10^6 lần có thể rất chậm (mỗi lần có thể tạo xâu mới). Luôn gom vào list rồi `"".join(...)`:
 
 ```python
 parts = []
+
 for i in range(5):
     parts.append(str(i))
-print("".join(parts))         # 01234
+
+print("".join(parts))    # 01234
 ```
 
 ## 2. Ký tự và mã ASCII
@@ -48,24 +52,28 @@ Python không có kiểu `char` riêng — ký tự là xâu độ dài 1. Dùng
 
 ```python
 c = "7"
-d = ord(c) - ord("0")                 # chữ số -> số: 7 (hoặc int(c))
+d = ord(c) - ord("0")                       # chữ số -> số: 7 (hoặc int(c))
 up = chr(ord("a") - ord("a") + ord("A"))
-print(d, up, chr(ord("a") + 2))       # 7 A c
-print("5".isdigit(), "x".isalpha(), "Q".islower())   # True True False
-print("q".upper())                    # Q
+
+print(d, up, chr(ord("a") + 2))             # 7 A c
+print("5".isdigit(), "x".isalpha(), "Q".islower())    # True True False
+print("q".upper())                          # Q
 ```
 
 ## 3. Mẫu: tách các số trong xâu (bài MM1, DNA, SNTLN)
 
 ```python
 import re
+
 s = "as00023dkrf23smk1asd23sam09aa9"
-nums = [int(x) for x in re.findall(r"\d+", s)]   # mọi dãy chữ số liên tiếp
-print(*nums)                                     # 23 23 1 23 9 9
+
+# Mọi dãy chữ số liên tiếp
+so = [int(x) for x in re.findall(r"\d+", s)]
+print(*so)    # 23 23 1 23 9 9
 
 # Không dùng re: thay mọi ký tự không phải chữ số bằng dấu cách rồi split
 t = "".join(c if c.isdigit() else " " for c in s)
-print(*map(int, t.split()))                      # 23 23 1 23 9 9
+print(*map(int, t.split()))    # 23 23 1 23 9 9
 ```
 
 > Giữ nguyên dạng xâu (ví dụ `"00023"`) khi đề hỏi về **chữ số** chứ không về giá trị: bỏ `int(...)`.
@@ -74,39 +82,60 @@ print(*map(int, t.split()))                      # 23 23 1 23 9 9
 
 ```python
 s, x = "AUAUGXXAUGXGX", "AUGX"
-print(s.count(x))           # 2   — count đếm KHÔNG chồng nhau, quét từ trái sang
+
+print(s.count(x))    # 2   — count đếm KHÔNG chồng nhau, quét từ trái sang
+
 
 # Đếm CÓ chồng nhau (ví dụ "AA" trong "AAAA" là 3): tự duyệt với find
-def count_overlap(s, x):
-    cnt, p = 0, s.find(x)
+def dem_chong(s, x):
+    d = 0
+    p = s.find(x)
+
     while p != -1:
-        cnt += 1
+        d += 1
         p = s.find(x, p + 1)
-    return cnt
-print("AAAA".count("AA"), count_overlap("AAAA", "AA"))   # 2 3
+
+    return d
+
+
+print("AAAA".count("AA"), dem_chong("AAAA", "AA"))    # 2 3
 ```
 
 ## 5. Mẫu: xâu đối xứng, đảo xâu, đếm ký tự
 
 ```python
 from collections import Counter
+
 s = "abcba"
-print("doi xung" if s == s[::-1] else "khong")
 
+if s == s[::-1]:
+    print("doi xung")
+else:
+    print("khong")
+
+# Mảng đếm chữ cái
 cnt = [0] * 26
-for c in s:
-    cnt[ord(c) - ord("a")] += 1               # mảng đếm chữ cái
-print(*[f"{chr(97 + i)}{cnt[i]}" for i in range(26) if cnt[i]])   # a2 b2 c1
 
-print(sorted(Counter(s).items()))             # [('a', 2), ('b', 2), ('c', 1)]
+for c in s:
+    cnt[ord(c) - ord("a")] += 1
+
+print(*[f"{chr(97 + i)}{cnt[i]}" for i in range(26) if cnt[i] > 0])    # a2 b2 c1
+
+print(sorted(Counter(s).items()))    # [('a', 2), ('b', 2), ('c', 1)]
 ```
 
 ## 6. Mẫu: các phép quay vòng (bài TIMXAU)
 
 ```python
 x, k = "ABC", 2
-rot = sorted(set(x[i:] + x[:i] for i in range(len(x))))   # set bỏ trùng, sorted sắp xếp
-print(rot[k - 1] if k <= len(rot) else -1)                # BCA
+
+# set bỏ trùng, sorted sắp xếp
+rot = sorted(set(x[i:] + x[:i] for i in range(len(x))))
+
+if k <= len(rot):
+    print(rot[k - 1])    # BCA
+else:
+    print(-1)
 ```
 
 > Mẹo: mọi phép quay của `x` là các xâu con độ dài `len(x)` của `x + x`.
@@ -133,21 +162,33 @@ print(rot[k - 1] if k <= len(rot) else -1)                # BCA
 
 ```python
 line = input()
-print(" ".join(w.capitalize() for w in line.split()))   # split() tự bỏ mọi dấu cách thừa
+
+# split() tự bỏ mọi dấu cách thừa
+print(" ".join(w.capitalize() for w in line.split()))
 ```
 
 </details>
 
 <details><summary>Lời giải 5.2</summary>
 
-Biểu thức chính quy `(\d+)([ATGC])` tách từng cặp (số lần, nucleotide) — `\d+` bắt nhiều chữ số; `translate` đổi A↔T, G↔C.
+Duyệt xâu, gom **các chữ số liên tiếp** thành `so` (bẫy: `11T` là 11 chữ T); gặp chữ cái thì thêm `so` ký tự bổ sung (A↔T, G↔C, tra trong `dict`) rồi đặt lại `so = 0`. Cách viết ngắn hơn: `re.findall(r"(\d+)([ATGC])", s)` tách sẵn từng cặp (số lần, nucleotide).
 
 ```python
-import re
-s = input().strip()
-# (\d+) bắt NHIỀU chữ số liền nhau: "11T" -> ("11", "T")
-giai_nen = "".join(c * int(k) for k, c in re.findall(r"(\d+)([ATGC])", s))
-print(giai_nen.translate(str.maketrans("ATGC", "TACG")))   # A<->T, G<->C
+bo_sung = {"A": "T", "T": "A", "G": "C", "C": "G"}
+
+s = input()
+
+res = []
+so = 0
+
+for c in s:
+    if c.isdigit():
+        so = so * 10 + int(c)    # gom NHIỀU chữ số: "11T" -> 11
+    else:
+        res.append(bo_sung[c] * so)
+        so = 0
+
+print("".join(res))
 ```
 
 </details>
@@ -157,13 +198,17 @@ print(giai_nen.translate(str.maketrans("ATGC", "TACG")))   # A<->T, G<->C
 Tham lam: cắt lần xuất hiện sớm nhất rồi tìm tiếp. `str.count` của Python làm đúng như vậy (đếm không chồng nhau, từ trái sang).
 
 ```python
-s = input().strip()
-x = input().strip()
-print(s.count(x))     # str.count đếm các lần xuất hiện KHÔNG chồng nhau, từ trái sang = tham lam
+s = input()
+x = input()
+
+# str.count đếm các lần xuất hiện KHÔNG chồng nhau, từ trái sang = tham lam
+print(s.count(x))
+
 # Viết tay giống C++:
-#   dem, p = 0, s.find(x)
+#   d = 0
+#   p = s.find(x)
 #   while p != -1:
-#       dem += 1
+#       d += 1
 #       p = s.find(x, p + len(x))
 ```
 
@@ -175,22 +220,32 @@ Tập các phép quay của x trùng với tập các phép quay của s: `set` 
 
 ```python
 k = int(input())
-x = input().strip()
-# Các phép quay của x cũng chính là các phép quay của s.
-rot = sorted(set(x[i:] + x[:i] for i in range(len(x))))   # set bỏ trùng, sorted sắp từ điển
-print(rot[k - 1] if k <= len(rot) else -1)
+x = input()
+
+# Các phép quay của x cũng chính là các phép quay của s
+rot = sorted(set(x[i:] + x[:i] for i in range(len(x))))
+
+if k <= len(rot):
+    print(rot[k - 1])
+else:
+    print(-1)
 ```
 
 </details>
 
 <details><summary>Lời giải 5.5</summary>
 
-`Counter` đếm số lần mỗi ký tự; hai xâu là hoán vị của nhau khi hai bộ đếm bằng nhau. Input: hai xâu trên hai dòng, in YES/NO.
+Hai xâu là hoán vị của nhau khi và chỉ khi sắp xếp xong chúng giống nhau (hoặc hai `Counter` bằng nhau). Input: hai xâu trên hai dòng, in YES/NO.
 
 ```python
-from collections import Counter
-a, b = input().strip(), input().strip()
-print("YES" if Counter(a) == Counter(b) else "NO")      # hoặc sorted(a) == sorted(b)
+a = input()
+b = input()
+
+# Hai xâu là hoán vị của nhau <=> sắp xếp xong giống nhau
+if sorted(a) == sorted(b):
+    print("YES")
+else:
+    print("NO")
 ```
 
 </details>
@@ -200,26 +255,35 @@ print("YES" if Counter(a) == Counter(b) else "NO")      # hoặc sorted(a) == so
 Như bản C++, nhưng đếm trước `co[k]` = số xâu có ký tự đúng ở vị trí k, nên mỗi vị trí kiểm tra O(1): tổng O(n·d).
 
 ```python
-import sys
-data = sys.stdin.read().split()
-n = int(data[0])
-s = data[1:1 + n]
-t = data[1 + n]
-d = len(t)
+n = int(input())
+a = [input() for _ in range(n)]
+s = input()
+
+d = len(s)
+
 # co[k] = số xâu có ký tự đúng ở vị trí k -> tra O(1) thay vì duyệt lại n xâu
-co = [sum(1 for x in s if x[k] == t[k]) for k in range(d)]
-best = -1
-for x in s:                       # thử xâu x làm xâu đích
-    ops = 0
+co = [sum(1 for x in a if x[k] == s[k]) for k in range(d)]
+
+ans = -1
+
+# Thử xâu x làm xâu đích
+for x in a:
+    so_phep = 0
+    ok = True
+
     for k in range(d):
-        if x[k] != t[k]:
-            if co[k] == 0:        # không xâu nào (khác x, vì x sai ở đây) có ký tự đúng
+        if x[k] != s[k]:
+            # Không xâu nào (khác x, vì x sai ở đây) có ký tự đúng
+            if co[k] == 0:
+                ok = False
                 break
-            ops += 1
-    else:                         # không break -> x làm được
-        if best == -1 or ops < best:
-            best = ops
-print(best)
+
+            so_phep += 1
+
+    if ok and (ans == -1 or so_phep < ans):
+        ans = so_phep
+
+print(ans)
 ```
 
 </details>

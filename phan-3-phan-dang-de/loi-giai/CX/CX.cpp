@@ -1,24 +1,39 @@
-// CX - Chọn xâu (HSG9 Hà Nội 2018-2019, bài 3)
-// Dạng 5: Tham lam trên xâu - xâu con chung (không liên tiếp) có thứ tự từ điển lớn nhất.
-// Lặp: chọn ký tự lớn nhất c ('z' -> 'a') còn xuất hiện ở cả phần còn lại của S1 và S2,
-//   lấy lần xuất hiện SỚM NHẤT ở mỗi xâu (để phần còn lại dài nhất), nối c vào đáp án.
-// Đúng vì: ký tự đầu lớn hơn thì xâu lớn hơn; cùng tiền tố thì xâu dài hơn lớn hơn.
-// Độ phức tạp: O(26 * (|S1| + |S2|) * |đáp án|) - rất nhỏ.
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
-    if (fopen("CX.INP", "r")) { freopen("CX.INP", "r", stdin); freopen("CX.OUT", "w", stdout); }
-    string a, b; cin >> a >> b;
-    string res; size_t i = 0, j = 0;
+    string s1, s2;
+    cin >> s1 >> s2;
+
+    string ans = "";
+    int u = 0, v = 0;
+
+    // Mỗi bước chọn ký tự lớn nhất còn xuất hiện ở phần còn lại của cả hai xâu,
+    // lấy lần xuất hiện sớm nhất để phần còn lại dài nhất
     while (true) {
-        bool found = false;
+        bool tim_thay = false;
+
         for (char c = 'z'; c >= 'a'; c--) {
-            size_t p = a.find(c, i), q = b.find(c, j);
-            if (p != string::npos && q != string::npos) {
-                res += c; i = p + 1; j = q + 1; found = true; break;
+            int p = s1.find(c, u);
+            int q = s2.find(c, v);
+
+            if (p != -1 && q != -1) {
+                ans += c;
+                u = p + 1;
+                v = q + 1;
+                tim_thay = true;
+                break;
             }
         }
-        if (!found) break;
+
+        if (!tim_thay)
+            break;
     }
-    cout << (res.empty() ? "-1" : res) << "\n";
+
+    if (ans == "")
+        cout << -1 << '\n';
+    else
+        cout << ans << '\n';
+
+    return 0;
 }

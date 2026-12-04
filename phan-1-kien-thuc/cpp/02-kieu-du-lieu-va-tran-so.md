@@ -21,16 +21,26 @@ Tràn số là nguyên nhân mất điểm số 1 của học sinh. Đề Hà N�
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
     int a = 1000000000, b = 1000000000;
-    long long x = a * b;               // SAI: a*b tính bằng int rồi mới gán -> tràn
-    long long y = 1LL * a * b;         // ĐÚNG
-    long long z = (long long)a * b;    // ĐÚNG
-    cout << x << " " << y << " " << z << "\n";
 
-    long long s = 0;
-    for (int i = 1; i <= 100000; i++) s += 1LL * i * i;  // i*i tới 1e10 -> cần 1LL
-    cout << s << "\n";
+    ll x = a * b;          // SAI: a * b tính bằng int rồi mới gán -> tràn
+    ll y = 1LL * a * b;    // ĐÚNG
+    ll z = (ll)a * b;      // ĐÚNG
+
+    cout << x << ' ' << y << ' ' << z << '\n';
+
+    // i * i tới 1e10 -> cần 1LL
+    ll s = 0;
+
+    for (int i = 1; i <= 100000; i++)
+        s += 1LL * i * i;
+
+    cout << s << '\n';
+    return 0;
 }
 ```
 
@@ -45,21 +55,42 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-long long nhanAnDo(long long a, long long b, long long m) {   // a, b >= 0, m <= 10^18
-    a %= m; b %= m;
-    long long r = 0;
-    while (b > 0) {
-        if (b & 1) r = (r + a) % m;   // r + a < 2*10^18: không tràn
-        a = (a + a) % m;
-        b >>= 1;
-    }
-    return r;
+
+#define ll long long
+
+ll m;
+
+// Nhân Ấn Độ: x * y % m với x, y >= 0, m <= 10^18
+ll nhan(ll x, ll y) {
+    if (y == 0)
+        return 0;
+
+    ll res = nhan(x, y / 2);
+    res = (res * 2) % m;          // res * 2 < 2 * 10^18: không tràn
+
+    if (y % 2 == 1)
+        res = (res + x) % m;
+
+    return res;
 }
+
 int main() {
-    long long a = 1000000000000000000LL, b = 999999999999999999LL, m = 1000000007;
-    cout << nhanAnDo(a, b, m) << "\n";                     // a*b mod m, dù a*b ~ 10^36
-    long long M = 4000000000000000000LL;
-    cout << (b <= M / a ? "a*b <= M" : "a*b > M") << "\n"; // so sánh không cần nhân
+    ll a = 1000000000000000000LL;
+    ll b = 999999999999999999LL;
+    m = 1000000007;
+
+    // a * b mod m, dù a * b cỡ 10^36
+    cout << nhan(a % m, b % m) << '\n';
+
+    // So sánh a * b <= M mà không cần nhân
+    ll M = 4000000000000000000LL;
+
+    if (b <= M / a)
+        cout << "a*b <= M\n";
+    else
+        cout << "a*b > M\n";
+
+    return 0;
 }
 ```
 
@@ -68,16 +99,22 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-int main() {
-    long long a = 17, b = 5;
-    cout << a / b << " " << a % b << "\n";       // 3 2
-    cout << -17 / 5 << " " << -17 % 5 << "\n";   // -3 -2  (C++ làm tròn về 0!)
 
-    // Chia làm tròn lên với a, b > 0:
-    cout << (a + b - 1) / b << "\n";             // 4
-    // Số dư luôn không âm (khi a có thể âm):
-    long long m = 5, v = -17;
-    cout << ((v % m) + m) % m << "\n";           // 3
+#define ll long long
+
+int main() {
+    ll a = 17, b = 5;
+    cout << a / b << ' ' << a % b << '\n';        // 3 2
+    cout << -17 / 5 << ' ' << -17 % 5 << '\n';    // -3 -2  (C++ làm tròn về 0!)
+
+    // Chia làm tròn lên với a, b > 0
+    cout << (a + b - 1) / b << '\n';              // 4
+
+    // Số dư luôn không âm (khi v có thể âm)
+    ll m = 5, v = -17;
+    cout << (v % m + m) % m << '\n';              // 3
+
+    return 0;
 }
 ```
 
@@ -88,14 +125,24 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-long long isqrt(long long x) {
-    long long r = sqrtl((long double)x);
-    while (r * r > x) r--;
-    while ((r + 1) * (r + 1) <= x) r++;
+
+#define ll long long
+
+ll can_nguyen(ll x) {
+    ll r = sqrtl((long double)x);
+
+    while (r * r > x)
+        r--;
+
+    while ((r + 1) * (r + 1) <= x)
+        r++;
+
     return r;
 }
+
 int main() {
-    cout << isqrt(999999999999999999LL) << "\n";  // 999999999
+    cout << can_nguyen(999999999999999999LL) << '\n';    // 999999999
+    return 0;
 }
 ```
 
@@ -106,10 +153,17 @@ Không so sánh `==` với số thực. Dùng sai số: `fabs(a - b) < 1e-9`. T�
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    // So sánh a/b và c/d (b, d > 0) mà không dùng số thực:
-    long long a = 1, b = 3, c = 2, d = 6;
-    if (a * d == c * b) cout << "bang nhau\n";
+    // So sánh a/b và c/d (b, d > 0) mà không dùng số thực
+    ll a = 1, b = 3, c = 2, d = 6;
+
+    if (a * d == c * b)
+        cout << "bang nhau\n";
+
+    return 0;
 }
 ```
 
@@ -144,11 +198,16 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    long long A, B; cin >> A >> B;
-    // A/3 ≤ 3.4·10^17, B/2 ≤ 5·10^17 -> tổng < 9.2·10^18: KHÔNG tràn long long.
-    // Nhưng A, B phải là long long (10^18 không vừa int), và chia trước rồi mới cộng.
-    cout << A / 3 + B / 2 << "\n";
+    ll A, B;
+    cin >> A >> B;
+
+    // A / 3 <= 3.4 * 10^17, B / 2 <= 5 * 10^17 -> tổng không tràn long long
+    cout << A / 3 + B / 2 << '\n';
+    return 0;
 }
 ```
 
@@ -161,9 +220,16 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    long long n; cin >> n;          // n·12 tới 1.2·10^10 > 2.1·10^9 -> int sẽ tràn
-    cout << n * 12 << "\n";
+    ll n;
+    cin >> n;
+
+    // n * 12 tới 1.2 * 10^10 > 2.1 * 10^9 -> int sẽ tràn
+    cout << n * 12 << '\n';
+    return 0;
 }
 ```
 
@@ -176,11 +242,18 @@ a·b ≤ 10^18 vẫn vừa `long long`; lấy dư từng thừa số trước kh
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-const long long MOD = 1000000007;
+
+#define ll long long
+
+const ll MOD = 1000000007;
+
 int main() {
-    long long a, b; cin >> a >> b;
-    // a·b ≤ 10^18 < 9.2·10^18 nên vừa long long; lấy dư từng số trước cho an toàn
-    cout << (a % MOD) * (b % MOD) % MOD << "\n";
+    ll a, b;
+    cin >> a >> b;
+
+    // Lấy dư từng số trước khi nhân cho an toàn
+    cout << (a % MOD) * (b % MOD) % MOD << '\n';
+    return 0;
 }
 ```
 
@@ -193,14 +266,27 @@ Tổng tới 3·10^9 → `long long`. C++ chia số âm làm tròn **về 0** (�
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-long long floorDiv(long long a, long long b) {   // làm tròn xuống, b > 0
-    long long q = a / b;                          // C++ làm tròn về 0
-    if (a % b != 0 && a < 0) q--;                 // a âm, không chia hết -> lùi thêm 1
+
+#define ll long long
+
+// Chia làm tròn xuống, b > 0
+ll chia_xuong(ll a, ll b) {
+    ll q = a / b;    // C++ làm tròn về 0
+
+    // a âm, không chia hết -> lùi thêm 1
+    if (a % b != 0 && a < 0)
+        q--;
+
     return q;
 }
+
 int main() {
-    long long a, b, c; cin >> a >> b >> c;        // tổng tới 3·10^9 -> long long
-    cout << floorDiv(a + b + c, 3) << "\n";       // -7/3: C++ cho -2, đúng phải là -3
+    ll a, b, c;
+    cin >> a >> b >> c;
+
+    // -7 / 3: C++ cho -2, đúng phải là -3
+    cout << chia_xuong(a + b + c, 3) << '\n';
+    return 0;
 }
 ```
 
@@ -213,13 +299,22 @@ Robot ở phía sau đuổi kịp chỉ khi chạy nhanh hơn; thời gian = kho
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    long long s1, v1, s2, v2;
+    ll s1, v1, s2, v2;
     cin >> s1 >> v1 >> s2 >> v2;
-    // Robot đi sau chỉ đuổi kịp khi chạy nhanh hơn. Thời gian = khoảng cách / hiệu vận tốc.
-    if (s1 < s2 && v1 > v2) cout << (s2 - s1) / (v1 - v2) << "\n";   // số dương: / là phần nguyên
-    else if (s2 < s1 && v2 > v1) cout << (s1 - s2) / (v2 - v1) << "\n";
-    else cout << -1 << "\n";
+
+    // Robot đi sau chỉ đuổi kịp khi chạy nhanh hơn
+    if (s1 < s2 && v1 > v2)
+        cout << (s2 - s1) / (v1 - v2) << '\n';
+    else if (s2 < s1 && v2 > v1)
+        cout << (s1 - s2) / (v2 - v1) << '\n';
+    else
+        cout << -1 << '\n';
+
+    return 0;
 }
 ```
 

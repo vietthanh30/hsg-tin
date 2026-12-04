@@ -1,19 +1,35 @@
-// CHIANHOM - Chia nhóm (HSG9 Hà Nội 2014-2015, bài 2)
-// Dạng 5: Tham lam sau khi sắp xếp: mở nhóm mới tại số nhỏ nhất chưa có nhóm,
-//   nhét vào mọi số <= số đó + h.
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    if (fopen("CHIANHOM.INP", "r")) { freopen("CHIANHOM.INP", "r", stdin); freopen("CHIANHOM.OUT", "w", stdout); }
-    int n; long long h; cin >> n >> h;
-    vector<long long> a(n);
-    for (auto &x : a) cin >> x;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    ll h;
+    cin >> n >> h;
+
+    vector<ll> a(n);
+
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
     sort(a.begin(), a.end());
-    int groups = 0;
-    for (int i = 0; i < n;) {
-        groups++;
-        long long start = a[i];
-        while (i < n && a[i] - start <= h) i++;
+
+    int ans = 0;
+    int i = 0;
+
+    // Mở nhóm mới tại số nhỏ nhất chưa có nhóm, nhận mọi số <= số đó + h
+    while (i < n) {
+        ans++;
+        ll dau = a[i];
+
+        while (i < n && a[i] - dau <= h)
+            i++;
     }
-    cout << groups << "\n";
+
+    cout << ans << '\n';
+    return 0;
 }

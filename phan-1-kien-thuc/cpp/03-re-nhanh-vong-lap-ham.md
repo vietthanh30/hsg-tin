@@ -5,25 +5,35 @@
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-int main() {
-    int d; cin >> d;
-    if (d >= 9) cout << "Gioi\n";
-    else if (d >= 7) cout << "Kha\n";
-    else cout << "TB\n";
 
-    // toán tử 3 ngôi: gọn cho các phép chọn đơn giản
+int main() {
+    int d;
+    cin >> d;
+
+    if (d >= 9)
+        cout << "Gioi\n";
+    else if (d >= 7)
+        cout << "Kha\n";
+    else
+        cout << "TB\n";
+
+    // Toán tử 3 ngôi: gọn cho các phép chọn đơn giản
     int a = 3, b = 7;
     int mx = (a > b) ? a : b;
-    cout << mx << "\n";
+    cout << mx << '\n';
 
+    // Bài DNA: đổi nucleotide bổ sung
     char c = 'A';
-    switch (c) {                 // bài DNA: đổi nucleotide bổ sung
+
+    switch (c) {
         case 'A': cout << 'T'; break;
         case 'T': cout << 'A'; break;
         case 'G': cout << 'C'; break;
         default:  cout << 'G';
     }
-    cout << "\n";
+
+    cout << '\n';
+    return 0;
 }
 ```
 
@@ -34,16 +44,24 @@ Tách chữ số là thao tác xuất hiện **rất nhiều** (MQSO, TONGCS1, T
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    long long n = 2019;
+    ll n = 2019;
+
     int sum = 0, cnt = 0;
-    long long rev = 0;
-    for (long long t = n; t > 0; t /= 10) {
+    ll rev = 0;
+
+    for (ll t = n; t > 0; t /= 10) {
         int d = t % 10;          // chữ số hàng đơn vị
-        sum += d; cnt++;
+        sum += d;
+        cnt++;
         rev = rev * 10 + d;      // số đảo ngược
     }
-    cout << sum << " " << cnt << " " << rev << "\n";   // 12 4 9102
+
+    cout << sum << ' ' << cnt << ' ' << rev << '\n';    // 12 4 9102
+    return 0;
 }
 ```
 
@@ -55,30 +73,54 @@ int main() {
 #include <bits/stdc++.h>
 using namespace std;
 
-bool isPrime(long long n) {                // O(sqrt n)
-    if (n < 2) return false;
-    for (long long i = 2; i * i <= n; i++)
-        if (n % i == 0) return false;
+#define ll long long
+
+// Kiểm tra nguyên tố, O(sqrt n)
+bool ktnt(ll n) {
+    if (n < 2)
+        return false;
+
+    for (ll i = 2; i * i <= n; i++)
+        if (n % i == 0)
+            return false;
+
     return true;
 }
 
-void swapRef(int &a, int &b) {             // truyền tham chiếu: thay đổi biến gốc
-    int t = a; a = b; b = t;
+// Truyền tham chiếu: thay đổi biến gốc
+void doi_cho(int &a, int &b) {
+    int t = a;
+    a = b;
+    b = t;
 }
 
-int digitSquareSum(long long n) {          // bài TSDB
+// Tổng bình phương các chữ số (bài TSDB)
+int tong_cs(ll n) {
     int s = 0;
-    for (; n > 0; n /= 10) s += (n % 10) * (n % 10);
+
+    while (n > 0) {
+        int d = n % 10;
+        s += d * d;
+        n /= 10;
+    }
+
     return s;
 }
 
 int main() {
     int x = 1, y = 2;
-    swapRef(x, y);
-    cout << x << y << " " << isPrime(97) << "\n";
-    long long n = 11;
-    do n++; while (!isPrime(digitSquareSum(n)));   // số đặc biệt nhỏ nhất > 11
-    cout << n << "\n";                             // 12
+    doi_cho(x, y);
+    cout << x << y << ' ' << ktnt(97) << '\n';
+
+    // Số đặc biệt nhỏ nhất lớn hơn 11
+    ll n = 11;
+
+    do {
+        n++;
+    } while (!ktnt(tong_cs(n)));
+
+    cout << n << '\n';    // 12
+    return 0;
 }
 ```
 
@@ -89,15 +131,33 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-long long gcdRec(long long a, long long b) { return b == 0 ? a : gcdRec(b, a % b); }
-long long power(long long a, long long n, long long m) {   // a^n mod m, O(log n)
-    if (n == 0) return 1 % m;
-    long long h = power(a, n / 2, m);
-    h = h * h % m;
-    return (n % 2) ? h * (a % m) % m : h;
+
+#define ll long long
+
+ll ucln(ll a, ll b) {
+    if (b == 0)
+        return a;
+
+    return ucln(b, a % b);
 }
+
+// a^n mod m, O(log n)
+ll power(ll a, ll n, ll m) {
+    if (n == 0)
+        return 1 % m;
+
+    ll h = power(a, n / 2, m);
+    h = h * h % m;
+
+    if (n % 2 == 1)
+        h = h * (a % m) % m;
+
+    return h;
+}
+
 int main() {
-    cout << gcdRec(30, 40) << " " << power(2, 10, 1000) << "\n";   // 10 24
+    cout << ucln(30, 40) << ' ' << power(2, 10, 1000) << '\n';    // 10 24
+    return 0;
 }
 ```
 
@@ -122,15 +182,28 @@ Tách chữ số bằng `% 10` và `/ 10`. Dùng `do-while` để n = 0 vẫn c�
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    long long n; cin >> n;          // 10^18 vừa long long
+    ll n;
+    cin >> n;
+
     int dem = 0, tong = 0, lon = 0;
-    do {                            // do-while để n = 0 vẫn đếm được 1 chữ số
+
+    // do-while để n = 0 vẫn đếm được 1 chữ số
+    do {
         int d = n % 10;
-        dem++; tong += d; lon = max(lon, d);
+
+        dem++;
+        tong += d;
+        lon = max(lon, d);
+
         n /= 10;
     } while (n > 0);
-    cout << dem << " " << tong << " " << lon << "\n";
+
+    cout << dem << ' ' << tong << ' ' << lon << '\n';
+    return 0;
 }
 ```
 
@@ -143,18 +216,34 @@ Kiểm tra nguyên tố bằng cách thử ước lẻ tới √x. Đoạn chỉ
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-bool laNguyenTo(long long x) {
-    if (x < 2) return false;
-    if (x % 2 == 0) return x == 2;
-    for (long long i = 3; i * i <= x; i += 2)   // chỉ thử ước lẻ tới √x (≤ 10^6)
-        if (x % i == 0) return false;           // gặp ước là dừng ngay
+
+#define ll long long
+
+bool ktnt(ll x) {
+    if (x < 2)
+        return false;
+
+    if (x % 2 == 0)
+        return x == 2;
+
+    // Chỉ thử ước lẻ tới căn x (<= 10^6), gặp ước là dừng ngay
+    for (ll i = 3; i * i <= x; i += 2)
+        if (x % i == 0)
+            return false;
+
     return true;
 }
+
 int main() {
-    long long a, b; cin >> a >> b;
-    for (long long x = a; x <= b; x++)
-        if (laNguyenTo(x)) cout << x << " ";
-    cout << "\n";
+    ll a, b;
+    cin >> a >> b;
+
+    for (ll x = a; x <= b; x++)
+        if (ktnt(x))
+            cout << x << ' ';
+
+    cout << '\n';
+    return 0;
 }
 ```
 
@@ -167,22 +256,45 @@ Duyệt x = n+1, n+2, … cho tới khi gặp số đặc biệt. Tổng bình p
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-bool laNguyenTo(int x) {
-    if (x < 2) return false;
+
+#define ll long long
+
+bool ktnt(int x) {
+    if (x < 2)
+        return false;
+
     for (int i = 2; i * i <= x; i++)
-        if (x % i == 0) return false;
+        if (x % i == 0)
+            return false;
+
     return true;
 }
-bool dacBiet(long long x) {
-    int s = 0;                      // tổng bình phương chữ số ≤ 10·81 = 810
-    while (x > 0) { int d = x % 10; s += d * d; x /= 10; }
-    return laNguyenTo(s);
+
+// Tổng bình phương chữ số <= 10 * 81 = 810
+bool dac_biet(ll x) {
+    int s = 0;
+
+    while (x > 0) {
+        int d = x % 10;
+        s += d * d;
+        x /= 10;
+    }
+
+    return ktnt(s);
 }
+
 int main() {
-    long long n; cin >> n;
-    long long x = n + 1;            // số đặc biệt rất dày nên vòng lặp dừng sau vài bước
-    while (!dacBiet(x)) x++;
-    cout << x << "\n";
+    ll n;
+    cin >> n;
+
+    // Số đặc biệt rất dày nên vòng lặp dừng sau vài bước
+    ll x = n + 1;
+
+    while (!dac_biet(x))
+        x++;
+
+    cout << x << '\n';
+    return 0;
 }
 ```
 
@@ -195,11 +307,21 @@ Lấy dư sau **mỗi** phép nhân để số không vượt `long long`. `1 % 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    long long a, b, c; cin >> a >> b >> c;
-    long long r = 1 % c;
-    for (long long i = a; i <= b; i++) r = r * (i % c) % c;   // r < 10^9, i%c < 10^9 -> tích < 10^18
-    cout << r << "\n";
+    ll a, b, c;
+    cin >> a >> b >> c;
+
+    ll r = 1 % c;
+
+    // r < 10^9, i % c < 10^9 -> tích < 10^18
+    for (ll i = a; i <= b; i++)
+        r = r * (i % c) % c;
+
+    cout << r << '\n';
+    return 0;
 }
 ```
 

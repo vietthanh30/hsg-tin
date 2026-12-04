@@ -1,17 +1,32 @@
-// MM1 - Mật mã (HSG9 Hà Nội 2022-2023, bài 2)
-// Dạng 3: Xử lý xâu - tách các số trong xâu + đếm phần tử phân biệt (set).
-// Bẫy: "00023" và "23" là cùng một số -> chuyển sang số nguyên trước khi đưa vào set.
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    if (fopen("MM.INP", "r")) { freopen("MM.INP", "r", stdin); freopen("MM.OUT", "w", stdout); }
-    string s; cin >> s;
-    set<long long> st;
-    long long cur = 0; bool in = false;
+    string s;
+    cin >> s;
+
+    s += '#';    // thêm ký tự chặn cuối để xử lý cụm số cuối cùng
+
+    set<ll> st;
+    ll so = 0;
+    bool co_so = false;
+
     for (char c : s) {
-        if (isdigit(c)) { cur = cur * 10 + (c - '0'); in = true; }
-        else { if (in) st.insert(cur); cur = 0; in = false; }
+        if (isdigit(c)) {
+            so = so * 10 + (c - '0');
+            co_so = true;
+        }
+        else {
+            if (co_so)
+                st.insert(so);
+
+            so = 0;
+            co_so = false;
+        }
     }
-    if (in) st.insert(cur);
-    cout << st.size() << "\n";
+
+    cout << st.size() << '\n';
+    return 0;
 }

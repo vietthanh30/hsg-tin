@@ -40,4 +40,4 @@ Không có test nào thì chỉ kiểm tra biên dịch. Chạy tay: `.build/exe
 
 - Làm bài **trước** khi xem hướng giải ở Phần 3; viết vào `ghi-chu.md` đã đạt bao nhiêu subtask.
 - Làm xong mới so với `phan-3-phan-dang-de/loi-giai/<MA_BAI>/` .
-- Giữ dòng `freopen` trong khung: khi chấm bằng `make cham`, chương trình không thấy file `.INP` nên đọc từ bàn phím; khi đi thi thì đọc/ghi file đúng quy định.
+- Khung đọc bàn phím, in màn hình (giống các lời giải mẫu) để chấm được bằng `make cham`. Khi đi thi mà đề yêu cầu đọc/ghi file thì thêm hai dòng `freopen` ở đầu `main` (xem [Phần 1 – Bài 1](../phan-1-kien-thuc/cpp/01-cau-truc-chuong-trinh-va-nhap-xuat.md)).

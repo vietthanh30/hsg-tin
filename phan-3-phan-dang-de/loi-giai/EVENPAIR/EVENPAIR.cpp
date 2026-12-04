@@ -1,12 +1,18 @@
-// EVENPAIR - Cặp số chẵn (Tin học trẻ bảng B, vòng chung khảo 2021-2022, bài 1)
-// Dạng 1: Toán tổ hợp - đếm phần bù.
-// Tổng số cặp A <= B: N(N+1)/2. A*B lẻ <=> A, B đều lẻ: có o = (N+1)/2 số lẻ
-//   => o(o+1)/2 cặp lẻ. Đáp án = N(N+1)/2 - o(o+1)/2.
 #include <bits/stdc++.h>
 using namespace std;
+
+#define ll long long
+
 int main() {
-    if (fopen("EVENPAIR.INP", "r")) { freopen("EVENPAIR.INP", "r", stdin); freopen("EVENPAIR.OUT", "w", stdout); }
-    long long n; cin >> n;
-    long long o = (n + 1) / 2;
-    cout << n * (n + 1) / 2 - o * (o + 1) / 2 << "\n";
+    ll n;
+    cin >> n;
+
+    ll x = n / 2;      // số chẵn
+    ll y = n - x;      // số lẻ
+
+    ll u = x * (x - 1) / 2 + x;    // a, b cùng chẵn
+    ll v = x * y;                  // một số chẵn, một số lẻ
+
+    cout << u + v << '\n';
+    return 0;
 }

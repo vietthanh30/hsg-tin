@@ -28,12 +28,33 @@ Máy chấm chạy khoảng **10^8 phép tính đơn giản / giây**. Nhìn gi�
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-long long brute(int n) { return 1LL * n * (n + 1) / 2; }   // ví dụ minh họa
-long long fast(int n)  { return 1LL * n * (n + 1) / 2; }
+
+#define ll long long
+
+// Ví dụ minh họa: hai cách cùng tính 1 + 2 + ... + n
+ll vet_can(int n) {
+    ll s = 0;
+
+    for (int i = 1; i <= n; i++)
+        s += i;
+
+    return s;
+}
+
+ll toi_uu(int n) {
+    return 1LL * n * (n + 1) / 2;
+}
+
 int main() {
-    int n; cin >> n;
-    if (n <= 5000) cout << brute(n) << "\n";   // chắc chắn đúng
-    else cout << fast(n) << "\n";              // tối ưu (có thể chưa hoàn hảo)
+    int n;
+    cin >> n;
+
+    if (n <= 5000)
+        cout << vet_can(n) << '\n';    // chắc chắn đúng
+    else
+        cout << toi_uu(n) << '\n';     // tối ưu (có thể chưa hoàn hảo)
+
+    return 0;
 }
 ```
 
@@ -65,12 +86,18 @@ Chương trình sinh test `gen.cpp`:
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
 int main() {
     mt19937 rng(chrono::steady_clock::now().time_since_epoch().count());
+
     int n = rng() % 8 + 1;
-    cout << n << "\n";
-    for (int i = 0; i < n; i++) cout << (int)(rng() % 21) - 10 << " ";
-    cout << "\n";
+    cout << n << '\n';
+
+    for (int i = 0; i < n; i++)
+        cout << (int)(rng() % 21) - 10 << ' ';
+
+    cout << '\n';
+    return 0;
 }
 ```
 
@@ -117,14 +144,32 @@ Lời giải nhanh O(n log n) chính là [`TICHNN.cpp`](../../phan-3-phan-dang-d
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-int main() {                          // vét cạn O(n^2): thử mọi cặp i < j
-    int n; cin >> n;
-    vector<long long> a(n); for (auto &x : a) cin >> x;
-    long long best = LLONG_MAX;
+
+#define ll long long
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<ll> a(n);
+
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    // Vét cạn O(n^2): thử mọi cặp i < j
+    ll ans = LLONG_MAX;
+
     for (int i = 0; i < n; i++)
         for (int j = i + 1; j < n; j++)
-            if (a[i] < a[j]) best = min(best, a[i] * a[j]);
-    if (best == LLONG_MAX) cout << "NO\n"; else cout << best << "\n";
+            if (a[i] < a[j])
+                ans = min(ans, a[i] * a[j]);
+
+    if (ans == LLONG_MAX)
+        cout << "NO\n";
+    else
+        cout << ans << '\n';
+
+    return 0;
 }
 ```
 
