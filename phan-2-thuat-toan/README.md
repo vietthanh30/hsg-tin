@@ -29,3 +29,5 @@ Dùng chung cho cả hai bản:
 | XIV. CTDL nâng cao | [C++](cpp/14-ctdl-nang-cao.md) | [Python](python/14-ctdl-nang-cao.md) |
 
 **Cách học mỗi chương:** đọc đề → tự làm sub 1 → đọc phần giải và code mẫu → làm các bài trong bộ đề → so với lời giải ở [Phần 3](../phan-3-phan-dang-de/README.md).
+
+**Luyện đề thi thử:** khi đã học xong các chương, làm đề trọn vẹn 150 phút ở [Phần 4](../phan-4-de-thi/README.md) (ví dụ Đề kiểm tra số 2: CDIV – Chương VII số học, GIFT và GAME – Chương X quy hoạch động).
