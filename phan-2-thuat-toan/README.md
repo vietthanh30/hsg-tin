@@ -1,7 +1,5 @@
 # PHẦN 2 – THUẬT TOÁN THAM KHẢO
 
-Nội dung là **Cẩm nang thuật toán** (14 chương, 65 bài luyện – https://oj.chuyentin.pro/contest/thuattoan), có **hai bản song song**:
-
 | Bản | Vào học | Nội dung |
 |---|---|---|
 | **C++** | [cpp/](cpp/README.md) | chép nguyên văn bản gốc: đề, lời giải, code mẫu C++/Pascal (giữ cả lỗi gốc, có ghi chú) |
