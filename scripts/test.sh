@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Biên dịch và chấm tất cả lời giải trong phan-3-phan-dang-de/loi-giai (hoặc 1 bài).
+# Biên dịch và chấm tất cả lời giải trong phan-3-phan-dang-de/loi-giai và phan-4-de-thi/loi-giai (hoặc 1 bài).
 #   ./scripts/test.sh            -> chấm tất cả
 #   ./scripts/test.sh CATHINH    -> chấm 1 bài
 # Mỗi bài: loi-giai/<TEN>/<TEN>.cpp và loi-giai/<TEN>/tests/*.inp + *.out
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SOL="$ROOT/phan-3-phan-dang-de/loi-giai"
+SOLS=("$ROOT/phan-3-phan-dang-de/loi-giai" "$ROOT/phan-4-de-thi/loi-giai")
 BUILD="$ROOT/.build"
 mkdir -p "$BUILD"
 CXX="${CXX:-g++}"
 FLAGS="-std=c++17 -O2 -Wall -I$ROOT/scripts/include"
 
 pass=0; fail=0; failed=()
-for dir in "$SOL"/*/; do
+for dir in "${SOLS[0]}"/*/ "${SOLS[1]}"/*/; do
   name="$(basename "$dir")"
   [[ $# -gt 0 && "$name" != "$1" ]] && continue
   src="$dir/$name.cpp"
@@ -36,7 +36,7 @@ for dir in "$SOL"/*/; do
   if [[ $ok -eq 1 ]]; then echo "[OK ] $name ($n test)"; pass=$((pass+1)); else fail=$((fail+1)); failed+=("$name"); fi
 done
 # Lời giải Python (nếu có): loi-giai/<TEN>/<TEN>.py
-for dir in "$SOL"/*/; do
+for dir in "${SOLS[0]}"/*/ "${SOLS[1]}"/*/; do
   name="$(basename "$dir")"
   [[ $# -gt 0 && "$name" != "$1" ]] && continue
   py="$dir/$name.py"

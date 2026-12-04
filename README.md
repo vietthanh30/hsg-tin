@@ -1,12 +1,13 @@
 # Ôn thi Học sinh giỏi Tin học lớp 9 – Lập trình C++ / Python
 
-Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9 TP Hà Nội, Tin học trẻ, tuyển sinh 10 chuyên Tin), gồm **3 phần**:
+Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9 TP Hà Nội, Tin học trẻ, tuyển sinh 10 chuyên Tin), gồm **4 phần**:
 
 | Phần | Nội dung | Vào học |
 |---|---|---|
 | **1. Kiến thức để thi** | Ngôn ngữ + kỹ năng thi, **hai bản C++ và Python**: nhập/xuất, tràn số (C++) / bẫy chia và tốc độ (Python), xâu, STL / thư viện chuẩn, độ phức tạp, chiến thuật subtask. Mỗi bài có lý thuyết, code mẫu, bài tập + lời giải | [phan-1-kien-thuc](phan-1-kien-thuc/README.md) |
 | **2. Thuật toán tham khảo** | Toàn văn *Cẩm nang thuật toán* (14 chương, 65 bài luyện) + bản PDF đầy đủ, **hai bản**: C++ (chép nguyên văn, code mẫu C++/Pascal) và Python (code viết lại, đã chạy thử): kỹ thuật nhập/xuất, số lớn, công thức toán, mảng đếm, đoạn con, bảng con, số học, tổ hợp, sắp xếp – TKNP, QHĐ, quay lui – chia để trị, stack/queue/deque, loang, CTDL nâng cao | [phan-2-thuat-toan](phan-2-thuat-toan/README.md) |
 | **3. Phân dạng đề thi** | 64 bài của bộ đề Hà Nội (2015–2025) chia thành 7 dạng theo Tập 2 (đánh số bài trùng Tập 2), hướng giải + subtask từng bài, **48 lời giải C++ (12 bài có thêm Python) đã kiểm thử** | [phan-3-phan-dang-de](phan-3-phan-dang-de/README.md) |
+| **4. Đề thi thử** | Đề kiểm tra trọn vẹn 150 phút để luyện như thi thật (đề kiểm tra số 2: CDIV, GIFT, GAME), hướng giải ẩn, **lời giải C++/Python + bộ test** | [phan-4-de-thi](phan-4-de-thi/README.md) |
 
 ## Cấu trúc thư mục
 
@@ -26,6 +27,10 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 │   ├── dang-01 … dang-07      từng dạng: đề đầy đủ (ảnh), dấu hiệu, kỹ thuật, hướng giải
 │   ├── de-goc/<MA_BAI>.png    ảnh đề gốc trích từ PDF
 │   └── loi-giai/<MA_BAI>/     <MA_BAI>.cpp (48 bài), <MA_BAI>.py (12 bài) + tests/*.inp, *.out (cả 64 bài)
+├── phan-4-de-thi/
+│   ├── de-kiem-tra-02.md      đề dạng chữ + hướng giải ẩn
+│   ├── de-goc/                PDF đề gốc
+│   └── loi-giai/<MA_BAI>/     <MA_BAI>.cpp, <MA_BAI>.py + tests/
 ├── exe/                       bài tập tự làm: exe/<MA_BAI>/<MA_BAI>.cpp (make bai / make cham)
 └── scripts/
     ├── test.sh                biên dịch và chấm các lời giải
@@ -68,7 +73,7 @@ Ngoài test ví dụ của đề, các lời giải khó (MUAHANG, TROCHOI1, TRO
 | 8 | Chương XI–XIII (quay lui, stack/queue/deque, loang) | Dạng 7 (bài 7.1–7.3) |
 | 9–10 | Chương X (quy hoạch động) | Dạng 6, bài 3.7 (XCLN) |
 | 11 | Chương XIV (CTDL nâng cao) | Bài 4.11, 7.4, 7.5 (ưu tiên subtask) |
-| 12 | Thi thử: mỗi buổi 1 đề trọn vẹn 150 phút (2025 → 2022), chấm bằng `test.sh` | |
+| 12 | Thi thử: mỗi buổi 1 đề trọn vẹn 150 phút (2025 → 2022, [Phần 4](phan-4-de-thi/README.md)), chấm bằng `make cham` | |
 
 ## Nguồn tham khảo
 - *Cẩm nang thuật toán* – nội dung Phần 2 (được tác giả cho phép sao chép).

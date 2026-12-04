@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Chấm bài tự làm trong exe/<TEN>/<TEN>.cpp
 #   ./scripts/cham.sh CATHINH
-# Test lấy từ exe/<TEN>/tests/ và phan-3-phan-dang-de/loi-giai/<TEN>/tests/ (nếu có).
+# Test lấy từ exe/<TEN>/tests/, phan-3-phan-dang-de/loi-giai/<TEN>/tests/ và phan-4-de-thi/loi-giai/<TEN>/tests/ (nếu có).
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 name="${1:-}"
@@ -14,7 +14,7 @@ if ! $CXX -std=c++17 -O2 -Wall -I"$ROOT/scripts/include" "$src" -o "$BUILD/$name
   echo "[CE ] $name: lỗi biên dịch"; exit 1
 fi
 pass=0; fail=0
-for dir in "$ROOT/exe/$name/tests" "$ROOT/phan-3-phan-dang-de/loi-giai/$name/tests"; do
+for dir in "$ROOT/exe/$name/tests" "$ROOT/phan-3-phan-dang-de/loi-giai/$name/tests" "$ROOT/phan-4-de-thi/loi-giai/$name/tests"; do
   for inp in "$dir"/*.inp; do
     [[ -f "$inp" ]] || continue
     exp="${inp%.inp}.out"; [[ -f "$exp" ]] || continue

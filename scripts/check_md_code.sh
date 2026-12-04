@@ -19,7 +19,7 @@ while IFS= read -r md; do
     /^```/ && inb {inb=0; close(f); next}
     inb {print >> f}
   ' "$md"
-done < <(find "$ROOT/phan-1-kien-thuc" "$ROOT/phan-2-thuat-toan" "$ROOT/phan-3-phan-dang-de" -name '*.md')
+done < <(find "$ROOT/phan-1-kien-thuc" "$ROOT/phan-2-thuat-toan" "$ROOT/phan-3-phan-dang-de" "$ROOT/phan-4-de-thi" -name '*.md')
 for f in "$BUILD"/*.cpp; do
   [[ -f "$f" ]] || continue
   grep -q "main(" "$f" || continue
