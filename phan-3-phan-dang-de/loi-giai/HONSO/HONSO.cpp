@@ -1,73 +1,41 @@
-#include <bits/stdc++.h>
+// HONSO - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 149: Code c++
+#include<bits/stdc++.h>
 using namespace std;
-
 #define ll long long
+// sửa: bản gốc dùng int (a*c tràn số khi các số tới 10^9) và so sánh bằng số thực.
+// Bản sửa lưu phân số lớn nhất bt/bm (bm > 0) và so sánh chính xác bằng số nguyên.
+ll bt,bm;
+bool co=false;
+ll a,b,c,a1,b1,c1;
 
-// Hỗn số a b/c viết thành q + r/d với d > 0, 0 <= r < d
-struct HonSo {
-    ll q, r, d;
-};
-
-HonSo tao(ll a, ll b, ll c) {
-    ll t = a * c + b;
-    ll d = c;
-
-    if (d < 0) {
-        t = -t;
-        d = -d;
-    }
-
-    ll q = t / d, r = t % d;
-
-    // Chia trong C++ làm tròn về 0, chỉnh thành làm tròn xuống
-    if (r < 0) {
-        q--;
-        r += d;
-    }
-
-    return {q, r, d};
+// x/y > u/v ? (y, v > 0): so phần nguyên trước, rồi so phần dư (phần dư < 10^9 nên nhân không tràn)
+bool lon_hon(ll x, ll y, ll u, ll v){
+    ll q1=x/y, r1=x%y;
+    if(r1<0) q1--, r1+=y;
+    ll q2=u/v, r2=u%v;
+    if(r2<0) q2--, r2+=v;
+    if(q1!=q2) return q1>q2;
+    return r1*v>r2*y;
 }
 
-// So sánh không cần __int128: r < d <= 10^9 nên r * d không tràn
-bool lon_hon(HonSo x, HonSo y) {
-    if (x.q != y.q)
-        return x.q > y.q;
-
-    return x.r * y.d > y.r * x.d;
+void tinh(ll a, ll b, ll c){
+    if(c==0) return;
+    ll t=a*c+b, m=c;
+    if(m<0) t=-t, m=-m;
+    if(!co || lon_hon(t,m,bt,bm)){
+        a1=a;b1=b;c1=c;
+        bt=t;bm=m;co=true;
+    }
 }
+int main(){
 
-int main() {
-    ll v[3];
-    cin >> v[0] >> v[1] >> v[2];
-
-    sort(v, v + 3);
-
-    bool co = false;
-    ll A = 0, B = 0, C = 1;
-    HonSo best;
-
-    // Thử cả 6 hoán vị, bỏ hoán vị có mẫu bằng 0
-    do {
-        ll a = v[0], b = v[1], c = v[2];
-
-        if (c == 0)
-            continue;
-
-        HonSo h = tao(a, b, c);
-
-        if (!co || lon_hon(h, best)) {
-            co = true;
-            best = h;
-            A = a;
-            B = b;
-            C = c;
-        }
-    } while (next_permutation(v, v + 3));
-
-    if (!co)
-        cout << -1 << '\n';
-    else
-        cout << A << ' ' << B << ' ' << C << '\n';
-
-    return 0;
+    cin>>a>>b>>c;
+    tinh(a,b,c);
+    tinh(a,c,b);
+    tinh(b,a,c);
+    tinh(b,c,a);
+    tinh(c,a,b);
+    tinh(c,b,a);
+    if(!co) cout<<"-1";
+    else cout<<a1<<" "<<b1<<" "<<c1;
 }

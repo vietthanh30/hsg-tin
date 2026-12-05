@@ -1,76 +1,50 @@
-#include <bits/stdc++.h>
+// MUAHANG - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 103: code full
+#include<bits/stdc++.h>
+#define int long long
 using namespace std;
-
-#define ll long long
-
-const int N = 100005;
-const ll INF = 1e18;
+const int INF = 1e18;
+const int MAX_N = 100005;
 
 int n, m;
-int a[N];
-ll t[N], dp[N];
-vector<int> pos[N];    // pos[v] = các quầy bán sản phẩm v, tăng dần
+int a[MAX_N], t[MAX_N], dp[MAX_N];
+vector<int> pos[MAX_N]; // pos[i] lưu danh sách quầy bán sản phẩm i
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
+signed main() {
+    ios::sync_with_stdio(0);
+    cin.tie(0);
 
     cin >> n >> m;
-
     for (int i = 1; i <= n; i++) {
         cin >> a[i];
-        pos[a[i]].push_back(i);
+        pos[a[i]].push_back(i); // Lưu vị trí của các quầy hàng bán sản phẩm i
     }
-
-    for (int i = 1; i <= n; i++)
+    for (int i = 1; i <= n; i++) {
         cin >> t[i];
-
-    // dp[i] = thời gian nhỏ nhất để mua xong sản phẩm a[i] tại quầy i
-    for (int i : pos[1])
-        dp[i] = t[i];
-
-    for (int v = 2; v <= m; v++) {
-        vector<int> &P = pos[v - 1];
-        vector<int> &C = pos[v];
-        vector<ll> best(C.size(), INF);
-
-        // Quầy trước ở bên trái: dp[j] + i - j, giữ min(dp[j] - j)
-        ll mn = INF;
-        int p = 0;
-
-        for (int k = 0; k < (int)C.size(); k++) {
-            while (p < (int)P.size() && P[p] < C[k]) {
-                mn = min(mn, dp[P[p]] - P[p]);
-                p++;
+        dp[i] = INF; // Khởi tạo thời gian mua hàng tối thiểu ban đầu là oo
+    }
+    int ans = INF; // Biến lưu kết quả thời gian nhỏ nhất
+    // Bắt đầu duyệt từng sản phẩm từ 1 đến M để tìm cách mua tối ưu
+    for (int i = 1; i <= m; i++) {
+        // Nếu là sản phẩm đầu tiên, ta chỉ cần lấy thời gian mua hàng tại quầy bán nó nhỏ nhất
+        if (i == 1) {
+            for (int j : pos[i]) {
+                dp[j] = t[j]; // Thời gian mua hàng tại quầy j của sản phẩm 1
+                // Nếu chỉ có 1 sản phẩm, cập nhật đáp án
+                if (i == m) ans = min(ans, dp[j]);
             }
-
-            if (mn < INF)
-                best[k] = min(best[k], C[k] + mn);
+            continue; // Chuyển sang sản phẩm tiếp theo
         }
 
-        // Quầy trước ở bên phải: dp[j] + j - i, giữ min(dp[j] + j)
-        mn = INF;
-        p = P.size() - 1;
-
-        for (int k = C.size() - 1; k >= 0; k--) {
-            while (p >= 0 && P[p] > C[k]) {
-                mn = min(mn, dp[P[p]] + P[p]);
-                p--;
+        // Cập nhật thời gian mua sản phẩm i dựa vào sản phẩm i-1 trước đó
+        for (int j : pos[i]) {
+            for (int k : pos[i - 1]) {
+                dp[j] = min(dp[j], t[j] + dp[k] + abs(j - k));
+                // Nếu là sản phẩm cuối, cập nhật đáp án
+                if (i == m) ans = min(ans, dp[j]);
             }
-
-            if (mn < INF)
-                best[k] = min(best[k], mn - C[k]);
         }
-
-        for (int k = 0; k < (int)C.size(); k++)
-            dp[C[k]] = t[C[k]] + best[k];
     }
 
-    ll ans = INF;
-
-    for (int i : pos[m])
-        ans = min(ans, dp[i]);
-
-    cout << ans << '\n';
-    return 0;
+    // Xuất kết quả
+    cout << ans << endl;
 }

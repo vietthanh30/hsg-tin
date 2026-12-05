@@ -1,29 +1,39 @@
+// SIEUTHI - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 231: code c++
 #include <bits/stdc++.h>
 using namespace std;
 
 #define ll long long
+#define fast ios_base::sync_with_stdio(false);cin.tie(0);cout.tie(0);
 
-const int N = 1005;
+ll a[1004], s=0, k, t, n;
+void nhap()
+{
+   cin >> n >> k;
+   for(int i=1; i<=n; i++)
+   {
+       cin >> a[i];
+       s=s+a[i];
+   }
+   t=n%k;
 
-ll a[N];
+}
+void xuli()
+{
+    sort(a+1, a+1+n, greater<int>());
+   for(int i=k; i<=n; i=i+k)
+   {
 
-int main() {
-    int n, k;
-    cin >> n >> k;
+       s=s-a[i];
+   }
+   cout << s;
+}
 
-    ll s = 0;
+int main()
+{
 
-    for (int i = 1; i <= n; i++) {
-        cin >> a[i];
-        s += a[i];
-    }
-
-    sort(a + 1, a + n + 1, greater<ll>());
-
-    // Mỗi nhóm k sản phẩm liên tiếp được miễn phí sản phẩm rẻ nhất
-    for (int i = k; i <= n; i += k)
-        s -= a[i];
-
-    cout << s << '\n';
-    return 0;
+   fast;
+   // freopen("sieuthi.inp","r",stdin);
+   // freopen("sieuthi.out","w",stdout);
+   nhap();
+   xuli();
 }

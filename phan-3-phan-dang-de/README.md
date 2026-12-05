@@ -1,11 +1,12 @@
 # PHẦN 3 – PHÂN DẠNG ĐỀ THI HSG TIN HỌC THCS HÀ NỘI
 
-Phân tích **64 bài** (đánh số 1–66, bài 36 trống, bỏ bài 35 EGGS) trong *Bộ đề thi HSG môn Tin học cấp THCS thành phố Hà Nội*, gồm: đề HSG lớp 9 TP Hà Nội 2015 → 2025, đề tuyển sinh 10 chuyên Tin ĐHSP 2024, đề Tin học trẻ bảng B (2021, 2022), đề HSG quận Cầu Giấy 2020.
+Phân tích **90 bài**: 64 bài của *Bộ đề thi HSG môn Tin học cấp THCS thành phố Hà Nội* (đánh số 1–66, bài 36 trống, bỏ bài 35 EGGS) gồm đề HSG lớp 9 TP Hà Nội 2015 → 2025, tuyển sinh 10 chuyên Tin ĐHSP 2024, Tin học trẻ bảng B (2021, 2022), HSG quận Cầu Giấy 2020; và **26 bài mới** từ *Tuyển tập đề thi Tin 9* (chuyentin.pro): HSG lớp 9 Hà Nội 2026, tuyển sinh 10 chuyên Tin KHTN và ĐHSP (2025, 2026), Tin học trẻ bảng B 2024 vòng sơ khảo.
 
-- 📋 [Danh sách 66 bài – tra cứu nhanh](danh-sach-bai.md)
+- 📋 [Danh sách bài – tra cứu nhanh](danh-sach-bai.md)
 - 📄 Mỗi bài trong các file dạng hiện sẵn đề gốc đầy đủ (ảnh trong [`de-goc/`](de-goc/)); hướng giải được ẩn trong mục **"💡 Hướng giải"** — tự làm trước rồi mới mở
-- 💻 [Lời giải C++ đã kiểm thử](loi-giai/) (48 bài C++, 12 bài có thêm bản Python; chạy `./scripts/test.sh` ở thư mục gốc)
-- 🧪 **Bộ test cho cả 64 bài** (9–15 test mỗi bài, tổng 720) trong `loi-giai/<MA_BAI>/tests/` — kể cả 23 bài chưa có lời giải mẫu. Tự làm bài trong `exe/` rồi chấm bằng `make cham BAI=<MA_BAI>`. Chấm cả lớp bằng Themis: `make themis` xuất toàn bộ test sang cấu trúc thư mục của Themis (`.build/themis/` và `.build/themis.zip`).
+- 💻 [Lời giải](loi-giai/): **79 bài dùng nguyên code C++ trong *Tuyển tập đề thi Tin 9*** (10 bài có thêm code Python của sách; các bản subtask của sách lưu thành `<MA_BAI>_sub1.cpp`, …). 9 bài sách không có giữ lời giải C++ tự viết; 11 bài có thêm bản Python tự viết. Tổng 88 bài có C++, 21 bài có Python. Chạy `./scripts/test.sh` ở thư mục gốc.
+- 🔧 Code của sách được giữ nguyên; chỗ nào sai (12 bài: DRB, HONSO, MAXA, MHKM, XCLN, DUONGBANG, TPS, VOTE, DCB, GROBOT, PUZZLE, MUASACH1 bản Python, và một số bản subtask) đã được sửa ngay trong code, mỗi chỗ có dòng ghi chú `sửa:` nói rõ lỗi gốc và cách sửa.
+- 🧪 **Bộ test cho cả 90 bài** (9–15 test mỗi bài, tổng 960) trong `loi-giai/<MA_BAI>/tests/`. Tự làm bài trong `exe/` rồi chấm bằng `make cham BAI=<MA_BAI>`. Chấm cả lớp bằng Themis: `make themis` xuất toàn bộ test sang cấu trúc thư mục của Themis (`.build/themis/` và `.build/themis.zip`).
 
 <details><summary>Test được tạo thế nào, và các chỗ đề chưa rõ</summary>
 
@@ -23,22 +24,23 @@ Phân tích **64 bài** (đánh số 1–66, bài 36 trống, bỏ bài 35 EGGS)
 
 ## 1. Thống kê theo dạng
 
-Chia theo **7 dạng của *Tập 2 – Đề thi HSG Tin Hà Nội theo dạng***; số bài `x.y` trong từng file trùng với số thứ tự trong Tập 2. Mỗi dạng có các nhóm nhỏ theo kỹ thuật (1a, 1b, …) và link tới chương lý thuyết tương ứng ở [Phần 2](../phan-2-thuat-toan/README.md).
+Chia theo **7 dạng của *Tập 2 – Đề thi HSG Tin Hà Nội theo dạng***; số bài `x.y` trong từng file trùng với số thứ tự trong Tập 2 (26 bài mới đánh số tiếp theo trong từng dạng). Mỗi dạng có các nhóm nhỏ theo kỹ thuật (1a, 1b, …) và link tới chương lý thuyết tương ứng ở [Phần 2](../phan-2-thuat-toan/README.md).
 
 | Dạng | Số bài | Nhóm kỹ thuật | Hay ở vị trí | Bài tiêu biểu |
 |---|---|---|---|---|
-| [1. Bài cơ bản: công thức, điều kiện, mô phỏng](dang-01-co-ban.md) | 12 | công thức – đếm · lấy dư – tràn số · duyệt mảng đơn giản | **Bài 1** | CATHINH, HOAHOC, EVENPAIR, MAXPRO1 |
-| [2. Số học và chữ số](dang-02-so-hoc-chu-so.md) | 14 | chữ số – sinh số · ước – nguyên tố – sàng · đếm cặp – phương trình | Bài 1–2 | TONGLN1, UOCCHUNG, TIMSO3, GROBOT |
-| [3. Xử lí xâu](dang-03-xau.md) | 9 | | **Bài 2** | DNA, MM1, ARN, CX, XCLN |
-| [4. Đếm, cộng dồn, mảng hiệu, hai con trỏ](dang-04-dem-cong-don.md) | 11 | mảng đếm – map · cộng dồn – mảng hiệu – hai con trỏ | **Bài 2–4** | CHUDE, BONUS2, DCB, ITABLE1 |
-| [5. Sắp xếp, tham lam, chặt nhị phân](dang-05-sap-xep-tham-lam-nhi-phan.md) | 9 | sắp xếp – tham lam · tìm kiếm / chặt nhị phân | **Bài 3–4** | TROCHOI1, DAYDEN, TPS, TL |
-| [6. Quy hoạch động](dang-06-quy-hoach-dong.md) | 4 | | **Bài 4–5** | MUAHANG, ROBOT4, IMPPOS, MHKM |
-| [7. Bảng, mô phỏng, loang và tập đoạn](dang-07-bang-loang-tap-doan.md) | 5 | | **Bài 4–5** | TROCHOI3, BANGSO1, HCN1, DOANTOT |
+| [1. Bài cơ bản: công thức, điều kiện, mô phỏng](dang-01-co-ban.md) | 17 | công thức – đếm · lấy dư – tràn số · duyệt mảng đơn giản | **Bài 1** | CATHINH, HOAHOC, EVENPAIR, MAXPRO1 |
+| [2. Số học và chữ số](dang-02-so-hoc-chu-so.md) | 18 | chữ số – sinh số · ước – nguyên tố – sàng · đếm cặp – phương trình | Bài 1–2 | TONGLN1, UOCCHUNG, TIMSO3, GROBOT |
+| [3. Xử lí xâu](dang-03-xau.md) | 10 | | **Bài 2** | DNA, MM1, ARN, CX, XCLN |
+| [4. Đếm, cộng dồn, mảng hiệu, hai con trỏ](dang-04-dem-cong-don.md) | 17 | mảng đếm – map · cộng dồn – mảng hiệu – hai con trỏ | **Bài 2–4** | CHUDE, BONUS2, DCB, ITABLE1 |
+| [5. Sắp xếp, tham lam, chặt nhị phân](dang-05-sap-xep-tham-lam-nhi-phan.md) | 14 | sắp xếp – tham lam · tìm kiếm / chặt nhị phân | **Bài 3–4** | TROCHOI1, DAYDEN, TPS, TL |
+| [6. Quy hoạch động](dang-06-quy-hoach-dong.md) | 8 | | **Bài 4–5** | MUAHANG, ROBOT4, IMPPOS, MHKM |
+| [7. Bảng, mô phỏng, loang và tập đoạn](dang-07-bang-loang-tap-doan.md) | 6 | | **Bài 4–5** | TROCHOI3, BANGSO1, HCN1, DOANTOT |
 
 ## 2. Bản đồ vị trí bài – đề HSG lớp 9 TP Hà Nội
 
 | Năm | Bài 1 | Bài 2 | Bài 3 | Bài 4 | Bài 5 |
 |---|---|---|---|---|---|
+| 2026 | CHOXUAN · *toán* | CANBANG · *đếm/set* | KHOANGCACH · *xâu + tiền tố* | XOADOAN · *tiền tố + deque* | BANSUNG · *TKNP + mảng hiệu* |
 | 2025 | CATHINH · *toán* | DNA · *xâu* | DAYDEN · *TKNP* | TROCHOI3 · *mô phỏng* | MUAHANG · *QHĐ* |
 | 2024 | HOAHOC · *toán* | UOCCHUNG · *số học* | TROCHOI1 · *tham lam* | ROBOT4 · *QHĐ/LIS* | DOANTOT · *CTDL* |
 | 2023 | TG2 · *toán* | MM1 · *xâu* | TPS · *TKNP* | TL · *tiền tố* | DD · *CTDL* |

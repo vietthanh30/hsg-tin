@@ -1,46 +1,23 @@
+// TROCHOI2 - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 108: code c++ mẫu
 #include <bits/stdc++.h>
 using namespace std;
 
-#define ll long long
+long long n,m,a[1000005],i,s,ma;
 
-const int N = 1000005;
 
-int n;
-ll m;
-ll s[N];
-
-// Mọi đoạn dài k đều có tổng >= m
-bool check(int k) {
-    for (int i = 0; i + k <= n; i++)
-        if (s[i + k] - s[i] < m)
-            return false;
-
-    return true;
-}
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    cin >> n >> m;
-
-    for (int i = 1; i <= n; i++) {
-        ll x;
-        cin >> x;
-        s[i] = s[i - 1] + x;
+int main (){
+    ios_base::sync_with_stdio (false);
+    cin.tie (NULL);cout.tie (NULL);
+    cin>>n>>m;
+    for(int i=1;i<=n;i++) cin>>a[i];
+    s=0;i=1;ma=0;
+    for(int j=1;j<=n;j++){
+        s=s+a[j];
+        while(s>=m){
+            s=s-a[i];
+            i++;
+        }
+        if((j-i+1)>ma)ma=j-i+1;
     }
-
-    int l = 1, r = n;
-
-    while (l < r) {
-        int mid = (l + r) / 2;
-
-        if (check(mid))
-            r = mid;
-        else
-            l = mid + 1;
-    }
-
-    cout << l << '\n';
-    return 0;
+    cout<<ma+1;
 }

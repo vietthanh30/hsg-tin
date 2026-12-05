@@ -1,89 +1,42 @@
-#include <bits/stdc++.h>
+// VOTE - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 180: Code C++
+#include<bits/stdc++.h>
 using namespace std;
+#define ll long long
+const int mm = 5e3+5;
+int n,ma=0;
+int d[mm];
+char a[mm][mm];
+char o[100005];
 
-const int N = 5005;
-
-int d[N];    // d[j] = số phiếu của người j
-
-// Bảng có tới 25 triệu ô nên đọc từng ký tự qua bộ đệm fread cho nhanh
-char buf[1 << 16];
-int len = 0, pos = 0;
-
-int doc_ky_tu() {
-    if (pos == len) {
-        len = fread(buf, 1, sizeof(buf), stdin);
-        pos = 0;
-
-        if (len <= 0)
-            return EOF;
-    }
-
-    return buf[pos++];
-}
-
-bool la_trang(int c) {
-    return c == ' ' || c == '\n' || c == '\r' || c == '\t';
-}
-
-int main() {
-    int n = 0;
-    int c = doc_ky_tu();
-
-    while (!isdigit(c))
-        c = doc_ky_tu();
-
-    while (isdigit(c)) {
-        n = n * 10 + (c - '0');
-        c = doc_ky_tu();
-    }
-
-    for (int i = 1; i <= n; i++) {
-        for (int j = 1; j <= n; j++) {
-            while (la_trang(c))
-                c = doc_ky_tu();
-
-            // Một ô là một cụm ký tự; chỉ đúng "X" mới là phiếu hợp lệ
-            int dai = 0;
-            bool toan_x = true;
-
-            while (c != EOF && !la_trang(c)) {
-                if (c != 'X')
-                    toan_x = false;
-
-                dai++;
-                c = doc_ky_tu();
-            }
-
-            if (toan_x && dai == 1)
-                d[j]++;
+void nhap()
+{
+    scanf("%d\n",&n);
+    for(int i=1;i<=n;i++,scanf("\n"))
+        for(int j=1;j<=n;j++)
+        {
+            // sửa: bản gốc đọc từng ký tự ("%c ") nên lệch cột khi ô không hợp lệ dài nhiều ký tự (vd "XX");
+            // đọc từng ô bằng "%s", chỉ ô đúng bằng "X" mới là phiếu hợp lệ
+            scanf("%100000s",o);
+            a[i][j]=(strcmp(o,"X")==0 ? 'X' : '0');
+            if(a[i][j]=='X') d[j]++, ma=max(ma,d[j]);
         }
-    }
-
-    int ma = 0;
-
-    for (int j = 1; j <= n; j++)
-        ma = max(ma, d[j]);
-
-    int r = 0;
-
-    for (int j = 1; j <= n; j++)
-        if (d[j] == ma)
+}
+void xuli()
+{
+    int r=0;
+    for(int i=1;i<=n;i++)
+        if(d[i]==ma)
             r++;
+    printf("%d %d\n",r,ma);
+    for(int i=1;i<=n;i++)
+        if(d[i]==ma)
+            printf("%d ",i);
+}
 
-    printf("%d %d\n", r, ma);
-
-    bool dau = true;
-
-    for (int j = 1; j <= n; j++) {
-        if (d[j] == ma) {
-            if (!dau)
-                printf(" ");
-
-            printf("%d", j);
-            dau = false;
-        }
-    }
-
-    printf("\n");
-    return 0;
+int main()
+{
+    // freopen("vote.inp","r",stdin);
+    // freopen("vote.out","w",stdout);
+    nhap();
+    xuli();
 }

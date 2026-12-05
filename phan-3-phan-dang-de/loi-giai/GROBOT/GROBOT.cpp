@@ -1,63 +1,56 @@
+// GROBOT - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 201: code c mẫu
 #include <bits/stdc++.h>
 using namespace std;
+#define ll long long
 
-const int MAX = 1000000;
+long long n,maxx;
+int d[int(1e6)+5];    // sửa: bản gốc 10^6 phần tử, vòng xoá d[i] với i = maxx = 10^6 ghi ra ngoài mảng
 
-int spf[MAX + 1];    // ước nguyên tố nhỏ nhất
-int d[MAX + 1];      // d[p] = số phần tử chia hết cho p
+void pt_tsnt(int n)
+{
+    int i=2;
+    while(i<=int(sqrt(n)))
+    {
+        if(n%i==0) d[i]++;
+        while (n % i == 0)
+        {
+            n=n/i;
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    // Sàng ước nguyên tố nhỏ nhất
-    for (int i = 2; i <= MAX; i++)
-        if (spf[i] == 0)
-            for (int j = i; j <= MAX; j += i)
-                if (spf[j] == 0)
-                    spf[j] = i;
-
-    int t;
-    cin >> t;
-
-    while (t--) {
-        int n;
-        cin >> n;
-
-        int so_0 = 0, maxx = 0;
-        vector<int> da_dung;
-
-        for (int i = 1; i <= n; i++) {
-            int x;
-            cin >> x;
-            x = abs(x);
-
-            if (x == 0) {
-                so_0++;
-                continue;
-            }
-
-            // Tăng d[p] với mỗi ước nguyên tố p của x
-            while (x > 1) {
-                int p = spf[x];
-
-                if (d[p] == 0)
-                    da_dung.push_back(p);
-
-                d[p]++;
-                maxx = max(maxx, d[p]);
-
-                while (x % p == 0)
-                    x /= p;
-            }
         }
-
-        cout << so_0 + maxx << '\n';
-
-        // Xóa mảng đếm cho bộ test sau
-        for (int p : da_dung)
-            d[p] = 0;
+        i++;
     }
+    if(n>1) d[n]++;
+}
 
-    return 0;
+void giai()
+{
+    ll x, so0=0;
+    cin>>n;
+    for(int i=1;i<=n;i++)
+    {
+        cin>>x;
+        x=abs(x);
+        if(x==0) so0++;    // sửa: bạn đứng ở vị trí 0 luôn được quà
+        if(x>maxx) maxx=x;
+        pt_tsnt(x);
+    }
+  // for(int i=1;i<=maxx;i++)
+  //  cout<<i<<" "<<d[i]<<endl;
+    ll ma=0;
+    for(int i=1;i<=maxx;i++)
+    {
+        if(d[i]>ma) ma=d[i];
+    }
+    cout<<ma+so0<<endl;
+    for(int i=1;i<=maxx;i++) d[i]=0;
+}
+int main()
+{
+     ios_base::sync_with_stdio(false);
+    cin.tie(0);cout.tie(0);
+    // freopen("grobot.inp","r",stdin);
+    // freopen("grobot.out","w",stdout);
+    ll t;
+    cin>>t;
+    for(int i=1;i<=t;i++) giai();
 }

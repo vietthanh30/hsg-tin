@@ -34,3 +34,10 @@
 #include <vector>
 #include <chrono>
 #include <fstream>
+
+// GCC (MinGW) có sẵn std::__gcd; clang/libc++ thì không -> bổ sung để code mẫu trong tài liệu chạy được trên macOS.
+#if defined(_LIBCPP_VERSION)
+namespace std {
+template <class T> inline T __gcd(T a, T b) { while (b) { T t = a % b; a = b; b = t; } return a; }
+}
+#endif

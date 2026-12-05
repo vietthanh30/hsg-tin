@@ -1,57 +1,64 @@
+// DCB - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 193: code c++ 100
 #include <bits/stdc++.h>
 using namespace std;
 
 #define ll long long
+struct pt{
+    ll gt, cs;
+};
+const int N=1e5+5;
+int n, q, maxx;
+int a[N];
+ll b[N];    // sửa: bản gốc dùng int, số đoạn cân bằng chứa một phần tử tới ~n^2/4 = 2.5*10^9 tràn int
+ll  g[N];
+pt s[N];
 
-const int N = 100005;
 
-int n;
-ll p[N];
-int id[N];
-ll L[N], R[N];
+void nhap(){
+    cin>>n;
+    for(int i=1;i<=n;++i) cin>>a[i];
+}
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
+bool ss(pt x,pt y){
+    if(x.gt<y.gt) return true;
+    if(x.gt>y.gt) return false;
+    if(x.cs<y.cs) return true;
+    return false;
 
-    cin >> n;
-
-    for (int i = 1; i <= n; i++) {
-        ll x;
-        cin >> x;
-        p[i] = p[i - 1] + x;
+}
+void xuly()
+{
+    s[0].gt=0;s[0].cs=0;
+    for(int i=1;i<=n;i++){
+        s[i].gt=s[i-1].gt+a[i];
+        s[i].cs=i;
     }
+    sort(s,s+n+1,ss);
 
-    // Nén giá trị các tổng tiền tố
-    vector<ll> v(p, p + n + 1);
-    sort(v.begin(), v.end());
-    v.erase(unique(v.begin(), v.end()), v.end());
-
-    for (int i = 0; i <= n; i++)
-        id[i] = lower_bound(v.begin(), v.end(), p[i]) - v.begin();
-
-    // Đoạn (l, r] cân bằng khi p[l] = p[r]; đoạn chứa i khi l < i <= r
-    // L[x] = số l < i có p[l] = x, R[x] = số r >= i có p[r] = x
-    L[id[0]] = 1;
-
-    for (int i = 1; i <= n; i++)
-        R[id[i]]++;
-
-    ll s = L[id[0]] * R[id[0]];
-
-    for (int i = 1; i <= n; i++) {
-        cout << s;
-        if (i < n)
-            cout << ' ';
-
-        // Chuyển chỉ số i từ bên phải sang bên trái
-        int x = id[i];
-        s -= L[x] * R[x];
-        R[x]--;
-        L[x]++;
-        s += L[x] * R[x];
+    // sửa: bản gốc duyệt mọi cặp trong cùng nhóm bằng vòng while(s[j].gt==s[i].gt) j--:
+    // đọc ra ngoài mảng (j = -1) khi mọi tổng tiền tố bằng nhau, và O(n^2) khi dãy toàn 0.
+    // Mỗi cặp (j, i) cùng nhóm cộng 1 tại cs_j + 1 và trừ 1 tại cs_i + 1, nên phần tử thứ k
+    // trong nhóm (đã sort theo cs) được cộng (số phần tử sau nó) - (số phần tử trước nó). O(n).
+    for(int i=0;i<=n;){
+        int j=i;
+        while(j<=n && s[j].gt==s[i].gt) j++;
+        for(int k=i;k<j;k++) b[s[k].cs+1] += (j-1-k) - (k-i);
+        i=j;
     }
+    for(int i=1;i<=n;i++) b[i]=b[i-1]+b[i];
+    for(int i=1;i<=n;i++) cout<<b[i]<<" ";
 
-    cout << '\n';
-    return 0;
+}
+
+
+
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(0);cout.tie(0);
+
+ //   freopen("b.inp", "r", stdin);
+ //   freopen("b.out", "w", stdout);
+    nhap();
+    xuly();
 }

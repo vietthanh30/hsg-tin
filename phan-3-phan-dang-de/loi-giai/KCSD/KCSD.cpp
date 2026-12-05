@@ -1,34 +1,39 @@
-#include <bits/stdc++.h>
+// KCSD - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 204: code c++, full
+#include<bits/stdc++.h>
 using namespace std;
 
-// Nhân số lớn s (dạng xâu) với số nhỏ b
-string nhan(string s, int b) {
-    string kq = "";
-    int nho = 0;
+typedef long long ll;
+const int INF = 1e9;
+int n, k;
 
-    for (int i = s.size() - 1; i >= 0; i--) {
-        int x = (s[i] - '0') * b + nho;
-        nho = x / 10;
-        kq = char(x % 10 + '0') + kq;
-    }
+string mul(string a,int b){
+    string s="";
+    int carry=0,x;
 
-    while (nho > 0) {
-        kq = char(nho % 10 + '0') + kq;
-        nho /= 10;
-    }
+    for(int j=a.size()-1;j>=0;j--){
 
-    return kq;
+            x = (a[j]-48) * b + carry;
+            carry = x / 10;
+            s = char(x%10+48)+s;
+        }
+        while(carry){
+            s=char(carry % 10 + 48)+s;
+            carry /= 10;
+        }
+    return s;
 }
 
-int main() {
-    int n, k;
+void solve(){
+    string s="1";
+    for(int i=1;i<=n;i++){
+        s = mul(s,i);
+    }
+ //   cout<<s<<endl;
+    int m=s.size();
+    for(int i=0;i<k;i++)   cout << s[i];
+}
+
+int main(){
     cin >> n >> k;
-
-    string s = "1";
-
-    for (int i = 2; i <= n; i++)
-        s = nhan(s, i);
-
-    cout << s.substr(0, k) << '\n';
-    return 0;
+    solve();
 }

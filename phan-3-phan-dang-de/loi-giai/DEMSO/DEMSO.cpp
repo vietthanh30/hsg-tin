@@ -1,25 +1,25 @@
+// DEMSO - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 229: Code c++
 #include <bits/stdc++.h>
+#define maxn 100005
 using namespace std;
 
-const int N = 100005;
+int p[100005],n,d,k;
 
-int d[N];
+void sang(int maxx){
+    for(int i=1;i<=maxx;i++){
+        for(int j=i;j<=maxx;j=j+i) p[j]++;
+    }
+}
+int main()
+{
+    ios_base::sync_with_stdio(0);
+   // freopen("a.inp", "r", stdin);
+  //  freopen("a.out", "w", stdout);
 
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    // Sàng đếm ước: mỗi i là ước của mọi bội của nó
-    for (int i = 1; i <= n; i++)
-        for (int j = i; j <= n; j += i)
-            d[j]++;
-
-    int ans = 0;
-
-    for (int i = 1; i <= n; i++)
-        if (d[i] == k)
-            ans++;
-
-    cout << ans << '\n';
-    return 0;
+    cin>>n>>k;
+    sang(n);
+    for(int i=1;i<=n;i++){
+        if(p[i]==k) d++;
+    }
+    cout<<d;
 }

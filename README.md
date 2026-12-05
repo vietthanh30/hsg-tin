@@ -6,7 +6,7 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 |---|---|---|
 | **1. Kiến thức để thi** | Ngôn ngữ + kỹ năng thi, **hai bản C++ và Python**: nhập/xuất, tràn số (C++) / bẫy chia và tốc độ (Python), xâu, STL / thư viện chuẩn, độ phức tạp, chiến thuật subtask. Mỗi bài có lý thuyết, code mẫu, bài tập + lời giải | [phan-1-kien-thuc](phan-1-kien-thuc/README.md) |
 | **2. Thuật toán tham khảo** | Toàn văn *Cẩm nang thuật toán* (14 chương, 65 bài luyện) + bản PDF đầy đủ, **hai bản**: C++ (chép nguyên văn, code mẫu C++/Pascal) và Python (code viết lại, đã chạy thử): kỹ thuật nhập/xuất, số lớn, công thức toán, mảng đếm, đoạn con, bảng con, số học, tổ hợp, sắp xếp – TKNP, QHĐ, quay lui – chia để trị, stack/queue/deque, loang, CTDL nâng cao | [phan-2-thuat-toan](phan-2-thuat-toan/README.md) |
-| **3. Phân dạng đề thi** | 64 bài của bộ đề Hà Nội (2015–2025) chia thành 7 dạng theo Tập 2 (đánh số bài trùng Tập 2), hướng giải + subtask từng bài, **48 lời giải C++ (12 bài có thêm Python) đã kiểm thử** | [phan-3-phan-dang-de](phan-3-phan-dang-de/README.md) |
+| **3. Phân dạng đề thi** | 90 bài: bộ đề Hà Nội 2015–2025 và 26 bài mới (HSG 2026, chuyên Tin KHTN/ĐHSP 2025–2026, Tin học trẻ 2024) chia thành 7 dạng theo Tập 2, hướng giải + subtask từng bài, **code C++/Python lấy từ *Tuyển tập đề thi Tin 9*** (79 bài) cùng bộ test cho cả 90 bài | [phan-3-phan-dang-de](phan-3-phan-dang-de/README.md) |
 | **4. Đề thi thử** | Đề kiểm tra trọn vẹn 150 phút để luyện như thi thật (đề kiểm tra số 2: CDIV, GIFT, GAME), hướng giải ẩn, **lời giải C++/Python + bộ test** | [phan-4-de-thi](phan-4-de-thi/README.md) |
 
 ## Cấu trúc thư mục
@@ -23,10 +23,11 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 │   └── thuat_toan_NQV.pdf     bản gốc
 ├── phan-3-phan-dang-de/
 │   ├── README.md              thống kê dạng, bản đồ vị trí bài theo năm, chiến lược
-│   ├── danh-sach-bai.md       bảng tra 66 bài
+│   ├── danh-sach-bai.md       bảng tra 92 mục (90 bài)
 │   ├── dang-01 … dang-07      từng dạng: đề đầy đủ (ảnh), dấu hiệu, kỹ thuật, hướng giải
 │   ├── de-goc/<MA_BAI>.png    ảnh đề gốc trích từ PDF
-│   └── loi-giai/<MA_BAI>/     <MA_BAI>.cpp (48 bài), <MA_BAI>.py (12 bài) + tests/*.inp, *.out (cả 64 bài)
+│   └── loi-giai/<MA_BAI>/     <MA_BAI>.cpp (88 bài), <MA_BAI>.py (21 bài), bản subtask <MA_BAI>_sub*.cpp/.py,
+│                              tests/*.inp, *.out (cả 90 bài)
 ├── phan-4-de-thi/
 │   ├── de-kiem-tra-02.md      đề dạng chữ + hướng giải ẩn
 │   ├── de-goc/                PDF đề gốc
@@ -57,9 +58,8 @@ pip install pymupdf
 python3 scripts/trich_de.py "Bo de Ha Noi debai.pdf" phan-3-phan-dang-de/de-goc
 ```
 
-Lời giải mẫu (Phần 1, Phần 3) viết theo phong cách code của *Tuyển tập đề thi Tin 9* (chuyentin.pro): đọc bàn phím, in màn hình, không có `freopen`. Khi đề yêu cầu đọc/ghi file, thêm hai dòng `freopen` (C++) hoặc đổi `sys.stdin`/`sys.stdout` (Python) như hướng dẫn ở [Phần 1 – Bài 1](phan-1-kien-thuc/cpp/01-cau-truc-chuong-trinh-va-nhap-xuat.md).
-Lời giải mẫu của Phần 3 hiện viết bằng C++; người học Python dùng phần hướng giải trong từng dạng và tự đối chiếu với các file test trong `loi-giai/<MA_BAI>/tests/`.
-Ngoài test ví dụ của đề, các lời giải khó (MUAHANG, TROCHOI1, TROCHOI3, TONGLN1, IMPPOS, PHUONGTRINH, TPS, TL, DCB, ITABLE1, TICHNN, CAPSO2, CX) đã được **đối chiếu với lời giải vét cạn** trên hàng trăm test ngẫu nhiên.
+Phần 3 dùng nguyên code C++/Python trong *Tuyển tập đề thi Tin 9* (chuyentin.pro) cho 79 bài sách có lời giải; các bản subtask của sách lưu thành `<MA_BAI>_sub1.cpp`, … Code sách được giữ nguyên (tắt các dòng `freopen`); chỗ nào sai (tràn số, đọc ngoài mảng, thiếu trường hợp, chạy quá chậm, dòng in thử còn sót) đã được sửa ngay trong code, có dòng ghi chú `sửa:` nói rõ lỗi gốc. Phần 1 và 9 bài sách không có lời giải viết theo cùng phong cách: đọc bàn phím, in màn hình. Khi đề yêu cầu đọc/ghi file, thêm hai dòng `freopen` (C++) hoặc đổi `sys.stdin`/`sys.stdout` (Python) như hướng dẫn ở [Phần 1 – Bài 1](phan-1-kien-thuc/cpp/01-cau-truc-chuong-trinh-va-nhap-xuat.md).
+Đáp án trong test luôn là đáp án đúng: test nhỏ được đối chiếu với lời giải vét cạn viết độc lập (với 26 bài mới: 120 test ngẫu nhiên mỗi bài, sau khi sửa, code của sách khớp vét cạn ở mọi bài); test lớn lấy đáp án từ code đã khớp vét cạn.
 
 ## Lộ trình gợi ý (12 tuần)
 

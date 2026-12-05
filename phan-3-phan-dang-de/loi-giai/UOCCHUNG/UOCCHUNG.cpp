@@ -1,29 +1,24 @@
+// UOCCHUNG - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 123: code c++
 #include <bits/stdc++.h>
 using namespace std;
 
-#define ll long long
+long long a,b,c,res=1;
 
 int main() {
-    ll a, b;
+    ios_base::sync_with_stdio(0);
+    cin.tie(0);cout.tie(0);
     cin >> a >> b;
-
-    ll g = gcd(a, b);
-
-    if (g == 1) {
-        cout << -1 << '\n';
+    c=__gcd(a,b);
+    if (c==1) {
+        cout << -1;
         return 0;
     }
-
-    // Ước lớn thứ hai của g là g / (ước nguyên tố nhỏ nhất của g)
-    ll p = g;
-
-    for (ll i = 2; i * i <= g; i++) {
-        if (g % i == 0) {
-            p = i;
+    for (long i=2;i<=sqrt(c);i++)
+        if (c%i==0) {
+            res=c/i;
             break;
         }
-    }
 
-    cout << g / p << '\n';
+    cout << res;
     return 0;
 }

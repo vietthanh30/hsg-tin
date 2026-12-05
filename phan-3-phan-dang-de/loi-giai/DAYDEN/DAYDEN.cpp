@@ -1,35 +1,63 @@
+// DAYDEN - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 92: code sub3
 #include <bits/stdc++.h>
 using namespace std;
 
-#define ll long long
+using ll = long long;
 
-const int N = 100005;
+const int MAX = 100005;
 
-ll x[N];
+ll n, m, q, k;
+ll bat[MAX];      // Danh sach vi tri bat den
+ll hoi[MAX];      // Danh sach truy van
+map<ll, ll> vt;   // Map vi tri thuc -> chi so nen
+ll bd[MAX * 3];   // Mang bien doi (prefix sum nen)
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
+    ios::sync_with_stdio(0);
+    cin.tie(0);
 
-    ll n, m, q, k;
     cin >> n >> m >> q >> k;
 
-    for (int i = 0; i < m; i++)
-        cin >> x[i];
+    for (ll i = 0; i < m; i++) {
+        ll x;
+        cin >> x;
+        bat[i] = x;
+        vt[max(1LL, x - k)]++;
+        vt[x + k + 1]++;
+    }
 
-    sort(x, x + m);
-
-    // Bóng p đổi màu bởi mọi lệnh X trong đoạn [p - k, p + k]
-    while (q--) {
+    for (ll i = 0; i < q; i++) {
         ll p;
         cin >> p;
+        hoi[i] = p;
+        vt[p]++;
+    }
 
-        ll dem = upper_bound(x, x + m, p + k) - lower_bound(x, x + m, p - k);
+    ll dem = 0;
+    for (auto it = vt.begin(); it != vt.end(); ++it) {
+        it->second = ++dem;
+    }
 
-        if (dem % 2 == 1)
-            cout << "D\n";
-        else
-            cout << "V\n";
+    for (ll i = 0; i <= dem + 2; i++) bd[i] = 0;
+
+    for (ll i = 0; i < m; i++) {
+        ll l = max(1LL, bat[i] - k);
+        ll r = bat[i] + k + 1;
+        ll l_idx = vt[l];
+        ll r_idx = vt[r];
+        bd[l_idx]++;
+        bd[r_idx]--;
+    }
+
+    for (ll i = 1; i <= dem; i++) {
+        bd[i] += bd[i - 1];
+    }
+
+    for (ll i = 0; i < q; i++) {
+        ll p = hoi[i];
+        ll idx = vt[p];
+        if (bd[idx] % 2 == 1) cout << "D\n";
+        else cout << "V\n";
     }
 
     return 0;

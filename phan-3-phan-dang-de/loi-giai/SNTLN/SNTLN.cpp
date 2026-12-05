@@ -1,38 +1,45 @@
-#include <bits/stdc++.h>
+// SNTLN - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 207: code c++
+#include<bits/stdc++.h>
 using namespace std;
 
-const int MAX = 100000;
+bool ktnt(long long x){
+    if(x<2) return false;
+    for(int i=2;i*i<=x;i++){
+        if(x%i==0) return false;
+    }
+    return true;
+}
 
-bool snt[MAX];
+long long xau_thanh_so(string t){
+    long long k=0;
+    for(int i=0;i<t.size();i++){
+        int x=int(t[i])-48;
+        k=k*10+x;
+    }
+    return k;
+}
 
-int main() {
-    // Sàng nguyên tố tới 10^5
-    for (int i = 2; i < MAX; i++)
-        snt[i] = true;
 
-    for (int i = 2; i * i < MAX; i++)
-        if (snt[i])
-            for (int j = i * i; j < MAX; j += i)
-                snt[j] = false;
 
-    string t;
-    getline(cin, t);
-
-    int n = t.size();
-    int maxx = -1;
-
-    // Xét mọi xâu con toàn chữ số có độ dài <= 5
-    for (int i = 0; i < n; i++) {
-        int x = 0;
-
-        for (int j = i; j < n && j < i + 5 && isdigit(t[j]); j++) {
-            x = x * 10 + (t[j] - '0');
-
-            if (snt[x])
-                maxx = max(maxx, x);
+int main(){
+    ios_base::sync_with_stdio(false);cin.tie(0);cout.tie(0);
+    // freopen("sntln.inp","r",stdin);
+    // freopen("sntln.out","w",stdout);
+    string s,t;
+    cin>>s;
+    int maxx=0,j,x;
+    for(int i=0;i<=s.size()-1;i++){
+        if(s[i]>='0'&&s[i]<='9'){
+            t="";
+            j=i;
+            while(s[j]>='0'&&s[j]<='9'&& j<s.size()){
+                t=t+s[j];
+                if (t.size()>5) break;
+                x=xau_thanh_so(t);
+                if (ktnt(x)==true && x>maxx)  maxx=x;
+                j++;
+            }
         }
     }
-
-    cout << maxx << '\n';
-    return 0;
+    cout<<maxx;
 }

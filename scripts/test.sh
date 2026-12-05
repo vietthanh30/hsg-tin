@@ -26,7 +26,7 @@ for dir in "${SOLS[0]}"/*/ "${SOLS[1]}"/*/; do
     n=$((n+1))
     exp="${inp%.inp}.out"
     # chạy trong thư mục tạm để chương trình không tìm thấy file .INP -> đọc stdin
-    got="$(cd "$BUILD" && "./$name" < "$inp")"
+    got="$(cd "$BUILD" && timeout 10 "./$name" < "$inp" 2>/dev/null)"
     if [[ "$(echo "$got" | sed 's/[[:space:]]*$//')" != "$(sed 's/[[:space:]]*$//' "$exp")" ]]; then
       ok=0; echo "[WA ] $name  test $(basename "$inp")"
       echo "  mong đợi: $(head -c 200 "$exp" | tr '\n' ' ')"
@@ -45,7 +45,7 @@ for dir in "${SOLS[0]}"/*/ "${SOLS[1]}"/*/; do
   for inp in "$dir"/tests/*.inp; do
     [[ -f "$inp" ]] || continue
     n=$((n+1))
-    got="$(cd "$BUILD" && python3 "$py" < "$inp")"
+    got="$(cd "$BUILD" && timeout 20 python3 "$py" < "$inp" 2>/dev/null)"
     if [[ "$(echo "$got" | sed 's/[[:space:]]*$//')" != "$(sed 's/[[:space:]]*$//' "${inp%.inp}.out")" ]]; then
       ok=0; echo "[WA ] $name.py  test $(basename "$inp")"
     fi

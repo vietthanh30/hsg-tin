@@ -1,56 +1,78 @@
-#include <bits/stdc++.h>
+// ROBOT4 - code trong "Tuyển tập đề thi Tin 9" (chuyentin.pro), trang 130: Code:
+#include<bits/stdc++.h>
 using namespace std;
+const int N = 1e3 + 3; // N is the maximum size of the grid
+const int M = 1e5 + 5; // M is a larger number, potentially for queries
+const int mode = 1e9+7;
 
-#define ll long long
+int n, m, q, k;
+int a[N][N]; // The grid
+vector<int> pos; // To store values mod k
+vector<int> dp[N * N]; // DP array to store indices
+int f[N * N]; // To store LIS results
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int n, m, q;
-    ll k;
+void solve() {
     cin >> n >> m >> q >> k;
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 1; j <= m; ++j) cin >> a[i][j];
+    }
 
-    // cot[x] = chỉ số cột của các ô có A mod k = x, theo thứ tự hàng rồi cột
-    unordered_map<ll, vector<int>> cot;
-
-    for (int i = 1; i <= n; i++) {
-        for (int j = 1; j <= m; j++) {
-            ll a;
-            cin >> a;
-            cot[a % k].push_back(j);
+    // Step 1: Fill pos array with a[i][j] % k
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 1; j <= m; ++j) {
+            pos.push_back(a[i][j] % k);
         }
     }
 
-    // Robot đi qua các ô có hàng và cột không giảm
-    // => đáp án = dãy con không giảm dài nhất của chỉ số cột
-    unordered_map<ll, int> kq;
+    // Step 2: Sort the pos array
+    //sort(all(pos));
+    sort(pos.begin(),pos.end());
 
-    for (auto &it : cot) {
-        vector<int> lis;
-
-        for (int x : it.second) {
-            int p = upper_bound(lis.begin(), lis.end(), x) - lis.begin();
-
-            if (p == (int)lis.size())
-                lis.push_back(x);
-            else
-                lis[p] = x;
+    // Step 3: Fill dp with positions of mod values
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 1; j <= m; ++j) {
+            int x = lower_bound(pos.begin(),pos.end(), a[i][j] % k) - pos.begin();
+            dp[x].push_back(j); // Store the column index
         }
-
-        kq[it.first] = lis.size();
     }
 
-    // Trả lời truy vấn
+    // Step 4: Calculate LIS for each mod value's position
+    for (int i = 0; i < pos.size(); i++) {
+        vector<int> tmp; // Temporary storage for LIS
+        for (int x: dp[i]) {
+            if (tmp.empty()) {
+                tmp.push_back(x);
+            } else {
+                int p = upper_bound(tmp.begin(), tmp.end(), x) - tmp.begin();
+                if (p < tmp.size()) {
+                    tmp[p] = x;
+                } else {
+                    tmp.push_back(x);
+                }
+            }
+        }
+        f[i] = tmp.size(); // Store the LIS length for this mod value
+    }
+
+    // Step 5: Answer queries
     while (q--) {
-        ll x;
+        int x;
         cin >> x;
-
-        if (kq.count(x))
-            cout << kq[x] << '\n';
-        else
-            cout << 0 << '\n';
+        int p = lower_bound(pos.begin(), pos.end(), x) - pos.begin();
+        if (p < pos.size() && pos[p] == x) {
+            cout << f[p] << endl; // Output the LIS length for this query
+        } else {
+            cout << 0 << endl; // No valid subsequence found
+        }
     }
+}
 
+
+
+signed main() {
+    ios_base::sync_with_stdio(0);
+    cin.tie(0); cout.tie(0);
+   // file();
+    solve();
     return 0;
 }
