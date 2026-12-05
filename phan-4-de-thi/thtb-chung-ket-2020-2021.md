@@ -140,7 +140,7 @@ for p in permutations(range(3)):
 print(ans)
 ```
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/PUZZLE/tests/`](../phan-3-phan-dang-de/loi-giai/PUZZLE/tests/) — chấm bài tự làm: `make cham BAI=PUZZLE`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/PUZZLE/tests/`](../phan-3-phan-dang-de/loi-giai/PUZZLE/tests/).
 
 </details>
 
@@ -218,7 +218,7 @@ int main()
 }
 ```
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/GROBOT/tests/`](../phan-3-phan-dang-de/loi-giai/GROBOT/tests/) — chấm bài tự làm: `make cham BAI=GROBOT`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/GROBOT/tests/`](../phan-3-phan-dang-de/loi-giai/GROBOT/tests/).
 
 </details>
 

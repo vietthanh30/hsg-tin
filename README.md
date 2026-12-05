@@ -34,10 +34,8 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 │   ├── de-kiem-tra-02.md      đề dạng chữ + hướng giải ẩn
 │   ├── de-goc/                PDF đề gốc
 │   └── loi-giai/<MA_BAI>/     <MA_BAI>.cpp, <MA_BAI>.py + tests/
-├── exe/                       bài tập tự làm: exe/<MA_BAI>/<MA_BAI>.cpp (make bai / make cham)
 └── scripts/
     ├── test.sh                biên dịch và chấm các lời giải
-    ├── cham.sh                chấm bài tự làm trong exe/
     ├── check_md_code.sh       kiểm tra mọi code mẫu C++ trong tài liệu biên dịch được, code Python đúng cú pháp
     ├── trich_de.py            trích ảnh đề từng bài từ file PDF bộ đề
     └── include/bits/stdc++.h  (chỉ để chạy trên macOS; Windows/MinGW đã có sẵn)
@@ -49,8 +47,6 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 make test                 # chấm tất cả lời giải  (hoặc ./scripts/test.sh)
 make test BAI=DAYDEN      # chấm một bài
 make docs                 # kiểm tra code mẫu C++ và Python trong các file .md
-make bai BAI=DAYDEN       # tạo bài tự làm exe/DAYDEN/DAYDEN.cpp từ khung
-make cham BAI=DAYDEN      # chấm bài tự làm (test tự tạo + test của bài trong Phần 3)
 ```
 
 Trích lại ảnh đề (ví dụ khi có bản PDF mới):
@@ -75,7 +71,7 @@ Phần 3 dùng nguyên code C++/Python trong *Tuyển tập đề thi Tin 9* (ch
 | 8 | Chương XI–XIII (quay lui, stack/queue/deque, loang) | Dạng 7 (bài 7.1–7.3) |
 | 9–10 | Chương X (quy hoạch động) | Dạng 6, bài 3.7 (XCLN) |
 | 11 | Chương XIV (CTDL nâng cao) | Bài 4.11, 7.4, 7.5 (ưu tiên subtask) |
-| 12 | Thi thử: mỗi buổi 1 đề trọn vẹn 150 phút (2025 → 2022, [Phần 4](phan-4-de-thi/README.md)), chấm bằng `make cham` | |
+| 12 | Thi thử: mỗi buổi 1 đề trọn vẹn 150 phút (2025 → 2022, [Phần 4](phan-4-de-thi/README.md)), tự chấm bằng bộ test của bài | |
 
 ## Nguồn tham khảo
 - *Cẩm nang thuật toán* – nội dung Phần 2 (được tác giả cho phép sao chép).

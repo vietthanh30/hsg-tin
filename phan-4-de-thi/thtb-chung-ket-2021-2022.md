@@ -72,7 +72,7 @@ v = x * y                   # một số chẵn, một số lẻ
 print(u + v)
 ```
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/EVENPAIR/tests/`](../phan-3-phan-dang-de/loi-giai/EVENPAIR/tests/) — chấm bài tự làm: `make cham BAI=EVENPAIR`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/EVENPAIR/tests/`](../phan-3-phan-dang-de/loi-giai/EVENPAIR/tests/).
 
 </details>
 
@@ -139,7 +139,7 @@ int main() {
 }
 ```
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/BONUS2/tests/`](../phan-3-phan-dang-de/loi-giai/BONUS2/tests/) — chấm bài tự làm: `make cham BAI=BONUS2`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/BONUS2/tests/`](../phan-3-phan-dang-de/loi-giai/BONUS2/tests/).
 
 </details>
 
@@ -260,7 +260,7 @@ int main(){
 }
 ```
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/IMPPOS/tests/`](../phan-3-phan-dang-de/loi-giai/IMPPOS/tests/) — chấm bài tự làm: `make cham BAI=IMPPOS`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/IMPPOS/tests/`](../phan-3-phan-dang-de/loi-giai/IMPPOS/tests/).
 
 </details>
 

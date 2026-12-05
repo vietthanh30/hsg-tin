@@ -36,8 +36,8 @@ Các đề thi trọn vẹn để luyện **đúng thể thức phòng thi**: l�
 ## Cách luyện một đề
 
 1. Mở file đề, bấm giờ 150 phút. **Không** mở mục "💡 Hướng giải".
-2. Viết bài vào `exe/<MA_BAI>/<MA_BAI>.cpp` (`make bai BAI=CDIV` tạo khung sẵn).
-3. Hết giờ, chấm: `make cham BAI=CDIV` (lấy test trong `phan-4-de-thi/loi-giai/CDIV/tests/`).
+2. Viết bài, đọc/ghi đúng tên file đề cho.
+3. Hết giờ, tự chấm bằng các test trong thư mục `tests/` của bài (file `.inp` là input, `.out` là đáp án).
 4. Đọc hướng giải và lời giải mẫu, ghi lại lỗi đã mắc.
 
 Lời giải và bộ test của các bài trong 20 đề nằm ở [Phần 3](../phan-3-phan-dang-de/loi-giai/) (riêng EGGS ở [`loi-giai/EGGS/`](loi-giai/EGGS/)); của đề kiểm tra số 2 ở [`loi-giai/`](loi-giai/). `make test BAI=CDIV` chấm lời giải mẫu.

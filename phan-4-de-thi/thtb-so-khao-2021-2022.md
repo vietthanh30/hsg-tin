@@ -110,7 +110,7 @@ else:
     print(ka, kb, kc)
 ```
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/HONSO/tests/`](../phan-3-phan-dang-de/loi-giai/HONSO/tests/) — chấm bài tự làm: `make cham BAI=HONSO`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/HONSO/tests/`](../phan-3-phan-dang-de/loi-giai/HONSO/tests/).
 
 </details>
 
@@ -175,7 +175,7 @@ signed main()
 }
 ```
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/TIMSO3/tests/`](../phan-3-phan-dang-de/loi-giai/TIMSO3/tests/) — chấm bài tự làm: `make cham BAI=TIMSO3`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/TIMSO3/tests/`](../phan-3-phan-dang-de/loi-giai/TIMSO3/tests/).
 
 </details>
 
@@ -253,7 +253,7 @@ int main() {   // sửa: bản gốc thiếu kiểu int (g++ báo lỗi)
 
 Các bản subtask (C++): [CHIAMANG_sub1.cpp](../phan-3-phan-dang-de/loi-giai/CHIAMANG/CHIAMANG_sub1.cpp).
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/CHIAMANG/tests/`](../phan-3-phan-dang-de/loi-giai/CHIAMANG/tests/) — chấm bài tự làm: `make cham BAI=CHIAMANG`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/CHIAMANG/tests/`](../phan-3-phan-dang-de/loi-giai/CHIAMANG/tests/).
 
 </details>
 

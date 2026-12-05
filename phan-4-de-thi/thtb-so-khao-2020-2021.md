@@ -50,7 +50,7 @@ int main()
 }
 ```
 
-Bộ test: [`loi-giai/EGGS/tests/`](loi-giai/EGGS/tests/) — chấm bài tự làm: `make cham BAI=EGGS`.
+Bộ test: [`loi-giai/EGGS/tests/`](loi-giai/EGGS/tests/).
 
 </details>
 
@@ -138,7 +138,7 @@ int main()
 
 Các bản subtask (C++): [DCB_sub1.cpp](../phan-3-phan-dang-de/loi-giai/DCB/DCB_sub1.cpp), [DCB_sub2.cpp](../phan-3-phan-dang-de/loi-giai/DCB/DCB_sub2.cpp).
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/DCB/tests/`](../phan-3-phan-dang-de/loi-giai/DCB/tests/) — chấm bài tự làm: `make cham BAI=DCB`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/DCB/tests/`](../phan-3-phan-dang-de/loi-giai/DCB/tests/).
 
 </details>
 

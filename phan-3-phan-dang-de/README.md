@@ -6,7 +6,7 @@ Phân tích **90 bài**: 64 bài của *Bộ đề thi HSG môn Tin học cấp 
 - 📄 Mỗi bài trong các file dạng hiện sẵn đề gốc đầy đủ (ảnh trong [`de-goc/`](de-goc/)); hướng giải được ẩn trong mục **"💡 Hướng giải"** — tự làm trước rồi mới mở
 - 💻 [Lời giải](loi-giai/): **79 bài dùng nguyên code C++ trong *Tuyển tập đề thi Tin 9*** (10 bài có thêm code Python của sách; các bản subtask của sách lưu thành `<MA_BAI>_sub1.cpp`, …). 9 bài sách không có giữ lời giải C++ tự viết; 11 bài có thêm bản Python tự viết. Tổng 88 bài có C++, 21 bài có Python. Chạy `./scripts/test.sh` ở thư mục gốc.
 - 🔧 Code của sách được giữ nguyên; chỗ nào sai (12 bài: DRB, HONSO, MAXA, MHKM, XCLN, DUONGBANG, TPS, VOTE, DCB, GROBOT, PUZZLE, MUASACH1 bản Python, và một số bản subtask) đã được sửa ngay trong code, mỗi chỗ có dòng ghi chú `sửa:` nói rõ lỗi gốc và cách sửa.
-- 🧪 **Bộ test cho cả 90 bài** (9–15 test mỗi bài, tổng 960) trong `loi-giai/<MA_BAI>/tests/`. Tự làm bài trong `exe/` rồi chấm bằng `make cham BAI=<MA_BAI>`. Chấm cả lớp bằng Themis: `make themis` xuất toàn bộ test sang cấu trúc thư mục của Themis (`.build/themis/` và `.build/themis.zip`).
+- 🧪 **Bộ test cho cả 90 bài** (9–15 test mỗi bài, tổng 960) trong `loi-giai/<MA_BAI>/tests/`. Chấm cả lớp bằng Themis: `make themis` xuất toàn bộ test sang cấu trúc thư mục của Themis (`.build/themis/` và `.build/themis.zip`).
 
 <details><summary>Test được tạo thế nào, và các chỗ đề chưa rõ</summary>
 

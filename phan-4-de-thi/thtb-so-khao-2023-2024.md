@@ -49,7 +49,7 @@ int main(){
 }
 ```
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/MAXA/tests/`](../phan-3-phan-dang-de/loi-giai/MAXA/tests/) — chấm bài tự làm: `make cham BAI=MAXA`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/MAXA/tests/`](../phan-3-phan-dang-de/loi-giai/MAXA/tests/).
 
 </details>
 
@@ -119,7 +119,7 @@ int main() {
 }
 ```
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/TONGCHEO1/tests/`](../phan-3-phan-dang-de/loi-giai/TONGCHEO1/tests/) — chấm bài tự làm: `make cham BAI=TONGCHEO1`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/TONGCHEO1/tests/`](../phan-3-phan-dang-de/loi-giai/TONGCHEO1/tests/).
 
 </details>
 
@@ -185,7 +185,7 @@ int main(){
 
 Các bản subtask (C++): [DOANCON3_sub1.cpp](../phan-3-phan-dang-de/loi-giai/DOANCON3/DOANCON3_sub1.cpp).
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/DOANCON3/tests/`](../phan-3-phan-dang-de/loi-giai/DOANCON3/tests/) — chấm bài tự làm: `make cham BAI=DOANCON3`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/DOANCON3/tests/`](../phan-3-phan-dang-de/loi-giai/DOANCON3/tests/).
 
 </details>
 
@@ -282,7 +282,7 @@ int main(){
 }
 ```
 
-Bộ test: [`../phan-3-phan-dang-de/loi-giai/NUM9/tests/`](../phan-3-phan-dang-de/loi-giai/NUM9/tests/) — chấm bài tự làm: `make cham BAI=NUM9`.
+Bộ test: [`../phan-3-phan-dang-de/loi-giai/NUM9/tests/`](../phan-3-phan-dang-de/loi-giai/NUM9/tests/).
 
 </details>
 
