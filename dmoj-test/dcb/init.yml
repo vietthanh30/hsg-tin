@@ -1,0 +1,16 @@
+# DCB – sinh bởi scripts/xuat_dmoj.py từ phan-3-phan-dang-de/loi-giai/DCB/tests/
+archive: dcb.zip
+checker: standard
+test_cases:
+  - {in: 01.inp, out: 01.out, points: 1}
+  - {in: 02.inp, out: 02.out, points: 1}
+  - {in: 03.inp, out: 03.out, points: 1}
+  - {in: 04.inp, out: 04.out, points: 1}
+  - {in: 05.inp, out: 05.out, points: 1}
+  - {in: 06.inp, out: 06.out, points: 1}
+  - {in: 07.inp, out: 07.out, points: 1}
+  - {in: 08.inp, out: 08.out, points: 1}
+  - {in: 09.inp, out: 09.out, points: 1}
+  - {in: 10.inp, out: 10.out, points: 1}
+  - {in: 11.inp, out: 11.out, points: 1}
+  - {in: 12.inp, out: 12.out, points: 1}
