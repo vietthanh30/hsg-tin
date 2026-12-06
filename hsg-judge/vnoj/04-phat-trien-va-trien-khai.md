@@ -1,0 +1,85 @@
+# 4. Phát triển và triển khai
+
+## 4.1. Quy trình một thay đổi
+
+```
+issue trên GitHub  →  nhánh feature/<tên> từ main  →  sửa trên máy dev
+   →  PR vào main (CI chạy)  →  review  →  gộp  →  gắn thẻ vYYYY.MM.n
+   →  staging (thử)  →  production (ngoài giờ thi)
+```
+
+Mỗi PR nhỏ, một việc; mô tả có ảnh chụp trước/sau với thay đổi giao diện.
+
+## 4.2. Đổi giao diện
+
+Theo các mức đã bàn (mức càng thấp càng ít xung đột khi đồng bộ VNOJ):
+
+| Mức | Việc | Cách làm trong `hsg-judge-online` |
+|---|---|---|
+| 0 | Tên trang, menu, trang tĩnh, bài blog | `/admin/` (không đổi code) – ghi lại cấu hình vào `deploy/fixtures/` (`manage.py dumpdata`) để dựng lại được |
+| 1 | Màu, phông, logo, giao diện tối | `resources/hsg/hsg-theme.scss`: chỉ khai báo biến màu và ghi đè lớp CSS; nạp sau cùng (một dòng `@import`/`<link>` trong template gốc). Chạy lại `./make_style.sh` + `collectstatic` |
+| 2 | Bố cục trang (trang chủ, trang bài) | Sửa template; đoạn mới để trong `templates/hsg/`, template gốc chỉ thêm `{% include "hsg/..." %}` |
+
+Kiểm tra mỗi thay đổi giao diện: sáng/tối, điện thoại (360 px), chữ tiếng Việt có dấu, trang đề có công thức, bảng xếp hạng kỳ thi.
+
+## 4.3. Thêm tính năng
+
+Viết trong app `hsg_extra/` (mức 3). Danh sách đề xuất, theo thứ tự:
+
+| # | Tính năng | Thành phần trong `hsg_extra` |
+|---|---|---|
+| 1 | **Nạp bài từ repo HSG** (`import_hsg`) | Lệnh `manage.py import_hsg <thư mục dmoj-test> --csv bai.csv`: tạo/cập nhật Problem, nhóm, dạng, điểm, giới hạn, đề; `--contests` tạo 20 kỳ thi Phần 4 |
+| 2 | **Danh sách bài theo 7 dạng** (lộ trình luyện) | Model `DanhSachBai` (tên, mô tả, thứ tự), `MucDanhSach` (bài, thứ tự); trang `/lo-trinh/`; hiện % bài đã AC của người xem |
+| 3 | **Tạo tài khoản hàng loạt** | Lệnh `manage.py tao_tai_khoan lop9a.csv --to-chuc <mã>` → tạo User/Profile, gán tổ chức, xuất file mật khẩu |
+| 4 | **Bài tập về nhà có hạn nộp** | Model `BaiTapVeNha` (tổ chức, danh sách bài, hạn); trang giáo viên xem ai đã/chưa AC |
+| 5 | Bài của ngày | Lệnh cron chọn bài, khối hiển thị trên trang chủ |
+| 6 | Trình biên dịch kiểu Themis | Cần fork judge-server (repo `hsg-judge-online-judge`) – xem [dmoj-setup/03](../dmoj-setup/03-may-cham.md#trình-biên-dịch-kiểu-themis) |
+
+Quy ước cho `hsg_extra`:
+- Không sửa model của VNOJ; cần thêm trường thì tạo model riêng nối `OneToOneField`/`ForeignKey` tới model gốc.
+- Chuỗi hiển thị bọc `gettext` (`_("...")`) và viết tiếng Việt trong `locale/vi` của app.
+- Quyền: dùng permission của Django (`hsg_extra.can_manage_homework`), gán cho nhóm "Giáo viên".
+- Mỗi tính năng có test (`hsg_extra/tests/`).
+
+## 4.4. Kiểm thử và CI
+
+GitHub Actions trên mỗi PR vào `main`:
+
+| Bước | Lệnh |
+|---|---|
+| Cài phụ thuộc (có cache pip) | `pip install -r requirements.txt` |
+| Kiểm tra code | `flake8` (VNOJ yêu cầu trước khi gửi PR); `prettier --check websocket/` cho JS |
+| Migration | `python manage.py makemigrations --check --dry-run` |
+| Test | `python manage.py test hsg_extra` với MariaDB + Redis dạng service container |
+| Dựng giao diện | `./make_style.sh` không lỗi |
+
+Kiểm thử tay trước khi phát hành: bảng nghiệm thu ([dmoj-setup/README](../dmoj-setup/README.md#bảng-kiểm-tra-nghiệm-thu)) trên staging.
+
+## 4.5. Nạp dữ liệu bài
+
+1. Trong repo HSG: `make dmoj` → `dmoj-test/` (94 bài).
+2. Soạn `bai.csv` (tên, nhóm, dạng, điểm, giới hạn) – xem [dmoj-setup/05](../dmoj-setup/05-de-bai-va-test.md#53-nhập-91-bài-có-sẵn-trong-repo).
+3. `rsync -a dmoj-test/ <máy chủ>:/srv/hsgj/problems/`
+4. Trên máy chủ: `python manage.py import_hsg /srv/hsgj/problems --csv bai.csv --contests`.
+5. Script nộp lời giải mẫu cho mọi bài, đọc kết quả: **94/94 AC**.
+
+## 4.6. Đưa lên máy chủ
+
+`deploy/scripts/cap-nhat.sh <thẻ>` làm tuần tự:
+
+```bash
+cd /srv/hsgj/site
+git fetch --tags origin && git checkout <thẻ>
+git submodule update --init --recursive
+. ../venv/bin/activate && pip install -r requirements.txt
+./make_style.sh && python manage.py collectstatic --noinput
+python manage.py compilemessages && python manage.py compilejsi18n
+python manage.py migrate
+sudo supervisorctl restart all       # hoặc systemctl restart hsgj-*
+```
+
+- Trước khi chạy: sao lưu CSDL (`deploy/scripts/sao-luu.sh`).
+- Quay lui: `cap-nhat.sh <thẻ cũ>`; nếu bản mới có migration thì khôi phục CSDL từ bản sao lưu vừa tạo.
+- Không cập nhật trong tuần có kỳ thi.
+
+Vận hành hằng ngày (sao lưu, giám sát, bảo mật, xử lý sự cố) như [dmoj-setup/07](../dmoj-setup/07-van-hanh-bao-mat.md), đổi đường dẫn `/srv/dmoj` → `/srv/hsgj`.
