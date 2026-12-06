@@ -29,14 +29,14 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 │   ├── de-goc/<MA_BAI>.png    ảnh đề gốc trích từ PDF
 │   └── loi-giai/<MA_BAI>/     <MA_BAI>.cpp (88 bài), <MA_BAI>.py (21 bài), bản subtask <MA_BAI>_sub*.cpp/.py,
 │                              tests/*.inp, *.out (cả 90 bài)
-├── dmoj-test/<ma_bai>/       test theo định dạng DMOJ (init.yml + zip), sinh bằng make dmoj
-├── hsg-judge/                hệ thống chấm bài: dmoj-setup/ (DMOJ gốc), vnoj/ (clone VNOJ → repo hsg-judge-online)
 ├── phan-4-de-thi/
 │   ├── hsg9-*.md, ts10-*.md,  20 đề theo Tuyển tập đề thi Tin 9: đề + lời giải ẩn
 │   │   thtb-*.md
 │   ├── de-kiem-tra-02.md      đề dạng chữ + hướng giải ẩn
 │   ├── de-goc/                PDF đề gốc
 │   └── loi-giai/<MA_BAI>/     <MA_BAI>.cpp, <MA_BAI>.py + tests/
+├── dmoj-test/<ma_bai>/        test theo định dạng DMOJ (init.yml + zip), sinh bằng make dmoj
+├── hsg-judge/                 hệ thống chấm bài: dmoj-setup/ (DMOJ gốc), vnoj/ (clone VNOJ → repo hsg-judge-online)
 └── scripts/
     ├── test.sh                biên dịch và chấm các lời giải
     ├── check_md_code.sh       kiểm tra mọi code mẫu C++ trong tài liệu biên dịch được, code Python đúng cú pháp
