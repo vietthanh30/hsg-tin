@@ -1,0 +1,74 @@
+# 6. Cài trên Ubuntu 24.04 – bản đã chạy thử
+
+Ngày 10/12/2026 đã cài thật `hsg-judge-online` lên một VPS **Ubuntu 24.04.5, x86_64, 4 nhân, 8 GB RAM, 157 GB đĩa** theo [05](05-cai-dat-centos-stream-9.md), đổi lệnh CentOS sang Ubuntu. Kết quả: site chạy HTTP ở `http://<IP>:8088`, giao diện tiếng Việt, 2 máy chấm trực tuyến, **7/7 lời giải mẫu AC** (5 bài, C++17 + Python 3), kết quả hiện trực tiếp qua event server, sao lưu đêm chạy được.
+
+Phiên bản: site `3b45773` (VNOJ 25/11/2026), Django 4.2.30, Python 3.12.3, Node 22.24, MariaDB 10.11.14, Redis 7.0.15, nginx 1.24, judge-server VNOI `2375961` (`dmoj 4.1.0`), g++ 13.3, fpc 3.2.2.
+
+Làm theo **05** từ đầu đến cuối, chỉ thay những chỗ dưới đây. Các lỗi gặp khi cài đã sửa thẳng vào 05.
+
+## 6.1. Khác biệt Ubuntu so với CentOS (05)
+
+| Bước | CentOS Stream 9 (05) | Ubuntu 24.04 (đã chạy) |
+|---|---|---|
+| 5.1 Cập nhật | `dnf -y update` | `apt-get update && apt-get -y upgrade`; có `/var/run/reboot-required` thì reboot |
+| 5.1 Kho gói | EPEL + CRB | Không cần |
+| 5.1 Tường lửa | firewalld | `ufw allow OpenSSH && ufw allow 8088/tcp && ufw --force enable` (**mở SSH trước** khi bật) |
+| 5.1 SELinux | Enforcing, `semanage` | Không có – **bỏ toàn bộ lệnh `semanage`, `setsebool`, `restorecon`** |
+| 5.2 Gói | `dnf install …` | `apt-get install -y build-essential git python3 python3-venv python3-dev libxml2-dev libxslt1-dev zlib1g-dev libmysqlclient-dev pkg-config mariadb-server redis-server nginx rsync curl gettext` |
+| 5.2 Python | `python3.12` (gói riêng) | `python3` hệ thống **là 3.12** – dùng `python3 -m venv`, cài `requirements.txt` không lỗi (không cần lùi 3.11) |
+| 5.2 Node | `dnf module install nodejs:22` | NodeSource: `curl -fsSL https://deb.nodesource.com/setup_22.x \| bash - && apt-get install -y nodejs` |
+| 5.3 Cấu hình MariaDB | `/etc/my.cnf.d/hsgj.cnf` | `/etc/mysql/mariadb.conf.d/60-hsgj.cnf` |
+| 5.3 Bảo mật MariaDB | `mysql_secure_installation` | root đăng nhập bằng unix socket; thay bằng: `mariadb -u root -e "DELETE FROM mysql.global_priv WHERE User=''; DROP DATABASE IF EXISTS test; FLUSH PRIVILEGES;"` |
+| 5.3 Bảng múi giờ | `mysql_tzinfo_to_sql` | `mariadb-tzinfo-to-sql /usr/share/zoneinfo \| mariadb -u root mysql` |
+| 5.3 Redis | dịch vụ `redis`, `/etc/redis/redis.conf` | dịch vụ **`redis-server`**, cùng file cấu hình |
+| 5.7 Nhóm của nginx | `nginx` | **`www-data`**: `chown-socket = hsgj:www-data`, `SupplementaryGroups=www-data` |
+| 5.7 Tên dịch vụ trong `After=` | `redis.service` | `redis-server.service` |
+| 5.8 File nginx | `/etc/nginx/conf.d/hsgj.conf` | `/etc/nginx/sites-available/hsgj` + `ln -s` sang `sites-enabled/`; xoá `sites-enabled/default` nếu không dùng cổng 80 |
+| 5.8 Thư mục home | – | `useradd -m` trên 24.04 tạo home quyền **750** → `chmod 711 /srv/hsgj` để nginx (`www-data`) đọc được `/srv/hsgj/static` |
+| 5.9 Gói máy chấm | `gcc-c++ fpc libseccomp-devel` | `g++ fp-compiler python3 libseccomp-dev` |
+| 5.9 Người dùng `judge` | `-s /sbin/nologin` | `-s /usr/sbin/nologin` |
+
+## 6.2. Lỗi đã gặp và cách sửa (đã sửa vào 05)
+
+| # | Triệu chứng | Nguyên nhân | Sửa |
+|---|---|---|---|
+| 1 | `hsgj-site` không lên; log `chown(): Operation not permitted` | uWSGI chạy bằng `hsgj` không đổi được nhóm socket sang `www-data`/`nginx` | Thêm `SupplementaryGroups=www-data` (CentOS: `nginx`) vào `hsgj-site.service` |
+| 2 | Mọi trang **500**; log `EventPostingError: bad-command` | Event server của VNOJ không có lệnh `auth` mà `EVENT_DAEMON_KEY` kích hoạt | **Không đặt** `EVENT_DAEMON_KEY` |
+| 3 | Mọi trang **500**; log uWSGI `settings are not configured` … `no python application found` | `uwsgi.ini` thiếu biến môi trường | Thêm `env = DJANGO_SETTINGS_MODULE=dmoj.settings` và `need-app = true` |
+| 4 | Máy chấm không lên: bridge `Rejected old judge protocol (version 1)`, máy chấm `Authentication … failed` | Site VNOJ từ 09/2026 chỉ nhận giao thức máy chấm v2 | `judge.yml`: `judge_version: 2`, `problem_storage_globs: [{id: local, glob: /srv/hsgj/problems/*}]` |
+| 5 | Cron sao lưu không được cài (crontab rỗng) | `(crontab -l \| grep -v …; echo …) \| crontab -` dừng trước `echo` khi `set -e` và chưa có crontab | Dùng `echo "0 2 * * * /srv/hsgj/backup.sh" \| crontab -u hsgj -`, kiểm tra `crontab -u hsgj -l` |
+| 6 | Bản sao lưu CSDL quyền `664`, user `judge` (nhóm `hsgj`) đọc được | umask mặc định | `umask 077` trong `backup.sh`, `chmod 700 /srv/hsgj/backup` |
+
+Không cần sửa: Python 3.12 với `requirements.txt` (lo ngại ở [03](03-cai-dat.md#32-máy-chủ-ubuntu-2404) không xảy ra); `runbridged`; event server với `websocket/config.js` dạng ES module; `dmoj-autoconf` tìm đủ C++/Python/Pascal.
+
+## 6.3. Tài nguyên trên máy 4 nhân / 8 GB
+
+- 2 máy chấm, `processes = 3` trong `uwsgi.ini`, `innodb_buffer_pool_size = 2G`, swap 4 GB.
+- Sau khi cài và chấm thử: RAM dùng **1,4 GB / 7,8 GB**. Đủ cho lớp học; kỳ thi đông thì dùng máy 6 nhân/16 GB như 05.
+
+## 6.4. Nạp bài thử
+
+Trên Mac (repo HSG): `rsync -a dmoj-test/{cathinh,vote,dayden,tiepsuc,mhkm} root@<IP>:/srv/hsgj/problems/`, rồi `chown -R hsgj: /srv/hsgj/problems && chmod -R g+rX /srv/hsgj/problems` trên máy chủ.
+
+Script `10-nap-thu.py` (chạy bằng `sudo -iu hsgj /srv/hsgj/venv/bin/python 10-nap-thu.py`): tạo nhóm `HSG9`, dạng `thu`, 5 bài (1 s, 256 MB, có điểm từng test, công khai, mọi ngôn ngữ), rồi nộp các file trong thư mục lời giải bằng tài khoản `admin` (C++17 cho `.cpp`, Python 3 cho `.py`) và chờ kết quả:
+
+```
+CATHINH.cpp  AC  9/9    judge02      MHKM.cpp     AC  11/11  judge02
+CATHINH.py   AC  9/9    judge01      TIEPSUC.cpp  AC  12/12  judge01
+DAYDEN.cpp   AC  10/10  judge01      VOTE.cpp     AC  10/10  judge02
+                                     VOTE.py      AC  10/10  judge01
+```
+
+Bài thật nạp qua `/admin/` hoặc lệnh `import_hsg` (sẽ viết trong `hsg_extra`, xem [04](04-phat-trien-va-trien-khai.md#43-thêm-tính-năng)).
+
+## 6.5. Nhật ký trên máy thử
+
+Mọi lệnh đã chạy nằm trên máy chủ, thư mục `/root/hsgj-cai-dat/`: mỗi bước một file `NN-*.sh` (lệnh) và `NN-*.log` (kết quả), `README.txt` tóm tắt từng bước và lỗi; bí mật (mật khẩu CSDL, `SECRET_KEY`, mật khẩu `admin`) ở `/root/hsgj-secrets.env` (quyền 600) – không chép vào repo.
+
+## 6.6. Chưa thử
+
+- [ ] Nộp Pascal (`fpc` qua được self-test của `dmoj-autoconf`, chưa nộp bài thật).
+- [ ] Bài có checker testlib (`testlib.h` đã ở `/usr/local/include`).
+- [ ] Đăng nhập/đăng ký qua trình duyệt từ mạng học sinh; email quên mật khẩu (chưa cấu hình SMTP).
+- [ ] Kỳ thi, bảng xếp hạng, `batchadduser`.
+- [ ] Phần riêng CentOS: firewalld, SELinux.

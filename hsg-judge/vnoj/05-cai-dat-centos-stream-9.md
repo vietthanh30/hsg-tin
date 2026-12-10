@@ -4,6 +4,8 @@ Sổ tay cài đặt từng bước cho **một máy chủ chạy tất cả** (
 
 Đã đối chiếu với mã nguồn VNOJ (commit `3b45773`, 25/11/2026): CI của VNOJ dùng **Python 3.12** và **Node 20**; bridge chạy bằng `manage.py runbridged`; có sẵn lệnh `addjudge`, `create_problem`, `batchadduser`.
 
+**Đã cài thử thật trên Ubuntu 24.04 (10/12/2026)** – các bước chung (mã nguồn, cấu hình, dịch vụ, máy chấm) đã sửa theo lỗi gặp phải, xem [06](06-cai-dat-ubuntu-24.04.md). Phần riêng CentOS (dnf, firewalld, SELinux) chưa chạy thử.
+
 ## 5.0. Phân bổ tài nguyên
 
 | Thành phần | CPU | RAM | Ghi chú |
@@ -221,6 +223,8 @@ DEFAULT_USER_TIME_ZONE = 'Asia/Ho_Chi_Minh'
 
 STATIC_ROOT = '/srv/hsgj/static'
 MEDIA_ROOT = '/srv/hsgj/media'
+COMPRESS_OUTPUT_DIR = 'cache'
+STATICFILES_FINDERS += ('compressor.finders.CompressorFinder',)
 DMOJ_PROBLEM_DATA_ROOT = '/srv/hsgj/problems'
 
 CACHES = {'default': {
@@ -237,7 +241,8 @@ EVENT_DAEMON_USE = True
 EVENT_DAEMON_POST = 'ws://127.0.0.1:15101/'
 EVENT_DAEMON_GET = 'ws://<IP>:8088/event/'      # ws (không mã hoá) vì chạy HTTP
 EVENT_DAEMON_POLL = '/channels/'
-EVENT_DAEMON_KEY = '<chuỗi ngẫu nhiên thứ hai>'
+# KHÔNG đặt EVENT_DAEMON_KEY: event server của VNOJ không có lệnh "auth" → mọi trang lỗi 500
+# (EventPostingError: bad-command). Cổng 15101 chỉ nghe 127.0.0.1 nên không cần khoá.
 
 # Email (quên mật khẩu): SMTP của trường / Gmail app password – xem dmoj-setup/02
 ```
@@ -266,7 +271,7 @@ python manage.py compilejsi18n
 python manage.py migrate
 python manage.py loaddata navbar
 python manage.py loaddata language_small
-python manage.py createsuperuser
+python manage.py createsuperuser        # hoặc không hỏi: DJANGO_SUPERUSER_PASSWORD=... python manage.py createsuperuser --noinput --username admin --email admin@localhost
 python manage.py check --deploy    # cảnh báo về HTTPS/HSTS/cookie secure: bỏ qua khi chạy HTTP
 ```
 
@@ -280,6 +285,8 @@ chdir = /srv/hsgj/site
 pythonpath = /srv/hsgj/site
 virtualenv = /srv/hsgj/venv
 module = dmoj.wsgi
+env = DJANGO_SETTINGS_MODULE=dmoj.settings   ; thiếu dòng này → mọi trang lỗi 500 "settings are not configured"
+need-app = true                             ; nạp app lỗi thì dừng hẳn, không chạy "rỗng"
 socket = /run/hsgj/site.sock
 chmod-socket = 660
 chown-socket = hsgj:nginx
@@ -300,6 +307,7 @@ After=network.target mariadb.service redis.service
 [Service]
 User=hsgj
 Group=hsgj
+SupplementaryGroups=nginx      # để uWSGI chown socket sang nhóm nginx (thiếu → "chown(): Operation not permitted")
 RuntimeDirectory=hsgj
 ExecStart=/srv/hsgj/venv/bin/uwsgi --ini /srv/hsgj/uwsgi.ini
 Restart=always
@@ -310,7 +318,7 @@ WantedBy=multi-user.target
 # hsgj-bridge.service
 [Unit]
 Description=HSGJ bridge
-After=hsgj-site.service
+After=network.target mariadb.service
 [Service]
 User=hsgj
 WorkingDirectory=/srv/hsgj/site
@@ -438,8 +446,10 @@ sudo -u judge /srv/judge/venv/bin/pip install \
 sudo curl -fsSL -o /usr/local/include/testlib.h \
     https://raw.githubusercontent.com/MikeMirzayanov/testlib/master/testlib.h
 
-sudo -u judge /srv/judge/venv/bin/dmoj-autoconf > /tmp/runtime.yml   # xem lại: C++17/20, Python 3, Pascal
+cd /srv/judge && sudo -u judge /srv/judge/venv/bin/dmoj-autoconf > /tmp/runtime.yml   # xem lại: C++17/20, Python 3, Pascal
 ```
+
+Commit đã thử: `2375961747a4` (master 10/10/2026, `dmoj 4.1.0`). `dmoj-autoconf` nhận: `g++11/14/17/20`, `python3`, `fpc` **và `g++-themis`, `fpc-themis`** – máy chấm VNOI có sẵn kiểu biên dịch giống Themis, không cần fork.
 
 Đăng ký 3 máy chấm trên site, mỗi máy chấm một khoá:
 
@@ -456,10 +466,14 @@ Mỗi máy chấm một file `/srv/judge/judge01.yml` (quyền `600`, chủ `jud
 ```yaml
 id: judge01
 key: <khoá judge01>
+judge_version: 2
 problem_storage_globs:
-  - /srv/hsgj/problems/*
+  - id: local
+    glob: /srv/hsgj/problems/*
 # + nội dung runtime: … từ /tmp/runtime.yml
 ```
+
+> **Bắt buộc `judge_version: 2`** và kho bài dạng `{id, glob}`: site VNOJ từ 09/2026 (PR #706) từ chối máy chấm giao thức cũ – bridge ghi `Rejected old judge protocol (version 1)`, máy chấm ghi `Authentication ... failed`. `id: local` là tên kho mặc định của site khi dùng `DMOJ_PROBLEM_DATA_ROOT`; bảng `judge_judge` phải thấy `storages = ["local"]`.
 
 `/etc/systemd/system/hsgj-judge@.service`:
 
@@ -469,6 +483,7 @@ Description=HSGJ judge %i
 After=hsgj-bridge.service
 [Service]
 User=judge
+WorkingDirectory=/srv/judge
 ExecStart=/srv/judge/venv/bin/dmoj -c /srv/judge/%i.yml 127.0.0.1
 Restart=always
 [Install]
@@ -490,7 +505,7 @@ make dmoj
 rsync -a --chown=hsgj:hsgj dmoj-test/ <máy chủ>:/srv/hsgj/problems/
 ```
 
-- Tạo bài: chưa có `import_hsg` thì tạo trên `/admin/` (mã bài = tên thư mục trong `dmoj-test/`), hoặc dùng lệnh có sẵn `python manage.py create_problem <mã> "<tên>" "<đề>" <dạng> <nhóm>` trong một vòng lặp đọc `bai.csv`.
+- Tạo bài: chưa có `import_hsg` thì tạo trên `/admin/` (mã bài = tên thư mục trong `dmoj-test/`), hoặc dùng lệnh có sẵn `python manage.py create_problem <mã> "<tên>" "<đề>" <dạng> <nhóm>` trong một vòng lặp đọc `bai.csv`. `create_problem` cần **nhóm bài và dạng bài đã có** (tạo trước trong `/admin/` – `loaddata` không tạo) và để giới hạn/điểm mặc định; sửa lại trong `/admin/`. Script nạp thử dùng khi cài Ubuntu: `10-nap-thu.py` ở [06](06-cai-dat-ubuntu-24.04.md#64-nạp-bài-thử).
 - Sau khi rsync test: mở trang "Sửa dữ liệu test" của bài một lần hoặc chờ máy chấm tự quét (`problem_storage_globs`); nộp lời giải mẫu → AC.
 - Tài khoản học sinh hàng loạt: VNOJ có sẵn `python manage.py batchadduser lop9a.csv matkhau-lop9a.csv` (CSV gồm `username`, `fullname`) – dùng ngay, chưa cần viết tính năng riêng.
 
@@ -501,6 +516,7 @@ rsync -a --chown=hsgj:hsgj dmoj-test/ <máy chủ>:/srv/hsgj/problems/
 ```bash
 #!/bin/bash
 set -e
+umask 077                                   # bản sao lưu chứa CSDL: chỉ hsgj đọc được
 d=$(date +%F)
 mariadb-dump --single-transaction -u hsgj -p'<mật khẩu CSDL>' hsgj | gzip > /srv/hsgj/backup/db-$d.sql.gz
 tar -czf /srv/hsgj/backup/problems-$d.tar.gz -C /srv/hsgj problems media
@@ -508,14 +524,14 @@ find /srv/hsgj/backup -mtime +14 -delete
 # + đẩy ra ngoài máy (rclone tới Google Drive / object storage)
 ```
 
-`crontab -e` (hsgj): `0 2 * * * /srv/hsgj/backup.sh`. Mỗi tháng thử khôi phục lên máy staging một lần.
+`chmod 700 /srv/hsgj/backup`; `crontab -e` (hsgj): `0 2 * * * /srv/hsgj/backup.sh` – kiểm tra lại bằng `crontab -l`. Mỗi tháng thử khôi phục lên máy staging một lần.
 
 ## 5.12. Bảng kiểm tra
 
 - [ ] `getenforce` = Enforcing; `firewall-cmd --list-all` chỉ mở `ssh` và cổng `8088/tcp`.
 - [ ] `systemctl status 'hsgj-*'` – 4 dịch vụ site + 3 máy chấm đều `active (running)`.
 - [ ] `http://<IP>:8088` mở được từ mạng của học sinh, giao diện tiếng Việt, đăng nhập/đăng xuất không báo lỗi CSRF.
-- [ ] `/status/` có `judge01..03`; nộp C++, Python, Pascal đều chấm được; kết quả hiện trực tiếp (event server).
+- [ ] `/status/` có `judge01..03` (hoặc `SELECT name, online, storages FROM judge_judge` thấy `online = 1`, `["local"]`); nộp C++, Python, Pascal đều chấm được; kết quả hiện trực tiếp (event server).
 - [ ] Bài có checker testlib chấm được.
 - [ ] Bản sao lưu đêm đầu tiên có trong `/srv/hsgj/backup/` và ở ngoài máy.
 - [ ] `local_settings.py`, `judge*.yml` quyền `600`; không nằm trong git.

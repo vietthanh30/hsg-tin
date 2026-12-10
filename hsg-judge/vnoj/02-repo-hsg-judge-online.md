@@ -6,7 +6,7 @@
 |---|---|---|
 | **`hsg-judge-online`** (mới) | Mã nguồn site = VNOJ + phần tuỳ biến (`hsg_extra/`, `resources/hsg/`, `templates/hsg/`, `deploy/`) | Repo chính của hệ thống |
 | `HSG` (repo này) | Tài liệu, lời giải, test gốc, `dmoj-test/`, tài liệu thiết kế `hsg-judge/` | Không chứa mã nguồn site |
-| `VNOI-Admin/judge-server` | Máy chấm | Dùng nguyên bản. Chỉ khi cần trình biên dịch kiểu Themis mới tạo thêm repo `hsg-judge-online-judge` (fork) |
+| `VNOI-Admin/judge-server` | Máy chấm | Dùng nguyên bản – đã có sẵn `g++-themis`, `fpc-themis` (kiểm tra khi cài thử, [06](06-cai-dat-ubuntu-24.04.md)). Chỉ fork (repo `hsg-judge-online-judge`) khi phải sửa máy chấm |
 | `VNOI-Admin/vnoj-static`, `DMOJ/site-assets` | Submodule tài nguyên giao diện | Giữ nguyên URL; chỉ fork `vnoj-static` nếu phải sửa ảnh/logo trong đó |
 
 ## 2.2. Hai cách tạo repo

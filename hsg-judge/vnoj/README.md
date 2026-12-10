@@ -17,6 +17,7 @@ Hệ thống chấm bài trực tuyến cho HSG Tin 9, xây bằng cách **clone
 | [03-cai-dat.md](03-cai-dat.md) | Cài đặt từ repo `hsg-judge-online` trên máy dev (Docker), Ubuntu 24.04 và Rocky / CentOS Stream 9; những chỗ khác DMOJ gốc |
 | [04-phat-trien-va-trien-khai.md](04-phat-trien-va-trien-khai.md) | Quy trình sửa giao diện, thêm tính năng, kiểm thử, CI, đưa lên máy chủ, nạp dữ liệu bài |
 | [05-cai-dat-centos-stream-9.md](05-cai-dat-centos-stream-9.md) | Sổ tay cài từng bước trên một máy CentOS Stream 9 (6 nhân, 16 GB, 320 GB): site, CSDL, 3 máy chấm, HTTP qua `IP:8088` (HTTPS khi có tên miền), SELinux, sao lưu |
+| [06-cai-dat-ubuntu-24.04.md](06-cai-dat-ubuntu-24.04.md) | **Đã cài thử thật** trên Ubuntu 24.04 (10/12/2026): khác biệt so với 05, 6 lỗi gặp phải và cách sửa, kết quả 7/7 AC |
 
 Phần dùng chung lấy từ [dmoj-setup](../dmoj-setup/README.md): phần cứng ([01](../dmoj-setup/01-kien-truc-va-phan-cung.md)), máy chấm ([03](../dmoj-setup/03-may-cham.md)), đề bài và test ([05](../dmoj-setup/05-de-bai-va-test.md)), kỳ thi ([06](../dmoj-setup/06-ky-thi.md)), vận hành và bảo mật ([07](../dmoj-setup/07-van-hanh-bao-mat.md)).
 
@@ -38,5 +39,5 @@ Phần dùng chung lấy từ [dmoj-setup](../dmoj-setup/README.md): phần cứ
 |---|---|---|
 | 1 | Repo `hsg-judge-online` công khai hay riêng tư? | **Đã chốt: riêng tư** ([vietthanh30/hsg-judge-online](https://github.com/vietthanh30/hsg-judge-online), tạo 06/12/2026 từ VNOJ commit `3b45773`). Khi mở site cho học sinh dùng thì phải cung cấp mã nguồn bản đang chạy theo AGPL-3.0 (xem [01](01-thiet-ke-he-thong.md#17-giấy-phép-agpl-30)); bí mật (mật khẩu, key) không bao giờ nằm trong repo |
 | 2 | Tạo bằng nút Fork của GitHub hay repo mới rồi đẩy mã nguồn lên? | **Repo mới + remote `upstream`** (đổi được tên, mô tả, issue riêng; vẫn đồng bộ được với VNOJ). Xem [02](02-repo-hsg-judge-online.md#22-hai-cách-tạo-repo) |
-| 3 | Có fork máy chấm không? | **Chưa** – dùng `VNOI-Admin/judge-server` nguyên bản; chỉ fork khi làm trình biên dịch kiểu Themis |
+| 3 | Có fork máy chấm không? | **Không** – dùng `VNOI-Admin/judge-server` nguyên bản; đã có sẵn `g++-themis`, `fpc-themis` |
 | 4 | Hệ điều hành máy chủ | Ubuntu 24.04 LTS (Rocky 9 / CentOS Stream 9 nếu bắt buộc) |

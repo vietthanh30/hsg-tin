@@ -18,6 +18,8 @@ Nếu `vnoj-docker` không hợp phiên bản: dùng máy ảo Ubuntu 24.04 (Mul
 
 ## 3.2. Máy chủ Ubuntu 24.04
 
+Đã cài thử thật ngày 10/12/2026 – từng lệnh, lỗi gặp phải và cách sửa: [06-cai-dat-ubuntu-24.04.md](06-cai-dat-ubuntu-24.04.md). Bảng dưới là tổng quan.
+
 Làm theo [dmoj-setup/02 – mục 2.1](../dmoj-setup/02-cai-dat-site.md#21-ubuntu-2404) với các thay đổi:
 
 | Bước | DMOJ gốc | VNOJ / hsg-judge-online |
@@ -25,11 +27,11 @@ Làm theo [dmoj-setup/02 – mục 2.1](../dmoj-setup/02-cai-dat-site.md#21-ubun
 | Thư mục | `/srv/dmoj` | `/srv/hsgj` (site: `/srv/hsgj/site`, test: `/srv/hsgj/problems`) |
 | Lấy mã nguồn | `git clone --recursive https://github.com/DMOJ/online-judge.git site` | `git clone --recursive https://github.com/<tài khoản>/hsg-judge-online.git site && cd site && git checkout <thẻ phát hành>` |
 | Submodule | `site-assets` | `resources/libs` (DMOJ/site-assets) **và** `resources/vnoj` (VNOI-Admin/vnoj-static): `git submodule update --init --recursive` |
-| Python | theo DMOJ | Django 4.2 hỗ trợ Python 3.8–3.12. Ubuntu 24.04 có 3.12; nếu `pip install -r requirements.txt` lỗi với vài gói cũ (`Pygments<2.12`, `mistune<2`, `lupa`), dùng Python **3.11** (gói `python3.11` từ PPA deadsnakes, hoặc `uv python install 3.11`) |
+| Python | theo DMOJ | Python **3.12** có sẵn của Ubuntu 24.04 – đã thử, `pip install -r requirements.txt` không lỗi (CI của VNOJ cũng dùng 3.12) |
 | Node.js | NodeSource | Bản LTS hiện hành (22.x), **không** dùng Node 12 như wiki cũ |
 | `local_settings.py` | mẫu DMOJ | Lấy `deploy/local_settings.example.py` trong repo, điền bí mật. Bắt buộc `DMOJ_PROBLEM_DATA_ROOT = '/srv/hsgj/problems'`; `CACHES` dùng Redis; tuỳ chọn `SITE_FULL_URL`, `DISCORD_WEBHOOK` |
 | Tìm kiếm toàn văn | – | VNOJ khuyên cân nhắc tắt (issue #4 của VNOJ) nếu gây chậm hoặc lỗi với MariaDB |
-| Bridge | `manage.py runbridged` | Kiểm tra trong repo: VNOJ có `dmoj_bridge_async.py`; dùng đúng lệnh mà bản đang cài hướng dẫn |
+| Bridge | `manage.py runbridged` | Giữ nguyên `manage.py runbridged` (đã thử) |
 | Dữ liệu mẫu | `loaddata navbar`, `language_small` | Như DMOJ. Nếu chạy `loaddata demo`: nút "home" trong admin trỏ `localhost:8081` – sửa ở `/admin/` → Sites |
 | Cấu hình nginx, uWSGI, supervisor | tự viết | Dùng file trong `deploy/` của repo (đã đổi đường dẫn `/srv/hsgj`) |
 
@@ -62,6 +64,7 @@ pip install git+https://github.com/VNOI-Admin/judge-server.git@<commit đã th�
 dmoj-autoconf > /srv/judge/runtime.yml
 ```
 
+- **`judge.yml` phải có `judge_version: 2`** và kho bài dạng `{id: local, glob: …}` – site VNOJ hiện hành từ chối máy chấm giao thức cũ ([06 – lỗi 4](06-cai-dat-ubuntu-24.04.md#62-lỗi-đã-gặp-và-cách-sửa-đã-sửa-vào-05)).
 - **`testlib.h`**: VNOJ yêu cầu chép `testlib.h` vào thư mục include của g++ trên máy chấm (ví dụ `/usr/include/testlib.h`) để biên dịch checker testlib.
 - Docker: README của `VNOI-Admin/judge-server` vẫn dùng tên ảnh DMOJ (`dmoj/judge-tier1`); nếu cần đúng bản VNOI, tự dựng ảnh từ thư mục `.docker/` của repo đó.
 - Ghi lại commit judge-server đang dùng vào sổ vận hành; site và máy chấm cập nhật **cùng nhau**.
