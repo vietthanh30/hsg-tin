@@ -17,7 +17,7 @@ Hệ thống chấm bài trực tuyến cho HSG Tin 9, xây bằng cách **clone
 | [03-cai-dat.md](03-cai-dat.md) | Cài đặt từ repo `hsg-judge-online` trên máy dev (Docker), Ubuntu 24.04 và Rocky / CentOS Stream 9; những chỗ khác DMOJ gốc |
 | [04-phat-trien-va-trien-khai.md](04-phat-trien-va-trien-khai.md) | Quy trình sửa giao diện, thêm tính năng, kiểm thử, CI, đưa lên máy chủ, nạp dữ liệu bài |
 | [05-cai-dat-centos-stream-9.md](05-cai-dat-centos-stream-9.md) | Sổ tay cài từng bước trên một máy CentOS Stream 9 (6 nhân, 16 GB, 320 GB): site, CSDL, 3 máy chấm, HTTP qua `IP:8088` (HTTPS khi có tên miền), SELinux, sao lưu |
-| [06-cai-dat-ubuntu-24.04.md](06-cai-dat-ubuntu-24.04.md) | **Đã cài thử thật** trên Ubuntu 24.04 (10/12/2026): khác biệt so với 05, 6 lỗi gặp phải và cách sửa, kết quả 7/7 AC |
+| [06-cai-dat-ubuntu-24.04.md](06-cai-dat-ubuntu-24.04.md) | **Đã cài thử thật** trên Ubuntu 24.04 (10/12/2026): khác biệt so với 05, 6 lỗi gặp phải và cách sửa, nạp 94 bài, 117/118 AC |
 
 Phần dùng chung lấy từ [dmoj-setup](../dmoj-setup/README.md): phần cứng ([01](../dmoj-setup/01-kien-truc-va-phan-cung.md)), máy chấm ([03](../dmoj-setup/03-may-cham.md)), đề bài và test ([05](../dmoj-setup/05-de-bai-va-test.md)), kỳ thi ([06](../dmoj-setup/06-ky-thi.md)), vận hành và bảo mật ([07](../dmoj-setup/07-van-hanh-bao-mat.md)).
 

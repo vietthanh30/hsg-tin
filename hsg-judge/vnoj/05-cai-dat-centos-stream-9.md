@@ -223,6 +223,7 @@ DEFAULT_USER_TIME_ZONE = 'Asia/Ho_Chi_Minh'
 
 STATIC_ROOT = '/srv/hsgj/static'
 MEDIA_ROOT = '/srv/hsgj/media'
+MEDIA_URL = '/media/'          # VNOJ không đặt; thiếu thì link ảnh/tệp tải lên sai
 COMPRESS_OUTPUT_DIR = 'cache'
 STATICFILES_FINDERS += ('compressor.finders.CompressorFinder',)
 DMOJ_PROBLEM_DATA_ROOT = '/srv/hsgj/problems'
@@ -505,7 +506,7 @@ make dmoj
 rsync -a --chown=hsgj:hsgj dmoj-test/ <máy chủ>:/srv/hsgj/problems/
 ```
 
-- Tạo bài: chưa có `import_hsg` thì tạo trên `/admin/` (mã bài = tên thư mục trong `dmoj-test/`), hoặc dùng lệnh có sẵn `python manage.py create_problem <mã> "<tên>" "<đề>" <dạng> <nhóm>` trong một vòng lặp đọc `bai.csv`. `create_problem` cần **nhóm bài và dạng bài đã có** (tạo trước trong `/admin/` – `loaddata` không tạo) và để giới hạn/điểm mặc định; sửa lại trong `/admin/`. Script nạp thử dùng khi cài Ubuntu: `10-nap-thu.py` ở [06](06-cai-dat-ubuntu-24.04.md#64-nạp-bài-thử).
+- Tạo bài: chưa có `import_hsg` thì tạo trên `/admin/` (mã bài = tên thư mục trong `dmoj-test/`), hoặc dùng lệnh có sẵn `python manage.py create_problem <mã> "<tên>" "<đề>" <dạng> <nhóm>` trong một vòng lặp đọc `bai.csv`. `create_problem` cần **nhóm bài và dạng bài đã có** (tạo trước trong `/admin/` – `loaddata` không tạo) và để giới hạn/điểm mặc định; sửa lại trong `/admin/`. Nạp cả 94 bài một lần bằng [`nap-bai/`](nap-bai/) – xem [06](06-cai-dat-ubuntu-24.04.md#64-nạp-bài).
 - Sau khi rsync test: mở trang "Sửa dữ liệu test" của bài một lần hoặc chờ máy chấm tự quét (`problem_storage_globs`); nộp lời giải mẫu → AC.
 - Tài khoản học sinh hàng loạt: VNOJ có sẵn `python manage.py batchadduser lop9a.csv matkhau-lop9a.csv` (CSV gồm `username`, `fullname`) – dùng ngay, chưa cần viết tính năng riêng.
 
