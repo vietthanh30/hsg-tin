@@ -62,6 +62,6 @@ sudo -iu hsgj bash -c 'cd /tmp && /srv/hsgj/venv/bin/python tao_giao_vien.py gv_
 - Tạo/cập nhật **nhóm quyền "Giáo viên"** (53 quyền, liệt kê trong `QUYEN`): tạo bài, sửa mọi bài (kể cả 94 bài đã nạp) và bộ test, ẩn/hiện bài, lời giải; tạo và sửa mọi kỳ thi, xem kỳ thi ẩn; xem mọi bài nộp kèm mã nguồn, chấm lại. Sửa danh sách `QUYEN` rồi chạy lại là cập nhật cho mọi giáo viên.
 - Tài khoản được vào `/admin/` (is_staff) nhưng **không** phải superuser: không xem/sửa được người dùng, máy chấm, ngôn ngữ, cấu hình site.
 - `--nhom`: giáo viên là thành viên và **quản trị** nhóm học sinh đó (xem thành viên, xếp hạng nhóm, tạo kỳ thi/bài riêng cho nhóm từ trang nhóm).
-- Mật khẩu 10 ký tự in ra màn hình khi tạo; chạy lại không đổi mật khẩu (thêm `--doi-mat-khau` để cấp mật khẩu mới).
+- Mật khẩu 10 ký tự in ra màn hình khi tạo; chạy lại không đổi mật khẩu (thêm `--doi-mat-khau` để cấp mật khẩu mới). Muốn tự chọn mật khẩu: `--mat-khau '<mật khẩu>'` (áp dụng cả khi tài khoản đã có).
 
 Đã kiểm tra trên máy thử (10/12/2026) bằng `gv_linhtl`: vào được trang tạo bài `/problems/create`, sửa bài và bộ test `/problem/<mã>/edit`, `/test_data`, tạo kỳ thi `/contests/new`, `/admin/` (thêm bài, thêm kỳ thi), mọi bài nộp và mã nguồn; bị chặn (403) ở `/admin/auth/user/`, `/admin/judge/judge/`. Tài khoản học sinh bị chặn ở các trang trên.

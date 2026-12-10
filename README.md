@@ -8,6 +8,7 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 | **2. Thuật toán tham khảo** | Toàn văn *Cẩm nang thuật toán* (14 chương, 65 bài luyện) + bản PDF đầy đủ, **hai bản**: C++ (chép nguyên văn, code mẫu C++/Pascal) và Python (code viết lại, đã chạy thử): kỹ thuật nhập/xuất, số lớn, công thức toán, mảng đếm, đoạn con, bảng con, số học, tổ hợp, sắp xếp – TKNP, QHĐ, quay lui – chia để trị, stack/queue/deque, loang, CTDL nâng cao | [phan-2-thuat-toan](phan-2-thuat-toan/README.md) |
 | **3. Phân dạng đề thi** | 90 bài: bộ đề Hà Nội 2015–2025 và 26 bài mới (HSG 2026, chuyên Tin KHTN/ĐHSP 2025–2026, Tin học trẻ 2024) chia thành 7 dạng theo Tập 2, hướng giải + subtask từng bài, **code C++/Python lấy từ *Tuyển tập đề thi Tin 9*** (79 bài) cùng bộ test cho cả 90 bài | [phan-3-phan-dang-de](phan-3-phan-dang-de/README.md) |
 | **4. Đề thi thử** | **20 đề theo *Tuyển tập đề thi Tin 9*** (HSG lớp 9 Hà Nội 2016–2026, tuyển sinh 10 chuyên Tin KHTN/ĐHSP, Tin học trẻ): mỗi đề một file gồm đề từng bài và lời giải ẩn (hướng giải, code C++/Python, bộ test); thêm đề kiểm tra số 2 (CDIV, GIFT, GAME) | [phan-4-de-thi](phan-4-de-thi/README.md) |
+| **5. Tin nâng cao** | Lớp 6: 6 bài xâu kí tự (STR001–STR006) – đề bổ sung khuôn dạng, giới hạn, ví dụ; lời giải C++/Python, 10 test/bài; đã nạp lên HSG Judge (nhóm bài *Tin nâng cao lớp 6*) | [phan-5-tnc/lop-6](phan-5-tnc/lop-6/README.md) |
 | **Hệ thống chấm** | Thiết kế, kế hoạch triển khai online judge tiếng Việt: DMOJ gốc (`dmoj-setup/`) hoặc clone VNOJ vào repo `hsg-judge-online` (`vnoj/`); Ubuntu / Rocky / CentOS Stream | [hsg-judge](hsg-judge/README.md) |
 
 ## Cấu trúc thư mục
@@ -36,6 +37,8 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 │   ├── de-kiem-tra-02.md      đề dạng chữ + hướng giải ẩn
 │   ├── de-goc/                PDF đề gốc
 │   └── loi-giai/<MA_BAI>/     <MA_BAI>.cpp, <MA_BAI>.py + tests/
+├── phan-5-tnc/lop-6/        Tin nâng cao lớp 6: README (đề), Python_bai_tap_string.txt (đề gốc),
+│                              loi-giai/STR00k/ (.cpp, .py, tests/), sinh_test.py
 ├── dmoj-test/<ma_bai>/        test theo định dạng DMOJ (init.yml + zip), sinh bằng make dmoj
 ├── hsg-judge/                 hệ thống chấm bài: dmoj-setup/ (DMOJ gốc), vnoj/ (clone VNOJ → repo hsg-judge-online)
 └── scripts/

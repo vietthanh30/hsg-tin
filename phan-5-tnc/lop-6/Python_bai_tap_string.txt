@@ -1,0 +1,19 @@
+Bài 1. STR001
+Nhập vào xâu kí tự. In ra kí tự cuối cùng của xâu.
+
+Bài 2. STR002
+Nhập vào chữ cái. In ra 10 lần liên tiếp chữ cái đó.
+
+Bài 3. STR003
+Nhập vào xâu ký tự gồm các chữ cái thường không dấu. In ra chữ cái thứ 5 và thứ 9 dưới dạng in hoa trên cùng 1 dòng, các chữ cái này cách nhau bởi 1 dấu cách.
+
+Bài 4. STR004
+Nhập vào xâu kí tự. Viết chương trình đếm và cho biết trong xâu có bao nhiêu ký tự số
+
+
+Bài 5. STR005
+Nhập vào xâu kí tự. Hãy in ra xâu đảo ngược của xâu vừa nhập.
+
+
+Bài 6. STR006
+Nhập vào xâu kí tự. Viết chương trình kiểm tra xem xâu có phải đối xứng không. In ra 1 nếu là xâu đối xứng, in ra 0 nếu không phải xâu đối xứng.

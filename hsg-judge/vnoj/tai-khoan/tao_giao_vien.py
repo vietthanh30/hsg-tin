@@ -6,6 +6,7 @@
 # - Tạo/cập nhật nhóm quyền "Giáo viên" (danh sách QUYEN bên dưới) – chạy lại để cập nhật quyền cho mọi giáo viên.
 # - Tạo tài khoản (is_staff để vào /admin/), gán nhóm quyền, mật khẩu ngẫu nhiên in ra màn hình.
 #   Tài khoản đã có: chỉ cập nhật quyền/nhóm, không đổi mật khẩu (thêm --doi-mat-khau để đặt mật khẩu mới).
+#   --mat-khau 'Xyz@123': đặt đúng mật khẩu này thay cho mật khẩu ngẫu nhiên (cả với tài khoản đã có).
 # - --nhom: giáo viên là thành viên và quản trị của tổ chức (nhóm học sinh) đó.
 # Giáo viên KHÔNG có quyền quản trị hệ thống (superuser): không sửa người dùng khác, máy chấm, ngôn ngữ, cấu hình.
 import argparse
@@ -56,6 +57,7 @@ def main():
     ap.add_argument('ho_ten')
     ap.add_argument('--nhom', action='append', default=[])
     ap.add_argument('--doi-mat-khau', action='store_true')
+    ap.add_argument('--mat-khau', default='')
     a = ap.parse_args()
     if not re.fullmatch(r'[A-Za-z0-9_]{1,30}', a.ten_dang_nhap):
         sys.exit('Tên đăng nhập chỉ được chữ không dấu, số, _ và tối đa 30 ký tự')
@@ -68,7 +70,9 @@ def main():
 
     u = User.objects.filter(username=a.ten_dang_nhap).first()
     mk = None
-    if u is None or a.doi_mat_khau:
+    if a.mat_khau:
+        mk = a.mat_khau
+    elif u is None or a.doi_mat_khau:
         mk = ''.join(secrets.choice('abcdefghkmnpqrstuvwxyz23456789') for _ in range(10))
     if u is None:
         u = User(username=a.ten_dang_nhap)
