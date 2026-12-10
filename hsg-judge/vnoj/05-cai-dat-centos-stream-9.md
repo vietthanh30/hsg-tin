@@ -227,6 +227,7 @@ MEDIA_URL = '/media/'          # VNOJ không đặt; thiếu thì link ảnh/t�
 COMPRESS_OUTPUT_DIR = 'cache'
 STATICFILES_FINDERS += ('compressor.finders.CompressorFinder',)
 DMOJ_PROBLEM_DATA_ROOT = '/srv/hsgj/problems'
+DMOJ_PROBLEM_MAX_PROBLEM_POINTS = 100   # mỗi bài 100 điểm (VNOJ mặc định tối đa 2)
 
 CACHES = {'default': {
     'BACKEND': 'django_redis.cache.RedisCache',

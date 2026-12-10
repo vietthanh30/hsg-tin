@@ -65,7 +65,7 @@ sudo -iu hsgj /srv/hsgj/venv/bin/python /tmp/hsgj-nap94/nap_bai.py /tmp/hsgj-nap
 ```
 
 - `tao_goi.py` đọc `phan-3-phan-dang-de/danh-sach-bai.md` (tên, kỳ thi, dạng, độ khó) và `phan-4-de-thi/de-kiem-tra-02.md`, chép ảnh đề và lời giải mẫu (kể cả DCC, TIMXAU lấy từ Phần 1).
-- `nap_bai.py` tạo/cập nhật: **5 nhóm** (HSG lớp 9 TP Hà Nội 53 · Tuyển sinh 10 chuyên Tin 21 · Tin học trẻ bảng B 14 · HSG 9 Cầu Giấy 3 · Đề kiểm tra 3), **7 dạng** theo Phần 3; mỗi bài 1 s / 256 MB (Python 3 s), điểm ★ 1 · ★★ 1,5 · ★★★ 2, có điểm từng test, công khai. Đề = ảnh gốc (`/media/de/<MA>.png`) + ghi chú *đọc stdin, ghi stdout*; 3 bài đề kiểm tra số 2 dùng đề chữ. Sau đó nộp mọi lời giải mẫu bằng `admin` và in kết quả.
+- `nap_bai.py` tạo/cập nhật: **5 nhóm** (HSG lớp 9 TP Hà Nội 53 · Tuyển sinh 10 chuyên Tin 21 · Tin học trẻ bảng B 14 · HSG 9 Cầu Giấy 3 · Đề kiểm tra 3), **7 dạng** theo Phần 3; mỗi bài 1 s / 256 MB (Python 3 s), **100 điểm mỗi bài** (cần `DMOJ_PROBLEM_MAX_PROBLEM_POINTS = 100` trong `local_settings.py` – VNOJ mặc định tối đa 2), có điểm từng test (đúng k/n test được k/n × 100), công khai. Đề = ảnh gốc (`/media/de/<MA>.png`) + ghi chú *đọc stdin, ghi stdout*; 3 bài đề kiểm tra số 2 dùng đề chữ. Sau đó nộp mọi lời giải mẫu bằng `admin` và in kết quả.
 - Cần `MEDIA_URL = '/media/'` trong `local_settings.py` (đã thêm vào 05).
 
 Kết quả: **118 lời giải (94 C++, 24 Python) – 117 AC**, chấm xong trong ~3 phút với 2 máy chấm.

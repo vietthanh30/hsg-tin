@@ -29,7 +29,7 @@ for b in bai:
     body = f"![Đề {b['ma']}](/media/de/{b['ma']}.png)" if b['anh'] else b['de_md']
     p, moi = Problem.objects.update_or_create(code=code, defaults=dict(
         name=b['ten'], description=head + body + GHI_CHU, group=g[b['nhom']],
-        time_limit=1.0, memory_limit=262144, points=b['diem'], partial=True, is_public=True))
+        time_limit=1.0, memory_limit=262144, points=100, partial=True, is_public=True))   # cần DMOJ_PROBLEM_MAX_PROBLEM_POINTS = 100
     p.types.set([ty[b['dang']]]); p.allowed_languages.set(langs)
     if code in GIOI_HAN: Problem.objects.filter(id=p.id).update(time_limit=GIOI_HAN[code])
     for l in py3:

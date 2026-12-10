@@ -11,7 +11,7 @@ def nhom(kt):
     if kt.startswith('THT'): return 'THTB'
     if kt.startswith('CG'): return 'CG'
     return 'DKT'
-SAO = {'★': 1.0, '★★': 1.5, '★★★': 2.0}
+SAO = {'★': 1.0, '★★': 1.5, '★★★': 2.0}   # chỉ để hiện số sao trong đề; điểm bài trên site = 100
 bai = []
 t = open('phan-3-phan-dang-de/danh-sach-bai.md', encoding='utf-8').read()
 for l in t.split('\n'):
