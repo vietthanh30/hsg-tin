@@ -20,6 +20,8 @@ Theo các mức đã bàn (mức càng thấp càng ít xung đột khi đồng 
 | 1 | Màu, phông, logo, giao diện tối | `resources/hsg/hsg-theme.scss`: chỉ khai báo biến màu và ghi đè lớp CSS; nạp sau cùng (một dòng `@import`/`<link>` trong template gốc). Chạy lại `./make_style.sh` + `collectstatic` |
 | 2 | Bố cục trang (trang chủ, trang bài) | Sửa template; đoạn mới để trong `templates/hsg/`, template gốc chỉ thêm `{% include "hsg/..." %}` |
 
+**Đã làm (v2026.12.0, 10/12/2026):** thanh *Đang làm kỳ thi* bám dưới menu (tên kỳ thi, thời gian còn lại, nút Về kỳ thi / Bài đã nộp / Bảng xếp hạng) thay ô nổi `#contest-info` của VNOJ, và nút *← Quay lại kỳ thi* trên trang đề và trang kết quả bài nộp – `templates/hsg/thanh-ky-thi.html`, `templates/hsg/nut-ve-ky-thi.html`; template gốc chỉ thêm 1 dòng include (đánh dấu `{# HSG #}`).
+
 Kiểm tra mỗi thay đổi giao diện: sáng/tối, điện thoại (360 px), chữ tiếng Việt có dấu, trang đề có công thức, bảng xếp hạng kỳ thi.
 
 ## 4.3. Thêm tính năng

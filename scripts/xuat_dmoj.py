@@ -32,6 +32,25 @@ def src_of(bai):
     return None
 
 
+def doc_subtask(f, ten_test):
+    """subtask.txt: mỗi dòng "điểm | test | điều kiện", test viết "01-11 14" -> danh sách nhóm test."""
+    nhom = []
+    for dong in open(f, encoding="utf-8"):
+        dong = dong.split("#", 1)[0].strip()
+        if not dong:
+            continue
+        diem, tests = [x.strip() for x in dong.split("|")[:2]]
+        ds = []
+        for phan in tests.split():
+            a, _, b = phan.partition("-")
+            ds += [f"{i:02d}" for i in range(int(a), int(b or a) + 1)]
+        nhom.append((int(diem), ds))
+    tat_ca = [x for _, ds in nhom for x in ds]
+    if sorted(tat_ca) != sorted(ten_test) or len(set(tat_ca)) != len(tat_ca):
+        raise SystemExit(f"{f}: mỗi test phải thuộc đúng một subtask (có {sorted(ten_test)}, khai báo {tat_ca})")
+    return nhom
+
+
 def xuat(bai):
     src = src_of(bai)
     if src is None:
@@ -58,9 +77,15 @@ def xuat(bai):
             f"archive: {ma}.zip",
             "checker: checker.py" if os.path.exists(os.path.join(src, bai, "checker.py")) else "checker: standard",
             "test_cases:"]
-    for inp in tests:
-        t = os.path.basename(inp)[:-4]
-        dong.append(f"  - {{in: {t}.inp, out: {t}.out, points: 1}}")
+    f_st = os.path.join(src, bai, "subtask.txt")
+    if os.path.exists(f_st):
+        # Chấm theo subtask: đúng hết các test trong nhóm mới được điểm nhóm (thể thức IOI)
+        for diem, ds in doc_subtask(f_st, [os.path.basename(i)[:-4] for i in tests]):
+            dong += [f"  - points: {diem}", "    batched:"] + [f"      - {{in: {x}.inp, out: {x}.out}}" for x in ds]
+    else:
+        for inp in tests:
+            t = os.path.basename(inp)[:-4]
+            dong.append(f"  - {{in: {t}.inp, out: {t}.out, points: 1}}")
     # Bài có nhiều đáp án đúng: checker Python (dmoj gọi check(process_output, judge_output, judge_input, ...))
     if os.path.exists(os.path.join(src, bai, "checker.py")):
         shutil.copy(os.path.join(src, bai, "checker.py"), os.path.join(dich, "checker.py"))

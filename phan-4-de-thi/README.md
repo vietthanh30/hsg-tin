@@ -31,6 +31,7 @@ Các đề thi trọn vẹn để luyện **đúng thể thức phòng thi**: l�
 
 | Đề | Thời gian | Bài | Dạng (đối chiếu [Phần 3](../phan-3-phan-dang-de/README.md)) |
 |---|---|---|---|
+| [Đề kiểm tra số 1](de-kiem-tra-01.md) ([PDF gốc](de-goc/de-kiem-tra-01.pdf)) – HSG 9 TP Đà Nẵng 2022–2023 | 150 phút | UTS · DKT · NTDX · TONGHV (5đ mỗi bài) | số học – ước nhỏ nhất · mảng đếm ký tự · sinh số đối xứng + kiểm tra nguyên tố · công thức tổ hợp |
 | [Đề kiểm tra số 2](de-kiem-tra-02.md) ([PDF gốc](de-goc/de-kiem-tra-02.pdf)) | 150 phút | CDIV (6đ) · GIFT (6đ) · GAME (8đ) | số học – đếm theo ước · QHĐ dãy con tăng · QHĐ "ếch nhảy" |
 
 ## Cách luyện một đề
@@ -40,5 +41,5 @@ Các đề thi trọn vẹn để luyện **đúng thể thức phòng thi**: l�
 3. Hết giờ, tự chấm bằng các test trong thư mục `tests/` của bài (file `.inp` là input, `.out` là đáp án).
 4. Đọc hướng giải và lời giải mẫu, ghi lại lỗi đã mắc.
 
-Lời giải và bộ test của các bài trong 20 đề nằm ở [Phần 3](../phan-3-phan-dang-de/loi-giai/) (riêng EGGS ở [`loi-giai/EGGS/`](loi-giai/EGGS/)); của đề kiểm tra số 2 ở [`loi-giai/`](loi-giai/). `make test BAI=CDIV` chấm lời giải mẫu.
+Lời giải và bộ test của các bài trong 20 đề nằm ở [Phần 3](../phan-3-phan-dang-de/loi-giai/) (riêng EGGS ở [`loi-giai/EGGS/`](loi-giai/EGGS/)); của đề kiểm tra số 1 và số 2 ở [`loi-giai/`](loi-giai/) (TONGHV dùng chung với [Phần 2](../phan-2-thuat-toan/loi-giai/TONGHV/); test đề số 1 sinh bằng [`sinh_test_dkt01.py`](loi-giai/sinh_test_dkt01.py)). `make test BAI=CDIV` chấm lời giải mẫu.
 Test gồm ví dụ trong đề, trường hợp biên, test ngẫu nhiên nhỏ (đáp án tính bằng vét cạn độc lập và đối chiếu với lời giải mẫu) và test lớn đúng giới hạn của đề (đáp án từ lời giải mẫu).

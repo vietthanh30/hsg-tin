@@ -37,6 +37,7 @@ Làm theo **05** từ đầu đến cuối, chỉ thay những chỗ dưới đ�
 | 3 | Mọi trang **500**; log uWSGI `settings are not configured` … `no python application found` | `uwsgi.ini` thiếu biến môi trường | Thêm `env = DJANGO_SETTINGS_MODULE=dmoj.settings` và `need-app = true` |
 | 4 | Máy chấm không lên: bridge `Rejected old judge protocol (version 1)`, máy chấm `Authentication … failed` | Site VNOJ từ 09/2026 chỉ nhận giao thức máy chấm v2 | `judge.yml`: `judge_version: 2`, `problem_storage_globs: [{id: local, glob: /srv/hsgj/problems/*}]` |
 | 5 | Cron sao lưu không được cài (crontab rỗng) | `(crontab -l \| grep -v …; echo …) \| crontab -` dừng trước `echo` khi `set -e` và chưa có crontab | Dùng `echo "0 2 * * * /srv/hsgj/backup.sh" \| crontab -u hsgj -`, kiểm tra `crontab -u hsgj -l` |
+| 7 | `git fetch` trên máy chủ báo `Bad owner or permissions on /srv/hsgj/.ssh/config` | File tạo với quyền `664`; sau khi thêm user `judge` vào nhóm `hsgj`, ssh coi file nhóm ghi được là không an toàn | `chmod 600 ~/.ssh/config` (đã thêm vào 05 – mục 5.4) |
 | 6 | Bản sao lưu CSDL quyền `664`, user `judge` (nhóm `hsgj`) đọc được | umask mặc định | `umask 077` trong `backup.sh`, `chmod 700 /srv/hsgj/backup` |
 
 Không cần sửa: Python 3.12 với `requirements.txt` (lo ngại ở [03](03-cai-dat.md#32-máy-chủ-ubuntu-2404) không xảy ra); `runbridged`; event server với `websocket/config.js` dạng ES module; `dmoj-autoconf` tìm đủ C++/Python/Pascal.

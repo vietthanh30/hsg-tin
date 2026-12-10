@@ -1,0 +1,4 @@
+# Subtask khi chấm trên hệ thống (đề gốc không chia subtask – đặt theo hướng giải)
+# điểm | test (01-11 = từ 01 đến 11) | điều kiện
+40 | 01-09 14 | N ≤ 1000
+60 | 10-13 | N ≤ 10⁵ (không ràng buộc thêm)

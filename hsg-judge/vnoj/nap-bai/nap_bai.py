@@ -29,6 +29,9 @@ for b in bai:
     sao = ' · Độ khó: ' + '★' * {1.0: 1, 1.5: 2, 2.0: 3}[b['diem']] if b['diem'] else ''
     head = f"**{b['ky_thi']}** · Dạng: {DANG[b['dang']][3:]}{sao}\n\n"
     body = f"![Đề {b['ma']}](/media/de/{b['ma']}.png)" if b['anh'] else b['de_md']
+    if b.get('subtask'):
+        body += '\n\n**Chấm theo subtask** (đúng hết các test của subtask mới được điểm subtask đó):\n' + \
+            '\n'.join(f'- Subtask {i}: {d} điểm – {dk}' for i, (d, dk) in enumerate(b['subtask'], 1))
     p, moi = Problem.objects.update_or_create(code=code, defaults=dict(
         name=b['ten'], description=head + body + GHI_CHU, group=g[b['nhom']],
         time_limit=1.0, memory_limit=262144, points=100, partial=True, is_public=True,
@@ -45,9 +48,12 @@ print('Bài trên site:', Problem.objects.count())
 admin = User.objects.get(username='admin'); prof = Profile.objects.get(user=admin)
 cpp, py = Language.objects.get(key='CPP17'), Language.objects.get(key='PY3')
 subs = []
-CHI = sys.argv[2] if len(sys.argv) > 2 else ''     # 'p2': chỉ nộp lời giải các bài Phần 2
+CHI = sys.argv[2] if len(sys.argv) > 2 else ''     # 'p2': chỉ nộp lời giải Phần 2; 'khong-nop': không nộp;
+CHI_MA = set(CHI.split(',')) if CHI not in ('', 'p2', 'khong-nop') else set()   # 'UTS,DKT': chỉ nộp các bài này
+if CHI == 'khong-nop':
+    sys.exit(0)
 for b in bai:
-    if CHI == 'p2' and b.get('phan') != 2:
+    if (CHI == 'p2' and b.get('phan') != 2) or (CHI_MA and b['ma'] not in CHI_MA):
         continue
     for ext, lang in (('cpp', cpp), ('py', py)):
         f = f"{D}/loigiai/{b['ma']}/{b['ma']}.{ext}"

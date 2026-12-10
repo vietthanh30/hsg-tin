@@ -16,6 +16,11 @@ dmoj-test/
 └── <ma_bai>/          mã bài viết thường (DMOJ chỉ nhận chữ thường và số)
     ├── init.yml       danh sách test, điểm, checker
     ├── checker.py     (BBAG, LIQLIS, NKPALIN, QBSTR) checker Python khi có nhiều đáp án đúng
+```
+
+**Chấm theo subtask:** bài có `loi-giai/<MA>/subtask.txt` (hiện có CDIV, GIFT, GAME) thì `init.yml` chia test thành nhóm (`batched`) – đúng hết các test trong nhóm mới được điểm nhóm. Mỗi dòng `subtask.txt`: `điểm | test | điều kiện`, ví dụ `40 | 01-11 14 | N ≤ 5000`. Bài không có file này: mỗi test 1 điểm.
+
+```
     └── <ma_bai>.zip   01.inp, 01.out, 02.inp, 02.out, ...
 ```
 

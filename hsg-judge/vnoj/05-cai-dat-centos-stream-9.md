@@ -169,6 +169,7 @@ Host github.com
     IdentityFile ~/.ssh/hsgj_deploy
     IdentitiesOnly yes
 EOF
+chmod 600 ~/.ssh/config     # bắt buộc: sau khi thêm user judge vào nhóm hsgj, file nhóm ghi được bị ssh từ chối
 cat ~/.ssh/hsgj_deploy.pub
 ```
 

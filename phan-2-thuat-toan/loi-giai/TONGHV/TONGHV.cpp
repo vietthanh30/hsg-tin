@@ -15,6 +15,8 @@ int main() {
     long long total = 0;
 
     do {
+        if (s[0] == '0')    // sửa: hoán vị có chữ số 0 đứng đầu không còn n chữ số, không tính
+            continue;
         long long val = 0;
         for (char c : s) {
             val = val * 10 + (c - '0');
