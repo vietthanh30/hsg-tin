@@ -30,7 +30,7 @@ Viết trong app `hsg_extra/` (mức 3). Danh sách đề xuất, theo thứ t�
 |---|---|---|
 | 1 | **Nạp bài từ repo HSG** (`import_hsg`) | Lệnh `manage.py import_hsg <thư mục dmoj-test> --csv bai.csv`: tạo/cập nhật Problem, nhóm, dạng, điểm, giới hạn, đề; `--contests` tạo 20 kỳ thi Phần 4 |
 | 2 | **Danh sách bài theo 7 dạng** (lộ trình luyện) | Model `DanhSachBai` (tên, mô tả, thứ tự), `MucDanhSach` (bài, thứ tự); trang `/lo-trinh/`; hiện % bài đã AC của người xem |
-| 3 | **Tạo tài khoản hàng loạt** | Lệnh `manage.py tao_tai_khoan lop9a.csv --to-chuc <mã>` → tạo User/Profile, gán tổ chức, xuất file mật khẩu |
+| 3 | **Tạo tài khoản hàng loạt** | **Đã có bản script** [`tai-khoan/tao_tai_khoan.py`](tai-khoan/README.md): danh sách họ tên → tên đăng nhập, mật khẩu, gán lớp (đã chạy thử). Chuyển thành lệnh `manage.py tao_tai_khoan` |
 | 4 | **Bài tập về nhà có hạn nộp** | Model `BaiTapVeNha` (tổ chức, danh sách bài, hạn); trang giáo viên xem ai đã/chưa AC |
 | 5 | Bài của ngày | Lệnh cron chọn bài, khối hiển thị trên trang chủ |
 | 6 | Trình biên dịch kiểu Themis | **Có sẵn** trong máy chấm VNOI (`g++-themis`, `fpc-themis` – `dmoj-autoconf` tự nhận, [06](06-cai-dat-ubuntu-24.04.md)); chỉ cần thêm ngôn ngữ tương ứng trong `/admin/` → Languages và thử với một bài |
