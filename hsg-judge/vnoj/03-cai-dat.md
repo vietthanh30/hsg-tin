@@ -48,6 +48,8 @@ Gói thành script `deploy/scripts/cai-dat.sh` (chạy lại được nhiều l�
 
 ## 3.3. Máy chủ Rocky Linux 9 / AlmaLinux 9 / CentOS Stream 9
 
+Sổ tay đầy đủ từng lệnh: [05-cai-dat-centos-stream-9.md](05-cai-dat-centos-stream-9.md).
+
 Như 3.2, cộng các khác biệt hệ điều hành ở [dmoj-setup/02 – mục 2.2](../dmoj-setup/02-cai-dat-site.md#22-khác-biệt-trên-centos-stream-9--rocky-9--alma-9): `dnf` + EPEL/CRB, `python3.11-devel`, `mariadb-connector-c-devel`, firewalld, **SELinux** (`httpd_can_network_connect`, nhãn thư mục tĩnh và socket). Dùng `deploy/systemd/*.service` thay supervisor nếu không muốn cài supervisor từ EPEL.
 
 ## 3.4. Máy chấm
