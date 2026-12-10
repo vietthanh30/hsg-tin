@@ -1,4 +1,4 @@
-# make test            -> chấm tất cả lời giải
+# make test            -> chấm tất cả lời giải (Phần 2, 3, 4)
 # make test BAI=TEN    -> chấm một bài
 # make docs            -> kiểm tra code mẫu C++ (biên dịch) và Python (cú pháp) trong tài liệu .md
 # make dmoj            -> xuất test sang định dạng DMOJ (thư mục dmoj-test/)

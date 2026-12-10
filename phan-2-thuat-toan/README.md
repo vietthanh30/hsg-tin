@@ -26,6 +26,18 @@ Dùng chung cho cả hai bản:
 | XIII. Loang | [C++](cpp/13-loang.md) | [Python](python/13-loang.md) |
 | XIV. CTDL nâng cao | [C++](cpp/14-ctdl-nang-cao.md) | [Python](python/14-ctdl-nang-cao.md) |
 
+**Chấm bài:** [`loi-giai/`](loi-giai/) có 64 bài (mọi bài có đề, trừ RUTTIEN5 – chưa có đề, EVENPAIR – đã có ở Phần 3), mỗi bài một thư mục:
+
+| File | Nội dung |
+|---|---|
+| `de.md` | đề tách từ chương C++ |
+| `<MA>.cpp` | code trong sách (bỏ `freopen`; lỗi chép đã sửa, đánh dấu `// sửa:`); bài sách chỉ có đoạn hàm/Python hoặc code sai thì tự viết; code sách chỉ đủ subtask giữ ở `<MA>_sub1.cpp` (FINDDIGIT, RUTTIEN3) |
+| `<MA>.py` | code Python của bản [python/](python/README.md) |
+| `tests/` | 10 test: ví dụ trong đề + test sinh ngẫu nhiên theo giới hạn đề ([`sinh_test.py`](loi-giai/sinh_test.py), seed cố định) |
+| `checker.py` | BBAG, LIQLIS, NKPALIN, QBSTR – nhiều đáp án đúng, checker kiểm tra tính hợp lệ |
+
+Output test sinh bằng `<MA>.cpp`, đối chiếu với `<MA>.py` trên mọi test (khớp 100 %). `make test` chấm cả Phần 2; `make dmoj` xuất sang `dmoj-test/`.
+
 **Cách học mỗi chương:** đọc đề → tự làm sub 1 → đọc phần giải và code mẫu → làm các bài trong bộ đề → so với lời giải ở [Phần 3](../phan-3-phan-dang-de/README.md).
 
 **Luyện đề thi thử:** khi đã học xong các chương, làm đề trọn vẹn 150 phút ở [Phần 4](../phan-4-de-thi/README.md) (ví dụ Đề kiểm tra số 2: CDIV – Chương VII số học, GIFT và GAME – Chương X quy hoạch động).

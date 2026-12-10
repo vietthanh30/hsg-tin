@@ -1,0 +1,9 @@
+4
+Nguyen Van A
+6 7
+Tran Thi B
+5 8
+Lam Tam C
+5 9
+Trieu D
+6 7

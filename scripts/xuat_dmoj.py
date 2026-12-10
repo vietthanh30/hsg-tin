@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Xuất test của Phần 3 và Phần 4 sang định dạng dữ liệu bài của DMOJ (thư mục dmoj-test/).
+"""Xuất test của Phần 2, Phần 3 và Phần 4 sang định dạng dữ liệu bài của DMOJ (thư mục dmoj-test/).
 
     python3 scripts/xuat_dmoj.py              -> tất cả bài
     python3 scripts/xuat_dmoj.py VOTE DNA     -> một số bài
@@ -19,7 +19,8 @@ trang "Sửa dữ liệu test" của bài). Giới hạn thời gian / bộ nh�
 import os, sys, glob, shutil, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRCS = [os.path.join(ROOT, "phan-3-phan-dang-de", "loi-giai"), os.path.join(ROOT, "phan-4-de-thi", "loi-giai")]
+SRCS = [os.path.join(ROOT, "phan-3-phan-dang-de", "loi-giai"), os.path.join(ROOT, "phan-4-de-thi", "loi-giai"),
+        os.path.join(ROOT, "phan-2-thuat-toan", "loi-giai")]   # Phần 3 trước: bài trùng mã (EVENPAIR) lấy test Phần 3
 OUT = os.path.join(ROOT, "dmoj-test")
 NGAY = (2026, 1, 1, 0, 0, 0)   # ngày cố định trong zip: chạy lại không làm đổi file nếu test không đổi
 
@@ -55,11 +56,14 @@ def xuat(bai):
     # init.yml: mỗi test 1 điểm (chấm từng phần kiểu Themis), so sánh theo từ
     dong = [f"# {bai} – sinh bởi scripts/xuat_dmoj.py từ {os.path.relpath(os.path.join(src, bai, 'tests'), ROOT)}/",
             f"archive: {ma}.zip",
-            "checker: standard",
+            "checker: checker.py" if os.path.exists(os.path.join(src, bai, "checker.py")) else "checker: standard",
             "test_cases:"]
     for inp in tests:
         t = os.path.basename(inp)[:-4]
         dong.append(f"  - {{in: {t}.inp, out: {t}.out, points: 1}}")
+    # Bài có nhiều đáp án đúng: checker Python (dmoj gọi check(process_output, judge_output, judge_input, ...))
+    if os.path.exists(os.path.join(src, bai, "checker.py")):
+        shutil.copy(os.path.join(src, bai, "checker.py"), os.path.join(dich, "checker.py"))
     with open(os.path.join(dich, "init.yml"), "w") as f:
         f.write("\n".join(dong) + "\n")
     print(f"{ma}: {len(tests)} test")
@@ -68,7 +72,7 @@ def xuat(bai):
 
 def main(names):
     if not names:
-        names = sorted(d for S in SRCS for d in os.listdir(S) if os.path.isdir(os.path.join(S, d, "tests")))
+        names = sorted({d for S in SRCS for d in os.listdir(S) if os.path.isdir(os.path.join(S, d, "tests"))})
         for d in os.listdir(OUT) if os.path.isdir(OUT) else []:
             if os.path.isdir(os.path.join(OUT, d)):
                 shutil.rmtree(os.path.join(OUT, d))

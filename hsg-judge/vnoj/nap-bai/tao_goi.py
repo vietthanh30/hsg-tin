@@ -1,4 +1,4 @@
-# Sinh gói nạp 94 bài: bai.json + de/*.png + loigiai/<MA>/*
+# Sinh gói nạp bài: 94 bài Phần 3–4 + 64 bài Phần 2 (Cẩm nang thuật toán): bai.json + de/*.png + loigiai/<MA>/*
 # Chạy ở gốc repo HSG: python3 hsg-judge/vnoj/nap-bai/tao_goi.py <thư mục ra>
 import re, json, os, shutil, sys
 OUT = sys.argv[1]
@@ -44,10 +44,35 @@ for b in bai:
         f, nhan = P1[ma]; s = open(f, encoding='utf-8').read()
         code = re.search(r'```cpp\n(.*?)```', s[s.index(nhan):], re.S).group(1)
         open(f'{OUT}/loigiai/{ma}/{ma}.cpp', 'w').write(code)
+# Phần 2 – Cẩm nang thuật toán: đề trong loi-giai/<MA>/de.md (ảnh ở phan-2-thuat-toan/hinh/)
+DANG_P2 = {'01': 'co-ban', '02': 'so-hoc', '03': 'so-hoc', '04': 'dem-cong-don', '05': 'dem-cong-don',
+           '06': 'dem-cong-don', '07': 'so-hoc', '08': 'so-hoc', '09': 'tham-lam', '10': 'qhd', '11': 'vet-can',
+           '12': 'ctdl', '13': 'bang-loang', '14': 'ctdl'}
+P2 = 'phan-2-thuat-toan/loi-giai'
+co = {b['ma'] for b in bai}
+for ma in sorted(os.listdir(P2)):
+    f = f'{P2}/{ma}/de.md'
+    if ma in co or not os.path.exists(f) or not os.path.isdir(f'{P2}/{ma}/tests'):
+        continue
+    md = open(f, encoding='utf-8').read()
+    ten = md.split('\n', 1)[0].split(' – ', 1)[1].strip()
+    chuong = re.search(r'\]\(\.\./\.\./cpp/(\d\d)-', md).group(1)
+    nguon = re.search(r'^\*(.*)\*$', md, re.M).group(1)
+    than = md.split('\n', 3)[3].strip()
+    for anh in re.findall(r'\(\.\./\.\./hinh/([^)]+)\)', than):
+        shutil.copy(f'phan-2-thuat-toan/hinh/{anh}', f'{OUT}/de/p2-{anh}')
+    than = re.sub(r'\(\.\./\.\./hinh/([^)]+)\)', r'(/media/de/p2-\1)', than)
+    bai.append(dict(ma=ma, ten=ten, ky_thi=re.sub(r' \(\[.*?\]\(.*?\), ', ' (', nguon), nhom='CNTT',
+                    dang=DANG_P2[chuong], diem=0, anh=False, de_md=than, phan=2))
+    os.makedirs(f'{OUT}/loigiai/{ma}')
+    for ext in ('cpp', 'py'):
+        if os.path.exists(f'{P2}/{ma}/{ma}.{ext}'):
+            shutil.copy(f'{P2}/{ma}/{ma}.{ext}', f'{OUT}/loigiai/{ma}/')
+    assert os.path.exists(f'dmoj-test/{ma.lower()}/init.yml'), ma
 json.dump(bai, open(f'{OUT}/bai.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 n_cpp = sum(1 for b in bai if os.path.exists(f"{OUT}/loigiai/{b['ma']}/{b['ma']}.cpp"))
 n_py = sum(1 for b in bai if os.path.exists(f"{OUT}/loigiai/{b['ma']}/{b['ma']}.py"))
 import collections
-print(len(bai), 'bài; ảnh', len(os.listdir(f'{OUT}/de')), '; cpp', n_cpp, '; py', n_py)
+print(len(bai), 'bài (Phần 2:', sum(b.get('phan') == 2 for b in bai), '); ảnh', len(os.listdir(f'{OUT}/de')), '; cpp', n_cpp, '; py', n_py)
 print(collections.Counter(b['nhom'] for b in bai), collections.Counter(b['dang'] for b in bai))
 print([b['ma'] for b in bai if not os.listdir(f"{OUT}/loigiai/{b['ma']}")])

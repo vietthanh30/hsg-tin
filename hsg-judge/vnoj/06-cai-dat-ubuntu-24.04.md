@@ -76,6 +76,8 @@ Kết quả: **118 lời giải (94 C++, 24 Python) – 117 AC**, chấm xong tr
 | GROBOT (C++) | TLE test 10 | Code sách tự nó 2,66 s → **4 s** → AC |
 | MUASACH1 (Python) | TLE test 8, 9 | Lời giải Python ~20 s/test – chậm do thuật toán/ngôn ngữ, giữ nguyên; bản C++ AC |
 
+**Phần 2 – Cẩm nang thuật toán (nạp ngày 10/12/2026):** 64 bài thêm vào gói (`tao_goi.py` đọc `phan-2-thuat-toan/loi-giai/<MA>/de.md`, ảnh đề `p2-*.png`), nhóm "Cẩm nang thuật toán (Phần 2)", thêm 2 dạng *8. Vét cạn – quay lui*, *9. Cấu trúc dữ liệu*. Bốn bài BBAG, LIQLIS, NKPALIN, QBSTR có nhiều đáp án đúng – `init.yml` khai báo `checker: checker.py` (checker Python chạy trên máy chấm VNOI). Nộp riêng lời giải Phần 2: `nap_bai.py <gói> p2` → **128/128 AC** (64 C++ + 64 Python), ~2 phút. Site có **158 bài**.
+
 Đề gốc không ghi giới hạn thời gian nên đặt 1 s; hai mức riêng ở trên nằm trong `GIOI_HAN` của `nap_bai.py`. Nên xem lại giới hạn từng bài khi gõ lại đề thành chữ.
 
 ## 6.5. Nhật ký trên máy thử

@@ -21,6 +21,7 @@ Bộ tài liệu ôn thi HSG Tin học THCS (hướng tới kỳ thi HSG lớp 9
 │   ├── cpp/                   14 chương Cẩm nang thuật toán, code C++/Pascal (nguyên văn)
 │   ├── python/                14 chương tương ứng, code Python
 │   ├── hinh/                  hình minh họa dùng chung
+│   ├── loi-giai/<MA_BAI>/     64 bài: de.md, <MA_BAI>.cpp, <MA_BAI>.py, tests/ (sinh bằng sinh_test.py), checker.py (4 bài)
 │   └── thuat_toan_NQV.pdf     bản gốc
 ├── phan-3-phan-dang-de/
 │   ├── README.md              thống kê dạng, bản đồ vị trí bài theo năm, chiến lược

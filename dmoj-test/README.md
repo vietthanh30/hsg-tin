@@ -1,8 +1,8 @@
 # Bộ test theo định dạng DMOJ
 
-Dữ liệu chấm của 94 bài (90 bài Phần 3 + EGGS, CDIV, GIFT, GAME của Phần 4) theo định dạng của máy chấm [DMOJ](https://docs.dmoj.ca/#/problem_format/problem_format), dùng cho hệ thống [hsg-judge](../hsg-judge/dmoj-setup/README.md).
+Dữ liệu chấm của 158 bài (90 bài Phần 3 + EGGS, CDIV, GIFT, GAME của Phần 4 + 64 bài Phần 2) theo định dạng của máy chấm [DMOJ](https://docs.dmoj.ca/#/problem_format/problem_format), dùng cho hệ thống [hsg-judge](../hsg-judge/dmoj-setup/README.md).
 
-Thư mục này **sinh tự động** từ test gốc trong `phan-3-phan-dang-de/loi-giai/<MA_BAI>/tests/` và `phan-4-de-thi/loi-giai/<MA_BAI>/tests/` (test gốc giữ nguyên). Không sửa tay ở đây: sửa test gốc rồi chạy lại
+Thư mục này **sinh tự động** từ test gốc trong `phan-3-phan-dang-de/loi-giai/<MA_BAI>/tests/`, `phan-4-de-thi/loi-giai/<MA_BAI>/tests/` và `phan-2-thuat-toan/loi-giai/<MA_BAI>/tests/` (test gốc giữ nguyên). Không sửa tay ở đây: sửa test gốc rồi chạy lại
 
 ```bash
 make dmoj                          # tất cả bài
@@ -15,6 +15,7 @@ python3 scripts/xuat_dmoj.py VOTE  # một bài
 dmoj-test/
 └── <ma_bai>/          mã bài viết thường (DMOJ chỉ nhận chữ thường và số)
     ├── init.yml       danh sách test, điểm, checker
+    ├── checker.py     (BBAG, LIQLIS, NKPALIN, QBSTR) checker Python khi có nhiều đáp án đúng
     └── <ma_bai>.zip   01.inp, 01.out, 02.inp, 02.out, ...
 ```
 

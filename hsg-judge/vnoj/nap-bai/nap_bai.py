@@ -12,10 +12,11 @@ from judge.models import (Problem, ProblemGroup, ProblemType, Language, Language
 D = sys.argv[1] if len(sys.argv) > 1 else '/tmp/hsgj-nap94'
 bai = json.load(open(f'{D}/bai.json', encoding='utf-8'))
 NHOM = {'HSG9HN': 'HSG lớp 9 TP Hà Nội', 'TS10': 'Tuyển sinh 10 chuyên Tin', 'THTB': 'Tin học trẻ bảng B',
-        'CG': 'HSG 9 quận Cầu Giấy', 'DKT': 'Đề kiểm tra'}
+        'CG': 'HSG 9 quận Cầu Giấy', 'DKT': 'Đề kiểm tra', 'CNTT': 'Cẩm nang thuật toán (Phần 2)'}
 DANG = {'co-ban': '1. Cơ bản – mô phỏng', 'so-hoc': '2. Số học – chữ số', 'xau': '3. Xâu',
         'dem-cong-don': '4. Đếm – cộng dồn', 'tham-lam': '5. Sắp xếp – tham lam – nhị phân',
-        'qhd': '6. Quy hoạch động', 'bang-loang': '7. Bảng – loang – tập đoạn'}
+        'qhd': '6. Quy hoạch động', 'bang-loang': '7. Bảng – loang – tập đoạn',
+        'vet-can': '8. Vét cạn – quay lui', 'ctdl': '9. Cấu trúc dữ liệu'}
 g = {k: ProblemGroup.objects.update_or_create(name=k, defaults={'full_name': v})[0] for k, v in NHOM.items()}
 ty = {k: ProblemType.objects.update_or_create(name=k, defaults={'full_name': v})[0] for k, v in DANG.items()}
 langs = list(Language.objects.all())
@@ -25,11 +26,14 @@ GIOI_HAN = {'itable1': 2.0, 'grobot': 4.0}
 GHI_CHU = '\n\n> Trên hệ thống: **đọc từ bàn phím (stdin), ghi ra màn hình (stdout)** – không mở file `.INP/.OUT`.'
 for b in bai:
     code = b['ma'].lower()
-    head = f"**{b['ky_thi']}** · Dạng: {DANG[b['dang']][3:]} · Độ khó: {'★' * {1.0: 1, 1.5: 2, 2.0: 3}[b['diem']]}\n\n"
+    sao = ' · Độ khó: ' + '★' * {1.0: 1, 1.5: 2, 2.0: 3}[b['diem']] if b['diem'] else ''
+    head = f"**{b['ky_thi']}** · Dạng: {DANG[b['dang']][3:]}{sao}\n\n"
     body = f"![Đề {b['ma']}](/media/de/{b['ma']}.png)" if b['anh'] else b['de_md']
     p, moi = Problem.objects.update_or_create(code=code, defaults=dict(
         name=b['ten'], description=head + body + GHI_CHU, group=g[b['nhom']],
-        time_limit=1.0, memory_limit=262144, points=100, partial=True, is_public=True))   # cần DMOJ_PROBLEM_MAX_PROBLEM_POINTS = 100
+        time_limit=1.0, memory_limit=262144, points=100, partial=True, is_public=True,
+        is_manually_managed=True))   # test chép thẳng vào thư mục bài (không qua trang "Sửa dữ liệu test");
+    # thiếu cờ này trang bài báo "Bài tập này chưa có dữ liệu test" và không cho nộp   # cần DMOJ_PROBLEM_MAX_PROBLEM_POINTS = 100
     p.types.set([ty[b['dang']]]); p.allowed_languages.set(langs)
     if code in GIOI_HAN: Problem.objects.filter(id=p.id).update(time_limit=GIOI_HAN[code])
     for l in py3:
@@ -41,7 +45,10 @@ print('Bài trên site:', Problem.objects.count())
 admin = User.objects.get(username='admin'); prof = Profile.objects.get(user=admin)
 cpp, py = Language.objects.get(key='CPP17'), Language.objects.get(key='PY3')
 subs = []
+CHI = sys.argv[2] if len(sys.argv) > 2 else ''     # 'p2': chỉ nộp lời giải các bài Phần 2
 for b in bai:
+    if CHI == 'p2' and b.get('phan') != 2:
+        continue
     for ext, lang in (('cpp', cpp), ('py', py)):
         f = f"{D}/loigiai/{b['ma']}/{b['ma']}.{ext}"
         if not os.path.exists(f): continue
