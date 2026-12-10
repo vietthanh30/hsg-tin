@@ -22,7 +22,7 @@ Theo các mức đã bàn (mức càng thấp càng ít xung đột khi đồng 
 
 **Đã làm (v2026.12.0, 10/12/2026):** thanh *Đang làm kỳ thi* bám dưới menu (tên kỳ thi, thời gian còn lại, nút Về kỳ thi / Bài đã nộp / Bảng xếp hạng) thay ô nổi `#contest-info` của VNOJ, và nút *← Quay lại kỳ thi* trên trang đề và trang kết quả bài nộp – `templates/hsg/thanh-ky-thi.html`, `templates/hsg/nut-ve-ky-thi.html`; template gốc chỉ thêm 1 dòng include (đánh dấu `{# HSG #}`).
 
-**v2026.12.1 (10/12/2026):** trang kỳ thi của VNOJ để bảng bài dưới phần thể lệ, nên hai nút trên trỏ tới `/contest/<mã>#danh-sach-bai` và một đoạn script trong `thanh-ky-thi.html` cuộn thẳng tới bảng bài (chừa chỗ cho menu và thanh kỳ thi).
+**v2026.12.1 (10/12/2026):** trang kỳ thi của VNOJ để bảng bài dưới phần thể lệ, nên hai nút trên trỏ tới `/contest/<mã>#danh-sach-bai` và một đoạn script trong `thanh-ky-thi.html` cuộn thẳng tới bảng bài (chừa chỗ cho menu và thanh kỳ thi). **v2026.12.2 (10/12/2026):** bỏ cách cuộn đó, tách thành 2 nút: *Về kỳ thi* (`/contest/<mã>`) và *Danh sách bài* (`/problems/`, toàn bộ bài như menu).
 
 Kiểm tra mỗi thay đổi giao diện: sáng/tối, điện thoại (360 px), chữ tiếng Việt có dấu, trang đề có công thức, bảng xếp hạng kỳ thi.
 
