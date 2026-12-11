@@ -39,7 +39,7 @@ Kết quả mẫu:
 ## Quy tắc
 
 - **Tên đăng nhập** = `<lớp>_<tên><chữ cái đầu của họ và đệm>`, không dấu, chữ thường: Nguyễn Văn An → `9a_annv`, Đỗ Minh → `9a_minhd`. Trùng thì thêm số: `9a_annv2`. Bỏ `--lop` thì không có tiền tố lớp và không gán lớp.
-- **Mật khẩu**: 8 ký tự ngẫu nhiên, bỏ các ký tự dễ nhầm (`i l o 0 1`). Học sinh tự đổi trong trang cá nhân sau khi đăng nhập.
+- **Mật khẩu**: 8 ký tự ngẫu nhiên, bỏ các ký tự dễ nhầm (`i l o 0 1`). Học sinh tự đổi trong trang cá nhân sau khi đăng nhập. Muốn cả lớp dùng chung một mật khẩu ban đầu: thêm `--mat-khau '<mật khẩu>'` (chỉ áp dụng cho tài khoản mới tạo).
 - **Lớp**: `--lop 9A` tạo tổ chức "Lớp 9A" (đường dẫn `/organization/lop-9a`, không cho tự xin vào) nếu chưa có. Giáo viên xem danh sách lớp, xếp hạng trong lớp ở trang tổ chức; tạo kỳ thi riêng cho lớp bằng cách giới hạn kỳ thi theo tổ chức.
 - **Nhóm tên tuỳ ý**: `--nhom "HSG Tin Phúc Thịnh"` gán vào tổ chức có đúng tên đó (đường dẫn `/organization/hsg-tin-phuc-thinh`), không thêm tiền tố vào tên đăng nhập – hợp khi tên đăng nhập đã tự đặt. Chạy lại với danh sách cũ + `--nhom` để đưa học sinh đã có vào nhóm (không đổi mật khẩu).
 - **Chạy lại được**: thêm học sinh mới vào cuối danh sách rồi chạy lại – người đã có ghi `(đã có – không đổi)`, chỉ người mới được tạo và có mật khẩu. Hai bạn trùng họ tên: họ tên xuất hiện bao nhiêu lần thì có bấy nhiêu tài khoản.

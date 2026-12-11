@@ -12,6 +12,7 @@
 # Tên đăng nhập: <lớp>_<tên><chữ cái đầu họ và đệm>, không dấu, ví dụ Nguyễn Văn An → 9a_annv;
 # trùng thì thêm số: 9a_annv2.
 # Kết quả: file CSV stt,ho_ten,ten_dang_nhap,mat_khau (quyền 600) để phát cho học sinh.
+# --mat-khau '<mật khẩu>': mọi tài khoản MỚI dùng chung mật khẩu này thay cho mật khẩu ngẫu nhiên.
 # Chạy lại với cùng danh sách (hoặc danh sách có thêm học sinh): người đã có được bỏ qua, không đổi mật khẩu.
 # Hai bạn trùng họ tên trong một lớp: họ tên xuất hiện k lần trong danh sách thì có k tài khoản (annv, annv2).
 import argparse
@@ -89,6 +90,7 @@ def main():
     ap.add_argument('--lop', default='')
     ap.add_argument('--nhom', default='')
     ap.add_argument('--ra', default='')
+    ap.add_argument('--mat-khau', default='')
     a = ap.parse_args()
 
     lop = a.lop.strip()
@@ -140,7 +142,7 @@ def main():
             w.writerow([stt, ho_ten, u.username, '(đã có – không đổi)'])
             bo_qua += 1
             continue
-        mk = ''.join(secrets.choice(KY_TU) for _ in range(8))
+        mk = a.mat_khau or ''.join(secrets.choice(KY_TU) for _ in range(8))
         with transaction.atomic():
             u = User(username=u_dat or ten_dang_nhap(ho_ten, tien_to), first_name=ho_ten, is_active=True)
             u.set_password(mk)

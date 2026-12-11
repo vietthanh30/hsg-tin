@@ -24,6 +24,8 @@ Theo các mức đã bàn (mức càng thấp càng ít xung đột khi đồng 
 
 **v2026.12.1 (10/12/2026):** trang kỳ thi của VNOJ để bảng bài dưới phần thể lệ, nên hai nút trên trỏ tới `/contest/<mã>#danh-sach-bai` và một đoạn script trong `thanh-ky-thi.html` cuộn thẳng tới bảng bài (chừa chỗ cho menu và thanh kỳ thi). **v2026.12.2 (10/12/2026):** bỏ cách cuộn đó, tách thành 2 nút: *Về kỳ thi* (`/contest/<mã>`) và *Danh sách bài* (`/problems/`, toàn bộ bài như menu).
 
+**v2026.12.3 (11/12/2026):** bảng xếp hạng `/users/` mặc định xếp theo **Điểm** (`performance_points`) thay cho rating (`default_sort` trong `judge/views/user.py`). Lý do: chưa có kỳ thi nào tính rating nên mọi người hoà rating, bảng xếp theo tài khoản mới tạo trước – điểm thấp vẫn đứng trên. Điểm = điểm cao nhất mỗi bài, xếp giảm dần, nhân 0,98514^i, cộng 0,05 × số bài AC.
+
 Kiểm tra mỗi thay đổi giao diện: sáng/tối, điện thoại (360 px), chữ tiếng Việt có dấu, trang đề có công thức, bảng xếp hạng kỳ thi.
 
 ## 4.3. Thêm tính năng
