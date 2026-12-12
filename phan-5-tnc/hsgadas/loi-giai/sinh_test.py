@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+# Sinh test cho 5 bài HSG ADAS (NGUYENTO, PHANBIET, DAYTANG, DAYCON, DOANCON): đáp án tính bằng
+# vét cạn độc lập trong file này rồi đối chiếu với <MA>.cpp và <MA>.py.
+#   python3 phan-5-tnc/hsgadas/loi-giai/sinh_test.py
+import os
+import random
+import subprocess
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+INC = os.path.join(ROOT, '..', '..', '..', 'scripts', 'include')
+BUILD = os.path.join(ROOT, '..', '..', '..', '.build', 'hsgadas')
+R = random.Random('hsg-adas')
+
+
+def ghep(*dong):
+    return '\n'.join(' '.join(map(str, d)) if isinstance(d, list) else str(d) for d in dong) + '\n'
+
+
+# ---------- Đáp án vét cạn ----------
+def la_nt(x):
+    return x >= 2 and all(x % i for i in range(2, int(x ** 0.5) + 1))
+
+
+def da_nguyento(a):
+    return str(sum(la_nt(x) for x in a))
+
+
+def da_phanbiet(a):
+    kq = [x for i, x in enumerate(a) if x not in a[:i]]
+    return f"{len(kq)}\n{' '.join(map(str, kq))}"
+
+
+def da_daytang(c):
+    n = len(c)
+    best = (0, 0)   # (độ dài, chỉ số đầu): so sánh tuple → dài hơn, rồi xuất hiện sau
+    for i in range(n):
+        for j in range(i, n):
+            if all(c[t] < c[t + 1] for t in range(i, j)):
+                best = max(best, (j - i + 1, i))
+    d, i = best
+    return f"{d}\n{' '.join(map(str, c[i:i + d]))}"
+
+
+def da_daycon(k, a):
+    # Tách dãy tại các phần tử không chia hết cho k, lấy mảnh dài nhất
+    s = ''.join('1' if x % k == 0 else '0' for x in a)
+    return str(max(len(m) for m in s.split('0')))
+
+
+def da_doancon(a):
+    n = len(a)
+    best, dau = 0, 1
+    for i in range(n):
+        da = set()
+        for j in range(i, n):
+            if a[j] in da:
+                break
+            da.add(a[j])
+            if j - i + 1 > best:
+                best, dau = j - i + 1, i + 1
+    return f'{dau}\n{best}'
+
+
+# ---------- Sinh test ----------
+def t_nguyento():
+    ds = [[2, 4], [7, 13, 27, 13, 29], [1], [2], [1, 1, 1, 4, 6, 8, 9], [999983, 999979, 999981, 1000 * 999 + 1]]
+    for n, hi in ((50, 100), (500, 10 ** 4), (999, 10 ** 6 - 1), (999, 10 ** 6 - 1)):
+        ds.append([R.randint(1, hi) for _ in range(n)])
+    # Test toàn số lớn gần 10^6 (nhiều số nguyên tố, chặn cách thử chia chậm)
+    p = [x for x in range(10 ** 6 - 2000, 10 ** 6) if la_nt(x)]
+    ds.append([R.choice(p) for _ in range(999)])
+    ds.append([R.choice(p + [R.randint(1, 10 ** 6 - 1)]) for _ in range(999)])
+    return [(ghep(len(a), a), da_nguyento(a)) for a in ds]
+
+
+def t_phanbiet():
+    ds = [[7, 12, 4, 9, 8, 12, 9, 15], [5], [3, 3, 3, 3], [1, 2, 3, 4, 5], [9999, 1, 9999, 1, 2]]
+    for n, hi in ((20, 5), (50, 30), (99, 10), (99, 9999), (99, 60)):
+        ds.append([R.randint(1, hi) for _ in range(n)])
+    return [(ghep(len(a), a), da_phanbiet(a)) for a in ds]
+
+
+def t_daytang():
+    ds = [[1, 2, 3, 1, 2, 3, 4, 0], [5], [5, 4, 3, 2, 1], [1, 2, 1, 2, 1, 2], [3, 3, 3],
+          [-5, -3, 0, 2, 2, 7, 9, 10], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]]
+    for n, hi in ((30, 10), (99, 100), (99, 9999), (99, 3)):
+        ds.append([R.randint(-hi, hi) for _ in range(n)])
+    # Hai dãy tăng dài bằng nhau: phải lấy dãy sau
+    ds.append(list(range(-20, 0)) + [-30] + list(range(-40, -20)) + [-100, -99, -98])
+    return [(ghep(len(c), c), da_daytang(c)) for c in ds]
+
+
+def t_daycon():
+    ds = [(6, [6, 14, 6, 24]), (5, [1, 2, 3, 4]), (1, [7, 8, 9]), (3, [3, 6, 9, 12, 15]), (7, [7]),
+          (2, [1, 2, 4, 1, 6, 8, 10, 3])]
+    for n, k, hi in ((100, 2, 20), (1000, 3, 30), (10 ** 5, 2, 10 ** 9), (10 ** 5, 5, 10 ** 9)):
+        ds.append((k, [R.randint(1, hi) for _ in range(n)]))
+    # Đoạn dài ~5·10^4 ở giữa; K lớn
+    k = 10 ** 9
+    a = [R.randint(1, 10 ** 9 - 1) for _ in range(10 ** 5)]
+    for i in range(30000, 80000):
+        a[i] = 10 ** 9
+    ds.append((k, a))
+    k = 999
+    ds.append((k, [k * R.randint(1, 10 ** 6) if R.random() < 0.97 else R.randint(1, 10 ** 9) for _ in range(10 ** 5)]))
+    return [(ghep(f'{len(a)} {k}', a), da_daycon(k, a)) for k, a in ds]
+
+
+def t_doancon():
+    ds = [[5, 2, 4, 1, 5, 3, 2, 7, 6, 9], [1], [4, 4, 4], [1, 2, 3, 4, 5], [1, 2, 1, 2, 3], [3, 1, 2, 3, 2, 1]]
+    for n, hi in ((50, 10), (300, 50), (1000, 10 ** 9), (1000, 200), (1000, 30)):
+        ds.append([R.randint(1, hi) for _ in range(n)])
+    ds.append(list(range(1, 501)) + list(range(1, 501)))
+    return [(ghep(len(a), a), da_doancon(a)) for a in ds]
+
+
+TEST = {'NGUYENTO': t_nguyento, 'PHANBIET': t_phanbiet, 'DAYTANG': t_daytang,
+        'DAYCON': t_daycon, 'DOANCON': t_doancon}
+
+
+def chay(cmd, inp):
+    return subprocess.run(cmd, input=inp, capture_output=True, text=True, timeout=20).stdout.rstrip('\n')
+
+
+def chuan(s):
+    return '\n'.join(' '.join(d.split()) for d in s.strip().split('\n'))
+
+
+def main():
+    os.makedirs(BUILD, exist_ok=True)
+    for ma, sinh in TEST.items():
+        exe = os.path.join(BUILD, ma)
+        subprocess.run(['g++', '-std=c++17', '-O2', f'-I{INC}', os.path.join(ROOT, ma, f'{ma}.cpp'), '-o', exe], check=True)
+        d = os.path.join(ROOT, ma, 'tests')
+        os.makedirs(d, exist_ok=True)
+        for f in os.listdir(d):
+            os.remove(os.path.join(d, f))
+        ds = sinh()
+        for i, (inp, dap) in enumerate(ds, 1):
+            c = chuan(chay([exe], inp))
+            p = chuan(chay(['python3', os.path.join(ROOT, ma, f'{ma}.py')], inp))
+            assert c == p, (ma, i, 'C++ khác Python')
+            assert c == chuan(dap), (ma, i, 'sai đáp án vét cạn')
+            open(os.path.join(d, f'{i:02d}.inp'), 'w').write(inp)
+            open(os.path.join(d, f'{i:02d}.out'), 'w').write(c + '\n')
+        print(f'{ma}: {len(ds)} test, C++ và Python khớp nhau và khớp đáp án vét cạn')
+
+
+if __name__ == '__main__':
+    main()
