@@ -1,0 +1,19 @@
+Bài 1. UCLN. Viết hàm ucln(a, b) trả về ước chung lớn nhất của hai số nguyên dương theo thuật toán Euclid. Chạy thử: ucln(48, 18) → 6; ucln(17, 5) → 1.
+
+Bài 2. BCNN. Viết hàm bcnn(a, b) trả về bội chung nhỏ nhất, có gọi lại hàm ucln ở Bài 1. Chạy thử: bcnn(4, 6) → 12; bcnn(12, 18) → 36.
+
+Bài 3. Kiểm tra số nguyên tố. Viết hàm la_nguyen_to(n) trả về True nếu n là số nguyên tố, ngược lại trả về False. Chạy thử: 1 → False; 2 → True; 17 → True; 21 → False; 97 → True.
+
+Bài 4. Nguyên tố cùng nhau. Hai số gọi là nguyên tố cùng nhau nếu UCLN của chúng bằng 1. Viết hàm nguyen_to_cung_nhau(a, b). Chạy thử: (8, 15) → True; (12, 18) → False.
+
+Bài 5. Rút gọn phân số. Viết hàm rut_gon(tu, mau) in ra phân số tối giản. Chạy thử: rut_gon(12, 18) in ra 12 / 18 = 2 / 3; rut_gon(45, 60) in ra 45 / 60 = 3 / 4.
+
+Bài 6. Đếm số nguyên tố. Viết hàm dem_nguyen_to(n) trả về số lượng các số nguyên tố không vượt quá n. Chạy thử: dem_nguyen_to(30) → 10 (2 3 5 7 11 13 17 19 23 29).
+
+Bài 7. UCLN của ba số. Viết hàm ucln3(a, b, c) trả về UCLN của ba số nguyên dương, có gọi lại hàm ucln. Chạy thử: ucln3(24, 36, 60) → 12.
+
+Bài 8. Phân tích ra thừa số nguyên tố. Viết hàm phan_tich(n) in ra n dưới dạng tích các thừa số nguyên tố. Chạy thử: phan_tich(360) in ra 360 = 2^3 * 3^2 * 5; phan_tich(1001) in ra 1001 = 7 * 11 * 13; phan_tich(97) in ra 97 = 97.
+
+Bài 9. Số nguyên tố sinh đôi. Hai số nguyên tố hơn kém nhau 2 đơn vị gọi là cặp sinh đôi, ví dụ 11 và 13. Viết hàm in_sinh_doi(n) in ra mỗi cặp trên một dòng (số lớn không vượt quá n) và trả về số cặp tìm được. Chạy thử với n = 50: in ra 3 và 5, 5 và 7, 11 và 13, 17 và 19, 29 và 31, 41 và 43; trả về 6.
+
+Bài 10. Giả thuyết Goldbach. Mọi số chẵn lớn hơn 2 đều viết được thành tổng của hai số nguyên tố. Viết hàm goldbach(n) trả về số nguyên tố p nhỏ nhất sao cho n - p cũng là số nguyên tố. Chạy thử: 28 → 5 (vì 28 = 5 + 23); 100 → 3 (100 = 3 + 97); 4 → 2 (4 = 2 + 2).
