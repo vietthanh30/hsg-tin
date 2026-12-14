@@ -2,7 +2,9 @@
 
 Đề gốc: [`Python_bai_tap_ham.txt`](Python_bai_tap_ham.txt) (10 bài, yêu cầu viết hàm và chạy thử). Để chấm tự động, mỗi bài bổ sung khuôn dạng dữ liệu vào/ra, giới hạn và ví dụ; **chương trình vẫn phải viết đúng hàm đề yêu cầu** rồi gọi hàm đó trong phần chính. Các bài có nhiều lần chạy thử (Bài 1–5, 10) đọc T bộ dữ liệu – mỗi bộ là một lần gọi hàm. Hàm trả về `True`/`False` thì in `YES`/`NO`.
 
-Lời giải C++ và Python ở [`loi-giai/`](loi-giai/), mỗi bài 10 test sinh bằng [`loi-giai/sinh_test_ham.py`](loi-giai/sinh_test_ham.py). Mọi bài đọc từ bàn phím, ghi ra màn hình, giới hạn 1 giây, 256 MB.
+Lời giải C++ và Python ở [`loi-giai/`](loi-giai/), mỗi bài 10 test sinh bằng [`loi-giai/sinh_test_ham.py`](loi-giai/sinh_test_ham.py). 
+
+Trên HSG Judge: bài `cb001` … `cb010`, nhóm **Tin nâng cao lớp 6**, dạng **Số học**, do giáo viên `gv_nvt` tạo. Mọi bài đọc từ bàn phím, ghi ra màn hình, giới hạn 1 giây, 256 MB.
 
 | Bài | Mã | Tên bài | Hàm cần viết |
 |---|---|---|---|
