@@ -76,7 +76,8 @@ CAP = {  # các bài nhập T cặp (a, b)
         nhieu([(MAX, MAX - 1), (MAX - 1, MAX), (1, MAX)], 97, lambda: (r(), r()))],
 }
 CAP[2] = [[(4, 6), (12, 18)]] + CAP[1][1:]
-CAP[4] = [[(8, 15), (12, 18)]] + CAP[1][1:]
+CAP[4] = [(8, 15), (12, 18), (1, 1), (7, 1), (P1, P2), (P1, P1), (FIB[-1], FIB[-2]), (MAX, MAX - 1),
+          CAP[1][6][3], CAP[1][8][0]]  # một cặp mỗi test, không rút thêm số ngẫu nhiên
 CAP[5] = [[(12, 18), (45, 60)], [(1, 1), (5, 5), (7, 1), (1, 9), (100, 75), (6, 3)]] + CAP[1][2:]
 
 SO_NT = [
@@ -109,7 +110,7 @@ def mot(ds):
 
 
 INP = {
-    'CB001': bai_cap(1), 'CB002': bai_cap(2), 'CB003': mot(SO_NT), 'CB004': bai_cap(4), 'CB005': bai_cap(5),
+    'CB001': bai_cap(1), 'CB002': bai_cap(2), 'CB003': mot(SO_NT), 'CB004': [f'{a} {b}\n' for a, b in CAP[4]], 'CB005': bai_cap(5),
     'CB006': [f'{n}\n' for n in [30, 1, 2, 3, 10, 100, 997, 5000, 9973, 10000]],
     'CB007': [f'{a} {b} {c}\n' for a, b, c in [
         (24, 36, 60), (1, 1, 1), (5, 10, 15), (7, 14, 9), (100, 100, 100), (MAX, MAX, MAX),
@@ -124,7 +125,10 @@ INP = {
 
 def dap_an(ma, inp):
     dong = inp.split('\n')
-    if ma in ('CB001', 'CB002', 'CB004', 'CB005'):
+    if ma == 'CB004':
+        a, b = map(int, dong[0].split())
+        return 'YES' if math.gcd(a, b) == 1 else 'NO'
+    if ma in ('CB001', 'CB002', 'CB005'):
         out = []
         for s in dong[1:int(dong[0]) + 1]:
             a, b = map(int, s.split())
@@ -163,7 +167,7 @@ def dap_an(ma, inp):
 
 def kiem_tra(ma, inp):
     dong = inp.split('\n')
-    if ma in ('CB001', 'CB002', 'CB003', 'CB004', 'CB005'):
+    if ma in ('CB001', 'CB002', 'CB003', 'CB005'):
         t = int(dong[0])
         lim = 50 if ma == 'CB003' else 100
         assert 1 <= t <= lim and len(dong) == t + 2

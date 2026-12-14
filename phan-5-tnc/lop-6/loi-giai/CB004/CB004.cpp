@@ -18,16 +18,12 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int t;
-    cin >> t;
+    int a, b;
+    cin >> a >> b;
 
-    while (t--) {
-        int a, b;
-        cin >> a >> b;
-        if (nguyen_to_cung_nhau(a, b))
-            cout << "YES" << '\n';
-        else
-            cout << "NO" << '\n';
-    }
+    if (nguyen_to_cung_nhau(a, b))
+        cout << "YES" << '\n';
+    else
+        cout << "NO" << '\n';
     return 0;
 }

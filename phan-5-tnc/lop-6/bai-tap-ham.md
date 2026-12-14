@@ -1,6 +1,6 @@
 # Tin nâng cao lớp 6 – Bài tập hàm (UCLN, BCNN, số nguyên tố)
 
-Đề gốc: [`Python_bai_tap_ham.txt`](Python_bai_tap_ham.txt) (10 bài, yêu cầu viết hàm và chạy thử). Để chấm tự động, mỗi bài bổ sung khuôn dạng dữ liệu vào/ra, giới hạn và ví dụ; **chương trình vẫn phải viết đúng hàm đề yêu cầu** rồi gọi hàm đó trong phần chính. Các bài có nhiều lần chạy thử (Bài 1–5) đọc T bộ dữ liệu – mỗi bộ là một lần gọi hàm. Hàm trả về `True`/`False` thì in `YES`/`NO`.
+Đề gốc: [`Python_bai_tap_ham.txt`](Python_bai_tap_ham.txt) (10 bài, yêu cầu viết hàm và chạy thử). Để chấm tự động, mỗi bài bổ sung khuôn dạng dữ liệu vào/ra, giới hạn và ví dụ; **chương trình vẫn phải viết đúng hàm đề yêu cầu** rồi gọi hàm đó trong phần chính. Các bài có nhiều lần chạy thử (Bài 1, 2, 3, 5) đọc T bộ dữ liệu – mỗi bộ là một lần gọi hàm. Hàm trả về `True`/`False` thì in `YES`/`NO`.
 
 Lời giải C++ và Python ở [`loi-giai/`](loi-giai/), mỗi bài 10 test sinh bằng [`loi-giai/sinh_test_ham.py`](loi-giai/sinh_test_ham.py). 
 
@@ -100,15 +100,16 @@ Viết hàm `la_nguyen_to(n)` trả về `True` nếu n là số nguyên tố, n
 
 Hai số gọi là nguyên tố cùng nhau nếu UCLN của chúng bằng 1. Viết hàm `nguyen_to_cung_nhau(a, b)`.
 
-**Input:** Dòng đầu là T (1 ≤ T ≤ 100). T dòng tiếp theo, mỗi dòng hai số nguyên a, b (1 ≤ a, b ≤ 10⁹).
+**Input:** Một dòng hai số nguyên a, b (1 ≤ a, b ≤ 10⁹).
 
-**Output:** T dòng, in `YES` nếu a, b nguyên tố cùng nhau, `NO` nếu không.
+**Output:** `YES` nếu a, b nguyên tố cùng nhau, `NO` nếu không.
 
 **Ví dụ:**
 
-| Input | Output |
-|---|---|
-| 2<br>8 15<br>12 18 | YES<br>NO |
+| Input | Output | Giải thích |
+|---|---|---|
+| 8 15 | YES | ucln(8, 15) = 1 |
+| 12 18 | NO | ucln(12, 18) = 6 |
 
 <details><summary>💡 Hướng giải (bấm để xem — tự làm trước!)</summary>
 

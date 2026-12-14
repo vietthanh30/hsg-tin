@@ -8,10 +8,9 @@ def nguyen_to_cung_nhau(a, b):
     return ucln(a, b) == 1
 
 
-t = int(input())
-for _ in range(t):
-    a, b = map(int, input().split())
-    if nguyen_to_cung_nhau(a, b):
-        print('YES')
-    else:
-        print('NO')
+a, b = map(int, input().split())
+
+if nguyen_to_cung_nhau(a, b):
+    print('YES')
+else:
+    print('NO')
