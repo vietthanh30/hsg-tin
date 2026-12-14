@@ -81,11 +81,40 @@ Kết quả: **118 lời giải (94 C++, 24 Python) – 117 AC**, chấm xong tr
 
 Đề gốc không ghi giới hạn thời gian nên đặt 1 s; hai mức riêng ở trên nằm trong `GIOI_HAN` của `nap_bai.py`. Nên xem lại giới hạn từng bài khi gõ lại đề thành chữ.
 
-## 6.5. Nhật ký trên máy thử
+## 6.5. Tên miền và HTTPS (14/12/2026)
+
+Học sinh vào **https://problem.exambox.io** (bản ghi DNS A → IP máy chủ). Địa chỉ cũ `http://<IP>:8088` vẫn chạy song song.
+
+1. Tường lửa: `ufw allow 80/tcp && ufw allow 443/tcp`; cài `certbot` (`apt install certbot`).
+2. nginx: thêm file riêng `/etc/nginx/sites-available/hsgj-domain` (bật bằng symlink trong `sites-enabled`), **không sửa** file `hsgj` cổng 8088:
+   - cổng 80: `location /.well-known/acme-challenge/ { root /var/www/letsencrypt; }`, còn lại `return 301 https://$host$request_uri;`
+   - cổng 443: `listen 443 ssl http2;` + `ssl_certificate /etc/letsencrypt/live/problem.exambox.io/fullchain.pem;` `ssl_certificate_key .../privkey.pem;`, các `location` (static, media, `/event/` websocket, `/channels/`, uwsgi) chép y như file `hsgj`. `uwsgi_params` của Ubuntu đã truyền `HTTPS` nên Django biết trang chạy https.
+   - nginx 1.24 của Ubuntu 24.04 **chưa có** lệnh `http2 on;` (báo `unknown directive "http2"`) – dùng `listen 443 ssl http2;`.
+3. Chứng chỉ: tạo file cổng 80 trước, `systemctl reload nginx`, rồi
+   `certbot certonly --webroot -w /var/www/letsencrypt -d problem.exambox.io --non-interactive --agree-tos --register-unsafely-without-email`.
+   Tự gia hạn bằng `certbot.timer`; hook `/etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh` nạp lại nginx sau khi gia hạn. Không đăng ký email nên Let's Encrypt không gửi thư nhắc hết hạn – kiểm tra bằng `certbot certificates`.
+4. `local_settings.py` (rồi `systemctl restart hsgj-site`):
+   ```python
+   ALLOWED_HOSTS = ['<IP>', 'problem.exambox.io']
+   CSRF_TRUSTED_ORIGINS = ['http://<IP>:8088', 'http://problem.exambox.io', 'https://problem.exambox.io']
+   SITE_FULL_URL = 'https://problem.exambox.io'
+   EVENT_DAEMON_GET = 'ws://<IP>:8088/event/'                 # trang mở bằng http (IP:8088)
+   EVENT_DAEMON_GET_SSL = 'wss://problem.exambox.io/event/'   # trang mở bằng https – VNOJ tự chọn
+   ```
+   Thiếu `EVENT_DAEMON_GET_SSL` thì trang https gọi `ws://` → trình duyệt chặn (mixed content), kết quả chấm không tự cập nhật.
+
+Đã kiểm tra: http → 301 https; trang chủ, trang bài, static 200; websocket `/event/` trả 101; đăng nhập qua https qua được CSRF; `IP:8088` vẫn 200. Chứng chỉ hết hạn 14/03/2027 (tự gia hạn trước 30 ngày). Bản cấu hình trước khi đổi: `/root/hsgj-cai-dat/sao-luu-<ngày giờ>/`.
+
+**Sau khi cài (14/12/2026)** – ba chỗ VNOJ để mặc định, nên sửa ngay:
+- **Trang "Thông tin" (`/about/`) báo 404**: mục menu *About* có sẵn nhưng trang là *flatpage* phải tự tạo. Đã tạo trang "Giới thiệu" (cách nộp bài, đọc stdin/ghi stdout, bảng kết quả AC/WA/TLE/MLE/OLE/RTE/IR/CE/IE kèm tên tiếng Anh và ý nghĩa; script `32-gioi-thieu-ten-tieng-anh.py`) – sửa ở `/admin/` → *Flat pages*. Cùng lúc đổi bản ghi *Site* id 1 từ `example.com` thành `problem.exambox.io` / `HSG Judge`. Script: `/root/hsgj-cai-dat/30-trang-gioi-thieu.py`.
+- **Menu con của *Thông tin***: xoá *Custom Checkers* (`/custom_checkers/` 404) và *Github* (trỏ về repo VNOJ), giữ *Máy chấm* (`/status/`). Script: `31-don-menu.py`. Chân trang ghi nguồn VNOJ giữ nguyên (AGPL).
+- **Giao diện ra tiếng Anh** trên máy có trình duyệt tiếng Anh: `LANGUAGE_CODE = 'vi'` chỉ là mặc định, `LocaleMiddleware` vẫn chọn theo `Accept-Language`/cookie. Thêm vào `local_settings.py`: `LANGUAGES = [('vi', 'Tiếng Việt')]` → luôn tiếng Việt.
+
+## 6.6. Nhật ký trên máy thử
 
 Mọi lệnh đã chạy nằm trên máy chủ, thư mục `/root/hsgj-cai-dat/`: mỗi bước một file `NN-*.sh` (lệnh) và `NN-*.log` (kết quả), `README.txt` tóm tắt từng bước và lỗi; bí mật (mật khẩu CSDL, `SECRET_KEY`, mật khẩu `admin`) ở `/root/hsgj-secrets.env` (quyền 600) – không chép vào repo.
 
-## 6.6. Chưa thử
+## 6.7. Chưa thử
 
 - [ ] Nộp Pascal (`fpc` qua được self-test của `dmoj-autoconf`, chưa nộp bài thật).
 - [ ] Bài có checker testlib (`testlib.h` đã ở `/usr/local/include`).
