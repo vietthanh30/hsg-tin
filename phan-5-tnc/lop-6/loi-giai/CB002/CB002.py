@@ -9,7 +9,6 @@ def bcnn(a, b):
     return a // ucln(a, b) * b
 
 
-t = int(input())
-for _ in range(t):
-    a, b = map(int, input().split())
-    print(bcnn(a, b))
+a, b = map(int, input().split())
+
+print(bcnn(a, b))

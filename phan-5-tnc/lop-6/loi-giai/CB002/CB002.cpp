@@ -21,13 +21,9 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int t;
-    cin >> t;
+    ll a, b;
+    cin >> a >> b;
 
-    while (t--) {
-        ll a, b;
-        cin >> a >> b;
-        cout << bcnn(a, b) << '\n';
-    }
+    cout << bcnn(a, b) << '\n';
     return 0;
 }

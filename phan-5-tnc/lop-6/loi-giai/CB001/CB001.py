@@ -5,7 +5,6 @@ def ucln(a, b):
     return a
 
 
-t = int(input())
-for _ in range(t):
-    a, b = map(int, input().split())
-    print(ucln(a, b))
+a, b = map(int, input().split())
+
+print(ucln(a, b))

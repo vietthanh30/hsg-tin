@@ -64,7 +64,7 @@ FIB = [1, 1]
 while FIB[-1] + FIB[-2] <= MAX:
     FIB.append(FIB[-1] + FIB[-2])
 
-CAP = {  # các bài nhập T cặp (a, b)
+CAP = {  # bộ cặp (a, b) – giữ nguyên để chuỗi số ngẫu nhiên (và test các bài sau) không đổi
     1: [[(48, 18), (17, 5)], [(1, 1), (5, 5), (7, 1), (1, 9), (100, 75)],
         [(12, 18), (18, 12), (13, 26), (99, 100)],
         nhieu([], 20, lambda: (r(1, 1000), r(1, 1000))),
@@ -75,10 +75,13 @@ CAP = {  # các bài nhập T cặp (a, b)
         nhieu([], 100, lambda: cap_lon_g(r(1, 10 ** 6))),
         nhieu([(MAX, MAX - 1), (MAX - 1, MAX), (1, MAX)], 97, lambda: (r(), r()))],
 }
-CAP[2] = [[(4, 6), (12, 18)]] + CAP[1][1:]
 CAP[4] = [(8, 15), (12, 18), (1, 1), (7, 1), (P1, P2), (P1, P1), (FIB[-1], FIB[-2]), (MAX, MAX - 1),
           CAP[1][6][3], CAP[1][8][0]]  # một cặp mỗi test, không rút thêm số ngẫu nhiên
-CAP[5] = [[(12, 18), (45, 60)], [(1, 1), (5, 5), (7, 1), (1, 9), (100, 75), (6, 3)]] + CAP[1][2:]
+CAP[1] = [(48, 18), (17, 5), (1, 1), (100, 75), (FIB[-1], FIB[-2]), (MAX, MAX), (P1, P2), (P1, P1),
+          CAP[1][6][3], CAP[1][8][0]]
+CAP[2] = [(4, 6), (12, 18), (1, 1), (7, 1), (P1, P2), (MAX, MAX - 1), (MAX, MAX), (FIB[-1], FIB[-2]),
+          CAP[1][8], CAP[1][9]]
+CAP[5] = [(12, 18), (45, 60), (6, 3), (1, 1), (7, 1), (1, 9), (P1, P2), (MAX, MAX), CAP[1][8], CAP[1][9]]
 
 SO_NT = [
     [1, 2, 17, 21, 97], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [25, 49, 91, 121, 169, 289, 361, 529],
@@ -89,6 +92,7 @@ SO_NT = [
     nhieu([], 50, lambda: nt_lon() if R.random() < 0.5 else r()),
     nhieu([], 50, nt_lon),
 ]
+SO_NT = [1, 2, 17, 21, 97, 999999937, 31607 ** 2, 31607 * 31627, MAX, P1]
 
 def gold(n):
     for p in DS_NT:
@@ -101,16 +105,9 @@ TOT = sorted(range(4, 10 ** 6 + 1, 2), key=gold, reverse=True)
 GOLD = [28, 100, 4, 6, TOT[0], TOT[1], TOT[2], 10 ** 6, 2 * r(2, 5 * 10 ** 5), 2 * r(2, 5 * 10 ** 5)]
 
 
-def bai_cap(k):
-    return [f'{len(ds)}\n' + ''.join(f'{a} {b}\n' for a, b in ds) for ds in CAP[k]]
-
-
-def mot(ds):
-    return [f'{len(x)}\n' + ''.join(f'{v}\n' for v in x) for x in ds]
-
-
 INP = {
-    'CB001': bai_cap(1), 'CB002': bai_cap(2), 'CB003': mot(SO_NT), 'CB004': [f'{a} {b}\n' for a, b in CAP[4]], 'CB005': bai_cap(5),
+    **{f'CB00{k}': [f'{a} {b}\n' for a, b in CAP[k]] for k in (1, 2, 4, 5)},
+    'CB003': [f'{n}\n' for n in SO_NT],
     'CB006': [f'{n}\n' for n in [30, 1, 2, 3, 10, 100, 997, 5000, 9973, 10000]],
     'CB007': [f'{a} {b} {c}\n' for a, b, c in [
         (24, 36, 60), (1, 1, 1), (5, 10, 15), (7, 14, 9), (100, 100, 100), (MAX, MAX, MAX),
@@ -125,19 +122,13 @@ INP = {
 
 def dap_an(ma, inp):
     dong = inp.split('\n')
-    if ma == 'CB004':
+    if ma in ('CB001', 'CB002', 'CB004', 'CB005'):
         a, b = map(int, dong[0].split())
-        return 'YES' if math.gcd(a, b) == 1 else 'NO'
-    if ma in ('CB001', 'CB002', 'CB005'):
-        out = []
-        for s in dong[1:int(dong[0]) + 1]:
-            a, b = map(int, s.split())
-            g = math.gcd(a, b)
-            out.append({'CB001': str(g), 'CB002': str(a * b // g), 'CB004': 'YES' if g == 1 else 'NO',
-                        'CB005': f'{a // g} {b // g}'}[ma])
-        return '\n'.join(out)
+        g = math.gcd(a, b)
+        return {'CB001': str(g), 'CB002': str(a * b // g), 'CB004': 'YES' if g == 1 else 'NO',
+                'CB005': f'{a // g} {b // g}'}[ma]
     if ma == 'CB003':
-        return '\n'.join('YES' if la_nt(int(s)) else 'NO' for s in dong[1:int(dong[0]) + 1])
+        return 'YES' if la_nt(int(dong[0])) else 'NO'
     if ma == 'CB010':
         return str(gold(int(dong[0])))
     if ma == 'CB006':
@@ -167,14 +158,8 @@ def dap_an(ma, inp):
 
 def kiem_tra(ma, inp):
     dong = inp.split('\n')
-    if ma in ('CB001', 'CB002', 'CB003', 'CB005'):
-        t = int(dong[0])
-        lim = 50 if ma == 'CB003' else 100
-        assert 1 <= t <= lim and len(dong) == t + 2
-        for s in dong[1:t + 1]:
-            v = list(map(int, s.split()))
-            assert all(1 <= x <= MAX for x in v)
-    elif ma in ('CB006', 'CB009'):
+    assert len(dong) == 2  # một dòng dữ liệu
+    if ma in ('CB006', 'CB009'):
         assert 1 <= int(dong[0]) <= 10 ** 4
     elif ma == 'CB010':
         n = int(dong[0])

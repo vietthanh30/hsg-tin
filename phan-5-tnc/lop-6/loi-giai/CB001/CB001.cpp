@@ -15,13 +15,9 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int t;
-    cin >> t;
+    int a, b;
+    cin >> a >> b;
 
-    while (t--) {
-        int a, b;
-        cin >> a >> b;
-        cout << ucln(a, b) << '\n';
-    }
+    cout << ucln(a, b) << '\n';
     return 0;
 }

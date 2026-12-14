@@ -20,13 +20,9 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int t;
-    cin >> t;
+    int tu, mau;
+    cin >> tu >> mau;
 
-    while (t--) {
-        int tu, mau;
-        cin >> tu >> mau;
-        rut_gon(tu, mau);
-    }
+    rut_gon(tu, mau);
     return 0;
 }

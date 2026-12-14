@@ -10,7 +10,6 @@ def rut_gon(tu, mau):
     print(tu // g, mau // g)
 
 
-t = int(input())
-for _ in range(t):
-    tu, mau = map(int, input().split())
-    rut_gon(tu, mau)
+tu, mau = map(int, input().split())
+
+rut_gon(tu, mau)

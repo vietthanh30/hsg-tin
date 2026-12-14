@@ -10,10 +10,9 @@ def la_nguyen_to(n):
     return True
 
 
-t = int(input())
-for _ in range(t):
-    n = int(input())
-    if la_nguyen_to(n):
-        print('YES')
-    else:
-        print('NO')
+n = int(input())
+
+if la_nguyen_to(n):
+    print('YES')
+else:
+    print('NO')

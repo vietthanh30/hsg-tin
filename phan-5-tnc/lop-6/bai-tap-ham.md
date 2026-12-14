@@ -1,6 +1,6 @@
 # Tin nâng cao lớp 6 – Bài tập hàm (UCLN, BCNN, số nguyên tố)
 
-Đề gốc: [`Python_bai_tap_ham.txt`](Python_bai_tap_ham.txt) (10 bài, yêu cầu viết hàm và chạy thử). Để chấm tự động, mỗi bài bổ sung khuôn dạng dữ liệu vào/ra, giới hạn và ví dụ; **chương trình vẫn phải viết đúng hàm đề yêu cầu** rồi gọi hàm đó trong phần chính. Các bài có nhiều lần chạy thử (Bài 1, 2, 3, 5) đọc T bộ dữ liệu – mỗi bộ là một lần gọi hàm. Hàm trả về `True`/`False` thì in `YES`/`NO`.
+Đề gốc: [`Python_bai_tap_ham.txt`](Python_bai_tap_ham.txt) (10 bài, yêu cầu viết hàm và chạy thử). Để chấm tự động, mỗi bài bổ sung khuôn dạng dữ liệu vào/ra, giới hạn và ví dụ; **chương trình vẫn phải viết đúng hàm đề yêu cầu** rồi gọi hàm đó trong phần chính. Mỗi test là một lần gọi hàm. Hàm trả về `True`/`False` thì in `YES`/`NO`.
 
 Lời giải C++ và Python ở [`loi-giai/`](loi-giai/), mỗi bài 10 test sinh bằng [`loi-giai/sinh_test_ham.py`](loi-giai/sinh_test_ham.py). 
 
@@ -25,15 +25,16 @@ Trên HSG Judge: bài `cb001` … `cb010`, nhóm **Tin nâng cao lớp 6**, dạ
 
 Viết hàm `ucln(a, b)` trả về ước chung lớn nhất của hai số nguyên dương a, b theo thuật toán Euclid.
 
-**Input:** Dòng đầu là T (1 ≤ T ≤ 100). T dòng tiếp theo, mỗi dòng hai số nguyên a, b (1 ≤ a, b ≤ 10⁹).
+**Input:** Một dòng hai số nguyên a, b (1 ≤ a, b ≤ 10⁹).
 
-**Output:** T dòng, dòng thứ i là `ucln(a, b)` của cặp thứ i.
+**Output:** `ucln(a, b)`.
 
 **Ví dụ:**
 
 | Input | Output |
 |---|---|
-| 2<br>48 18<br>17 5 | 6<br>1 |
+| 48 18 | 6 |
+| 17 5 | 1 |
 
 <details><summary>💡 Hướng giải (bấm để xem — tự làm trước!)</summary>
 
@@ -50,15 +51,16 @@ Viết hàm `ucln(a, b)` trả về ước chung lớn nhất của hai số ngu
 
 Viết hàm `bcnn(a, b)` trả về bội chung nhỏ nhất của a và b, có gọi lại hàm `ucln` ở Bài 1.
 
-**Input:** Dòng đầu là T (1 ≤ T ≤ 100). T dòng tiếp theo, mỗi dòng hai số nguyên a, b (1 ≤ a, b ≤ 10⁹).
+**Input:** Một dòng hai số nguyên a, b (1 ≤ a, b ≤ 10⁹).
 
-**Output:** T dòng, dòng thứ i là `bcnn(a, b)` của cặp thứ i.
+**Output:** `bcnn(a, b)`.
 
 **Ví dụ:**
 
 | Input | Output |
 |---|---|
-| 2<br>4 6<br>12 18 | 12<br>36 |
+| 4 6 | 12 |
+| 12 18 | 36 |
 
 <details><summary>💡 Hướng giải (bấm để xem — tự làm trước!)</summary>
 
@@ -75,15 +77,19 @@ Viết hàm `bcnn(a, b)` trả về bội chung nhỏ nhất của a và b, có 
 
 Viết hàm `la_nguyen_to(n)` trả về `True` nếu n là số nguyên tố, ngược lại trả về `False`.
 
-**Input:** Dòng đầu là T (1 ≤ T ≤ 50). T dòng tiếp theo, mỗi dòng một số nguyên n (1 ≤ n ≤ 10⁹).
+**Input:** Một số nguyên n (1 ≤ n ≤ 10⁹).
 
-**Output:** T dòng, in `YES` nếu n là số nguyên tố, `NO` nếu không.
+**Output:** `YES` nếu n là số nguyên tố, `NO` nếu không.
 
 **Ví dụ:**
 
 | Input | Output |
 |---|---|
-| 5<br>1<br>2<br>17<br>21<br>97 | NO<br>YES<br>YES<br>NO<br>YES |
+| 1 | NO |
+| 2 | YES |
+| 17 | YES |
+| 21 | NO |
+| 97 | YES |
 
 <details><summary>💡 Hướng giải (bấm để xem — tự làm trước!)</summary>
 
@@ -125,15 +131,17 @@ Hai số gọi là nguyên tố cùng nhau nếu UCLN của chúng bằng 1. Vi�
 
 Viết hàm `rut_gon(tu, mau)` in ra tử số và mẫu số của phân số tối giản bằng phân số tu / mau.
 
-**Input:** Dòng đầu là T (1 ≤ T ≤ 100). T dòng tiếp theo, mỗi dòng hai số nguyên tu, mau (1 ≤ tu, mau ≤ 10⁹).
+**Input:** Một dòng hai số nguyên tu, mau (1 ≤ tu, mau ≤ 10⁹).
 
-**Output:** T dòng, mỗi dòng hai số nguyên x, y cách nhau một dấu cách – tử số và mẫu số của phân số tối giản x / y bằng tu / mau (mẫu số bằng 1 vẫn in ra 1).
+**Output:** Hai số nguyên x, y cách nhau một dấu cách – tử số và mẫu số của phân số tối giản x / y bằng tu / mau (mẫu số bằng 1 vẫn in ra 1).
 
 **Ví dụ:**
 
 | Input | Output |
 |---|---|
-| 3<br>12 18<br>45 60<br>6 3 | 2 3<br>3 4<br>2 1 |
+| 12 18 | 2 3 |
+| 45 60 | 3 4 |
+| 6 3 | 2 1 |
 
 <details><summary>💡 Hướng giải (bấm để xem — tự làm trước!)</summary>
 
