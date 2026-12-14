@@ -10,7 +10,7 @@ Bài 5. Rút gọn phân số. Viết hàm rut_gon(tu, mau) in ra phân số t�
 
 Bài 6. Đếm số nguyên tố. Viết hàm dem_nguyen_to(n) trả về số lượng các số nguyên tố không vượt quá n. Chạy thử: dem_nguyen_to(30) → 10 (2 3 5 7 11 13 17 19 23 29).
 
-Bài 7. UCLN của ba số. Viết hàm ucln3(a, b, c) trả về UCLN của ba số nguyên dương, có gọi lại hàm ucln. Chạy thử: ucln3(24, 36, 60) → 12.
+Bài 7. UCLN của ba số. Viết hàm ucln3(a, b, c) trả về UCLN của ba số nguyên dương. Chạy thử: ucln3(24, 36, 60) → 12.
 
 Bài 8. Phân tích ra thừa số nguyên tố. Viết hàm phan_tich(n) in ra n dưới dạng tích các thừa số nguyên tố. Chạy thử: phan_tich(360) in ra 360 = 2^3 * 3^2 * 5; phan_tich(1001) in ra 1001 = 7 * 11 * 13; phan_tich(97) in ra 97 = 97.
 

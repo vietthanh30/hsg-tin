@@ -181,7 +181,7 @@ Viết hàm `dem_nguyen_to(n)` trả về số lượng các số nguyên tố k
 
 ## Bài 7. CB007 – UCLN của ba số
 
-Viết hàm `ucln3(a, b, c)` trả về UCLN của ba số nguyên dương, có gọi lại hàm `ucln`.
+Viết hàm `ucln3(a, b, c)` trả về UCLN của ba số nguyên dương.
 
 **Input:** Một dòng ba số nguyên a, b, c (1 ≤ a, b, c ≤ 10⁹).
 
