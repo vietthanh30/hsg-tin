@@ -115,7 +115,7 @@ INP = {
         (P1, P1, P2), (1000 * r(1, 10 ** 6), 1000 * r(1, 10 ** 6), 1000 * r(1, 10 ** 6))]],
     'CB008': [f'{n}\n' for n in [360, 1001, 97, 2, 1024, 999999937, MAX, 2 * 3 * 5 * 7 * 11 * 13 * 17 * 19 * 23,
                                   31607 * 31627, 4 * 999983]],
-    'CB009': [f'{n}\n' for n in [50, 1, 4, 5, 7, 13, 100, 1000, 9973, 10000]],
+    'CB009': [f'{n}\n' for n in [50, 13, 4, 1, 5, 7, 12, 1000, 9973, 10000]],
     'CB010': [f'{n}\n' for n in GOLD],
 }
 
@@ -138,8 +138,7 @@ def dap_an(ma, inp):
         return str(math.gcd(a, b, c))
     if ma == 'CB009':
         n = int(dong[0])
-        cap = [f'{p} {p + 2}' for p in DS_NT if p + 2 <= n and NT[p + 2]]
-        return '\n'.join(cap + [str(len(cap))])
+        return str(sum(1 for p in DS_NT if p + 2 <= n and NT[p + 2]))
     n = goc = int(dong[0])
     tich = []
     for p in DS_NT:

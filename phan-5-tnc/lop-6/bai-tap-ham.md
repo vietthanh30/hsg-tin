@@ -16,7 +16,7 @@ Trên HSG Judge: bài `cb001` … `cb010`, nhóm **Tin nâng cao lớp 6**, dạ
 | 6 | CB006 | Đếm số nguyên tố | `dem_nguyen_to(n)` |
 | 7 | CB007 | UCLN của ba số | `ucln3(a, b, c)` |
 | 8 | CB008 | Phân tích ra thừa số nguyên tố | `phan_tich(n)` |
-| 9 | CB009 | Số nguyên tố sinh đôi | `in_sinh_doi(n)` |
+| 9 | CB009 | Đếm cặp số nguyên tố sinh đôi | `dem_sinh_doi(n)` |
 | 10 | CB010 | Giả thuyết Goldbach | `goldbach(n)` |
 
 ---
@@ -231,25 +231,26 @@ Viết hàm `phan_tich(n)` in ra n dưới dạng tích các thừa số nguyên
 
 ---
 
-## Bài 9. CB009 – Số nguyên tố sinh đôi
+## Bài 9. CB009 – Đếm cặp số nguyên tố sinh đôi
 
-Hai số nguyên tố hơn kém nhau 2 đơn vị gọi là cặp sinh đôi, ví dụ 11 và 13. Viết hàm `in_sinh_doi(n)` in ra mỗi cặp trên một dòng (số lớn không vượt quá n) và trả về số cặp tìm được.
+Hai số nguyên tố hơn kém nhau 2 đơn vị gọi là cặp sinh đôi, ví dụ 11 và 13. Viết hàm `dem_sinh_doi(n)` trả về số cặp số nguyên tố sinh đôi mà số lớn trong cặp không vượt quá n.
 
 **Input:** Một số nguyên n (1 ≤ n ≤ 10⁴).
 
-**Output:** Mỗi cặp sinh đôi (p, p + 2) với p + 2 ≤ n in trên một dòng (hai số cách nhau một dấu cách), theo p tăng dần. Dòng cuối cùng là số cặp tìm được (giá trị hàm trả về).
+**Output:** Số cặp số nguyên tố sinh đôi (p, p + 2) với p + 2 ≤ n.
 
 **Ví dụ:**
 
-| Input | Output |
-|---|---|
-| 50 | 3 5<br>5 7<br>11 13<br>17 19<br>29 31<br>41 43<br>6 |
-| 4 | 0 |
+| Input | Output | Giải thích |
+|---|---|---|
+| 50 | 6 | Các cặp: (3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43) |
+| 13 | 3 | Các cặp: (3, 5), (5, 7), (11, 13) |
+| 4 | 0 | Không có cặp nào |
 
 <details><summary>💡 Hướng giải (bấm để xem — tự làm trước!)</summary>
 
-- Duyệt p từ 2 đến n − 2, nếu `la_nguyen_to(p)` và `la_nguyen_to(p + 2)` thì in cặp và tăng biến đếm.
-- Không có cặp nào thì chỉ in một dòng `0`.
+- Viết thêm hàm kiểm tra số nguyên tố (như Bài 3), rồi duyệt p từ 2 đến n − 2: nếu p và p + 2 đều là số nguyên tố thì tăng biến đếm.
+- **Bẫy:** số lớn p + 2 phải không vượt quá n – với n = 12 thì cặp (11, 13) không được tính.
 
 → [Lời giải C++](loi-giai/CB009/CB009.cpp) · [Lời giải Python](loi-giai/CB009/CB009.py)
 

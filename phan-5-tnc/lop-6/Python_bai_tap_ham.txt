@@ -14,6 +14,6 @@ Bài 7. UCLN của ba số. Viết hàm ucln3(a, b, c) trả về UCLN của ba 
 
 Bài 8. Phân tích ra thừa số nguyên tố. Viết hàm phan_tich(n) in ra n dưới dạng tích các thừa số nguyên tố. Chạy thử: phan_tich(360) in ra 360 = 2^3 * 3^2 * 5; phan_tich(1001) in ra 1001 = 7 * 11 * 13; phan_tich(97) in ra 97 = 97.
 
-Bài 9. Số nguyên tố sinh đôi. Hai số nguyên tố hơn kém nhau 2 đơn vị gọi là cặp sinh đôi, ví dụ 11 và 13. Viết hàm in_sinh_doi(n) in ra mỗi cặp trên một dòng (số lớn không vượt quá n) và trả về số cặp tìm được. Chạy thử với n = 50: in ra 3 và 5, 5 và 7, 11 và 13, 17 và 19, 29 và 31, 41 và 43; trả về 6.
+Bài 9. Đếm cặp số nguyên tố sinh đôi. Hai số nguyên tố hơn kém nhau 2 đơn vị gọi là cặp sinh đôi, ví dụ 11 và 13. Viết hàm dem_sinh_doi(n) trả về số cặp sinh đôi mà số lớn trong cặp không vượt quá n. Chạy thử: dem_sinh_doi(50) → 6 (các cặp 3 và 5, 5 và 7, 11 và 13, 17 và 19, 29 và 31, 41 và 43).
 
 Bài 10. Giả thuyết Goldbach. Mọi số chẵn lớn hơn 2 đều viết được thành tổng của hai số nguyên tố. Viết hàm goldbach(n) trả về số nguyên tố p nhỏ nhất sao cho n - p cũng là số nguyên tố. Chạy thử: 28 → 5 (vì 28 = 5 + 23); 100 → 3 (100 = 3 + 97); 4 → 2 (4 = 2 + 2).
