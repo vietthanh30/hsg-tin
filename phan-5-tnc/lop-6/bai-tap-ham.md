@@ -49,7 +49,7 @@ Viết hàm `ucln(a, b)` trả về ước chung lớn nhất của hai số ngu
 
 ## Bài 2. CB002 – BCNN
 
-Viết hàm `bcnn(a, b)` trả về bội chung nhỏ nhất của a và b, có gọi lại hàm `ucln` ở Bài 1.
+Viết hàm `bcnn(a, b)` trả về bội chung nhỏ nhất của a và b.
 
 **Input:** Một dòng hai số nguyên a, b (1 ≤ a, b ≤ 10⁹).
 

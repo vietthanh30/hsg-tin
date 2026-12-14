@@ -1,6 +1,6 @@
 Bài 1. UCLN. Viết hàm ucln(a, b) trả về ước chung lớn nhất của hai số nguyên dương theo thuật toán Euclid. Chạy thử: ucln(48, 18) → 6; ucln(17, 5) → 1.
 
-Bài 2. BCNN. Viết hàm bcnn(a, b) trả về bội chung nhỏ nhất, có gọi lại hàm ucln ở Bài 1. Chạy thử: bcnn(4, 6) → 12; bcnn(12, 18) → 36.
+Bài 2. BCNN. Viết hàm bcnn(a, b) trả về bội chung nhỏ nhất của hai số nguyên dương. Chạy thử: bcnn(4, 6) → 12; bcnn(12, 18) → 36.
 
 Bài 3. Kiểm tra số nguyên tố. Viết hàm la_nguyen_to(n) trả về True nếu n là số nguyên tố, ngược lại trả về False. Chạy thử: 1 → False; 2 → True; 17 → True; 21 → False; 97 → True.
 
