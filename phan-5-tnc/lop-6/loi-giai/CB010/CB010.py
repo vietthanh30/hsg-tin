@@ -17,7 +17,6 @@ def goldbach(n):
     return -1
 
 
-t = int(input())
-for _ in range(t):
-    n = int(input())
-    print(goldbach(n))
+n = int(input())
+
+print(goldbach(n))

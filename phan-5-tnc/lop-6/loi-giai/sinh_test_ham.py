@@ -89,24 +89,15 @@ SO_NT = [
     nhieu([], 50, nt_lon),
 ]
 
-GOLD = [
-    [28, 100, 4], [4, 6, 8, 10, 12, 14, 16, 18, 20, 22], list(range(4, 202, 2))[:100],
-    nhieu([], 100, lambda: 2 * r(2, 500)), nhieu([], 100, lambda: 2 * r(2, 5 * 10 ** 5)),
-    nhieu([10 ** 6, 10 ** 6 - 2], 98, lambda: 2 * r(4 * 10 ** 5, 5 * 10 ** 5)), [],
-    nhieu([], 100, lambda: 2 * r(2, 5 * 10 ** 5)), nhieu([], 100, lambda: 2 * r(2, 5 * 10 ** 5)), [],
-]
-
-
 def gold(n):
     for p in DS_NT:
         if NT[n - p]:
             return p
 
 
-# Thêm các số có p lớn nhất vào test 7 và 10
+# Các số có p lớn nhất (khó nhất) trong giới hạn
 TOT = sorted(range(4, 10 ** 6 + 1, 2), key=gold, reverse=True)
-GOLD[6] = TOT[:100]
-GOLD[9] = TOT[:50] + nhieu([], 50, lambda: 2 * r(2, 5 * 10 ** 5))
+GOLD = [28, 100, 4, 6, TOT[0], TOT[1], TOT[2], 10 ** 6, 2 * r(2, 5 * 10 ** 5), 2 * r(2, 5 * 10 ** 5)]
 
 
 def bai_cap(k):
@@ -127,7 +118,7 @@ INP = {
     'CB008': [f'{n}\n' for n in [360, 1001, 97, 2, 1024, 999999937, MAX, 2 * 3 * 5 * 7 * 11 * 13 * 17 * 19 * 23,
                                   31607 * 31627, 4 * 999983]],
     'CB009': [f'{n}\n' for n in [50, 1, 4, 5, 7, 13, 100, 1000, 9973, 10000]],
-    'CB010': mot(GOLD),
+    'CB010': [f'{n}\n' for n in GOLD],
 }
 
 
@@ -144,7 +135,7 @@ def dap_an(ma, inp):
     if ma == 'CB003':
         return '\n'.join('YES' if la_nt(int(s)) else 'NO' for s in dong[1:int(dong[0]) + 1])
     if ma == 'CB010':
-        return '\n'.join(str(gold(int(s))) for s in dong[1:int(dong[0]) + 1])
+        return str(gold(int(dong[0])))
     if ma == 'CB006':
         return str(sum(1 for p in DS_NT if p <= int(dong[0])))
     if ma == 'CB007':
@@ -172,18 +163,18 @@ def dap_an(ma, inp):
 
 def kiem_tra(ma, inp):
     dong = inp.split('\n')
-    if ma in ('CB001', 'CB002', 'CB003', 'CB004', 'CB005', 'CB010'):
+    if ma in ('CB001', 'CB002', 'CB003', 'CB004', 'CB005'):
         t = int(dong[0])
         lim = 50 if ma == 'CB003' else 100
         assert 1 <= t <= lim and len(dong) == t + 2
         for s in dong[1:t + 1]:
             v = list(map(int, s.split()))
-            if ma == 'CB010':
-                assert 4 <= v[0] <= 10 ** 6 and v[0] % 2 == 0
-            else:
-                assert all(1 <= x <= MAX for x in v)
+            assert all(1 <= x <= MAX for x in v)
     elif ma in ('CB006', 'CB009'):
         assert 1 <= int(dong[0]) <= 10 ** 4
+    elif ma == 'CB010':
+        n = int(dong[0])
+        assert 4 <= n <= 10 ** 6 and n % 2 == 0
     elif ma == 'CB008':
         assert 2 <= int(dong[0]) <= MAX
     else:

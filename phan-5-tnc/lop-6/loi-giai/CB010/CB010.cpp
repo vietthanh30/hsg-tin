@@ -22,13 +22,9 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int t;
-    cin >> t;
+    int n;
+    cin >> n;
 
-    while (t--) {
-        int n;
-        cin >> n;
-        cout << goldbach(n) << '\n';
-    }
+    cout << goldbach(n) << '\n';
     return 0;
 }

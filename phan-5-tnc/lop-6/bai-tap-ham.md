@@ -1,6 +1,6 @@
 # Tin nâng cao lớp 6 – Bài tập hàm (UCLN, BCNN, số nguyên tố)
 
-Đề gốc: [`Python_bai_tap_ham.txt`](Python_bai_tap_ham.txt) (10 bài, yêu cầu viết hàm và chạy thử). Để chấm tự động, mỗi bài bổ sung khuôn dạng dữ liệu vào/ra, giới hạn và ví dụ; **chương trình vẫn phải viết đúng hàm đề yêu cầu** rồi gọi hàm đó trong phần chính. Các bài có nhiều lần chạy thử (Bài 1–5, 10) đọc T bộ dữ liệu – mỗi bộ là một lần gọi hàm. Hàm trả về `True`/`False` thì in `YES`/`NO`.
+Đề gốc: [`Python_bai_tap_ham.txt`](Python_bai_tap_ham.txt) (10 bài, yêu cầu viết hàm và chạy thử). Để chấm tự động, mỗi bài bổ sung khuôn dạng dữ liệu vào/ra, giới hạn và ví dụ; **chương trình vẫn phải viết đúng hàm đề yêu cầu** rồi gọi hàm đó trong phần chính. Các bài có nhiều lần chạy thử (Bài 1–5) đọc T bộ dữ liệu – mỗi bộ là một lần gọi hàm. Hàm trả về `True`/`False` thì in `YES`/`NO`.
 
 Lời giải C++ và Python ở [`loi-giai/`](loi-giai/), mỗi bài 10 test sinh bằng [`loi-giai/sinh_test_ham.py`](loi-giai/sinh_test_ham.py). 
 
@@ -252,15 +252,17 @@ Hai số nguyên tố hơn kém nhau 2 đơn vị gọi là cặp sinh đôi, v�
 
 Mọi số chẵn lớn hơn 2 đều viết được thành tổng của hai số nguyên tố. Viết hàm `goldbach(n)` trả về số nguyên tố p nhỏ nhất sao cho n − p cũng là số nguyên tố.
 
-**Input:** Dòng đầu là T (1 ≤ T ≤ 100). T dòng tiếp theo, mỗi dòng một số chẵn n (4 ≤ n ≤ 10⁶).
+**Input:** Một số chẵn n (4 ≤ n ≤ 10⁶).
 
-**Output:** T dòng, dòng thứ i là `goldbach(n)` của số thứ i.
+**Output:** `goldbach(n)` – số nguyên tố p nhỏ nhất mà n − p cũng là số nguyên tố.
 
 **Ví dụ:**
 
 | Input | Output | Giải thích |
 |---|---|---|
-| 3<br>28<br>100<br>4 | 5<br>3<br>2 | 28 = 5 + 23<br>100 = 3 + 97<br>4 = 2 + 2 |
+| 28 | 5 | 28 = 5 + 23 |
+| 100 | 3 | 100 = 3 + 97 |
+| 4 | 2 | 4 = 2 + 2 |
 
 <details><summary>💡 Hướng giải (bấm để xem — tự làm trước!)</summary>
 
