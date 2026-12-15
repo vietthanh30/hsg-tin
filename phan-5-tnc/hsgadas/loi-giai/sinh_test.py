@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-# Sinh test cho 5 bài HSG ADAS (NGUYENTO, PHANBIET, DAYTANG, DAYCON, DOANCON): đáp án tính bằng
+# Sinh test cho 6 bài HSG ADAS (NGUYENTO, PHANBIET, DAYTANG, DAYCON, DOANCON, DOANCHIA): đáp án tính bằng
 # vét cạn độc lập trong file này rồi đối chiếu với <MA>.cpp và <MA>.py.
-#   python3 phan-5-tnc/hsgadas/loi-giai/sinh_test.py
+#   python3 phan-5-tnc/hsgadas/loi-giai/sinh_test.py [MA ...]   (không ghi mã: sinh lại tất cả)
 import os
 import random
 import subprocess
+import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 INC = os.path.join(ROOT, '..', '..', '..', 'scripts', 'include')
@@ -61,6 +62,27 @@ def da_doancon(a):
     return f'{dau}\n{best}'
 
 
+def da_doanchia(a):
+    n = len(a)
+    if n <= 2000:
+        # Vét cạn mọi đoạn (i, r)
+        dem = 0
+        for i in range(n):
+            s = 0
+            for r in range(i, n):
+                s += a[r]
+                if s % n == 0:
+                    dem += 1
+        return str(dem)
+    # n lớn: đếm các cặp tổng tiền tố bằng nhau theo modulo n (công thức C(k, 2))
+    from collections import Counter
+    s, du = 0, [0]
+    for x in a:
+        s += x
+        du.append(s % n)
+    return str(sum(k * (k - 1) // 2 for k in Counter(du).values()))
+
+
 # ---------- Sinh test ----------
 def t_nguyento():
     ds = [[2, 4], [7, 13, 27, 13, 29], [1], [2], [1, 1, 1, 4, 6, 8, 9], [999983, 999979, 999981, 1000 * 999 + 1]]
@@ -114,8 +136,21 @@ def t_doancon():
     return [(ghep(len(a), a), da_doancon(a)) for a in ds]
 
 
+def t_doanchia():
+    M = 10 ** 9
+    ds = [[3, 1, 4, 1, 5], [2, 4, 1, 3], [7], [-3, 3], [0] * 100,
+          [R.randint(-10, 10) for _ in range(100)]]                                     # 50%: n <= 100
+    ds += [[R.randint(-M, M) for _ in range(1000)], [R.choice([-M, M]) for _ in range(997)],
+           [R.randint(1, 5) for _ in range(1000)]]                                      # 25%: n <= 1000
+    n = 10 ** 5
+    ds += [[R.randint(-M, M) for _ in range(n)], [n * R.randint(-10 ** 4, 10 ** 4) for _ in range(n)],
+           [R.choice([M, -M, 1, -1]) for _ in range(n - 1)]]                            # 25%: n <= 10^5
+    # [0..]: n·10^4 chia hết cho n, mọi đoạn đều thỏa mãn – kết quả n(n+1)/2 ≈ 5·10^9 vượt int
+    return [(ghep(len(a), a), da_doanchia(a)) for a in ds]
+
+
 TEST = {'NGUYENTO': t_nguyento, 'PHANBIET': t_phanbiet, 'DAYTANG': t_daytang,
-        'DAYCON': t_daycon, 'DOANCON': t_doancon}
+        'DAYCON': t_daycon, 'DOANCON': t_doancon, 'DOANCHIA': t_doanchia}
 
 
 def chay(cmd, inp):
@@ -129,6 +164,8 @@ def chuan(s):
 def main():
     os.makedirs(BUILD, exist_ok=True)
     for ma, sinh in TEST.items():
+        if len(sys.argv) > 1 and ma not in sys.argv[1:]:
+            continue
         exe = os.path.join(BUILD, ma)
         subprocess.run(['g++', '-std=c++17', '-O2', f'-I{INC}', os.path.join(ROOT, ma, f'{ma}.cpp'), '-o', exe], check=True)
         d = os.path.join(ROOT, ma, 'tests')

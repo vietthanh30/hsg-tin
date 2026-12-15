@@ -1,10 +1,10 @@
-# HSG ADAS – 5 bài mảng một chiều
+# HSG ADAS – 6 bài mảng một chiều
 
 Đề gốc (ảnh) đọc/ghi file `.INP/.OUT`; dưới đây giữ nguyên yêu cầu, bổ sung chỗ đề còn thiếu (giới hạn, cách chọn khi có nhiều đáp án, ví dụ). Lời giải C++ và Python ở [`loi-giai/`](loi-giai/), mỗi bài 10–12 test sinh bằng [`loi-giai/sinh_test.py`](loi-giai/sinh_test.py) (đáp án tính bằng vét cạn độc lập rồi đối chiếu với cả hai lời giải).
 
-Trên HSG Judge: bài `nguyento`, `phanbiet`, `daytang`, `daycon`, `doancon`, nhóm **HSG ADAS**, do giáo viên `gv_linhtl` (Trần Thị Linh) tạo. Trên hệ thống mọi bài **đọc từ bàn phím, ghi ra màn hình**, giới hạn 1 giây (Python 3 giây), 256 MB, 100 điểm, có điểm từng test.
+Trên HSG Judge: bài `nguyento`, `phanbiet`, `daytang`, `daycon`, `doancon`, `doanchia`, nhóm **HSG ADAS**, do giáo viên `gv_linhtl` (Trần Thị Linh) tạo. Trên hệ thống mọi bài **đọc từ bàn phím, ghi ra màn hình**, giới hạn 1 giây (Python 3 giây), 256 MB, 100 điểm, có điểm từng test.
 
-Nạp lại (sau khi sửa đề/test): dựng gói `bai.json` + `tests/<MA>/` + `loigiai/` rồi chạy trên máy chủ [`hsg-judge/vnoj/nap-bai/nap_bai_gv.py`](../../hsg-judge/vnoj/nap-bai/nap_bai_gv.py) `<gói> gv_linhtl` – tạo bài như trên web (giáo viên là người quản lý bài, bộ test tải qua *Sửa dữ liệu test*), giáo viên sửa tiếp được trên web; nộp thử lời giải mẫu bằng tài khoản giáo viên. Lần nạp 12/12/2026: 10/10 lời giải (C++ và Python) AC.
+Nạp lại (sau khi sửa đề/test): dựng gói `bai.json` + `tests/<MA>/` + `loigiai/` rồi chạy trên máy chủ [`hsg-judge/vnoj/nap-bai/nap_bai_gv.py`](../../hsg-judge/vnoj/nap-bai/nap_bai_gv.py) `<gói> gv_linhtl` – tạo bài như trên web (giáo viên là người quản lý bài, bộ test tải qua *Sửa dữ liệu test*), giáo viên sửa tiếp được trên web; nộp thử lời giải mẫu bằng tài khoản giáo viên. Lần nạp 12/12/2026: 10/10 lời giải (C++ và Python) AC; DOANCHIA nạp 15/12/2026: 2/2 AC.
 
 | Bài | Mã | Tên bài | Kiến thức |
 |---|---|---|---|
@@ -13,6 +13,7 @@ Nạp lại (sau khi sửa đề/test): dựng gói `bai.json` + `tests/<MA>/` +
 | 3 | DAYTANG | Dãy tăng | Dãy con liên tục, đếm độ dài |
 | 4 | DAYCON | Đoạn con dài nhất | Dãy con liên tục, đếm độ dài |
 | 5 | DOANCON | Đoạn con | Hai con trỏ |
+| 6 | DOANCHIA | Đoạn con chia hết | Tổng tiền tố, đếm số dư |
 
 ---
 
@@ -163,5 +164,43 @@ Cho dãy A gồm N số nguyên dương (0 < N ≤ 10³). Một đoạn con củ
 - Chỉ số đánh từ 1. Cập nhật khi độ dài **lớn hơn hẳn** để giữ đoạn đầu tiên.
 
 → [Lời giải C++](loi-giai/DOANCON/DOANCON.cpp) · [Lời giải Python](loi-giai/DOANCON/DOANCON.py)
+
+</details>
+
+---
+
+## Bài 6. DOANCHIA – Đoạn con chia hết
+
+Nguyên lí Dirichlet cho một kết quả đẹp: trong n số nguyên bất kỳ a<sub>1</sub>, a<sub>2</sub>, …, a<sub>n</sub> luôn tồn tại một số hoặc một vài số đứng liên tiếp có tổng chia hết cho n. Bạn An muốn biết có tất cả bao nhiêu đoạn như vậy.
+
+**Yêu cầu:** Đếm số cặp chỉ số (i, r) với 1 ≤ i ≤ r ≤ n sao cho tổng a<sub>i</sub> + a<sub>i+1</sub> + … + a<sub>r</sub> chia hết cho n.
+
+**Input** (file gốc `DOANCHIA.INP`)
+- Dòng thứ nhất ghi số nguyên dương n (n ≤ 10⁵).
+- Dòng thứ hai ghi n số nguyên a<sub>1</sub>, a<sub>2</sub>, …, a<sub>n</sub> (|a<sub>i</sub>| ≤ 10⁹), các số cách nhau ít nhất một dấu cách.
+
+**Output** (file gốc `DOANCHIA.OUT`): Một số nguyên duy nhất là số đoạn tìm được.
+
+**Ví dụ:**
+
+| Input | Output | Giải thích |
+|---|---|---|
+| 5<br>3 1 4 1 5 | 4 | Có 4 đoạn (i, r) thỏa mãn:<br>(2, 3): 1 + 4 = 5<br>(3, 4): 4 + 1 = 5<br>(3, 5): 4 + 1 + 5 = 10<br>(5, 5): 5 |
+| 4<br>2 4 1 3 | 3 | Có 3 đoạn (i, r) thỏa mãn:<br>(2, 2): 4<br>(2, 4): 4 + 1 + 3 = 8<br>(3, 4): 1 + 3 = 4 |
+
+**Ràng buộc:**
+- Có 50% số test thỏa mãn n ≤ 100.
+- Có 25% số test khác thỏa mãn n ≤ 1000.
+- 25% số test còn lại không có ràng buộc gì thêm.
+
+<details><summary>💡 Hướng giải (bấm để xem – tự làm trước!)</summary>
+
+- **n ≤ 1000** – vét cạn O(n²): với mỗi i, cộng dồn s từ a<sub>i</sub> đến a<sub>r</sub>, đếm khi `s % n == 0`.
+- **n ≤ 10⁵** – tổng tiền tố: đặt s<sub>0</sub> = 0, s<sub>r</sub> = a<sub>1</sub> + … + a<sub>r</sub>. Đoạn (i, r) thỏa mãn ⇔ s<sub>i−1</sub> và s<sub>r</sub> có **cùng số dư** khi chia cho n. Duyệt r, `cnt[d]` là số tổng tiền tố trước đó có số dư d: cộng `cnt[s_r mod n]` vào đáp án rồi tăng nó lên. O(n).
+- **Bẫy:**
+  - a<sub>i</sub> có thể âm – trong C++ `%` cho số dư âm, phải lấy `((s % n) + n) % n`.
+  - Kết quả có thể tới n(n + 1)/2 ≈ 5·10⁹ (ví dụ mọi a<sub>i</sub> chia hết cho n) – dùng `long long`.
+
+→ [Lời giải C++](loi-giai/DOANCHIA/DOANCHIA.cpp) · [Lời giải Python](loi-giai/DOANCHIA/DOANCHIA.py)
 
 </details>
