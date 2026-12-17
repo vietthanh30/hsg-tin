@@ -1,6 +1,6 @@
 # Tin nâng cao lớp 6 – Bài tập xâu kí tự
 
-> Các bộ bài lớp 6: **Xâu kí tự** STR001–STR006 (trang này) · **Hàm** CB001–CB010 – UCLN, BCNN, số nguyên tố: [`bai-tap-ham.md`](bai-tap-ham.md).
+> Các bộ bài lớp 6: **Cơ bản** NM001–NM004: [`bai-tap-co-ban.md`](bai-tap-co-ban.md) · **Xâu kí tự** STR001–STR006 (trang này) · **Hàm** CB001–CB010 – UCLN, BCNN, số nguyên tố: [`bai-tap-ham.md`](bai-tap-ham.md).
 
 Đề gốc: [`Python_bai_tap_string.txt`](Python_bai_tap_string.txt) (6 bài, chỉ có yêu cầu). Phần dưới bổ sung khuôn dạng dữ liệu, giới hạn và ví dụ để chấm tự động. Lời giải C++ và Python ở [`loi-giai/`](loi-giai/), mỗi bài 10 test sinh bằng [`loi-giai/sinh_test.py`](loi-giai/sinh_test.py).
 
