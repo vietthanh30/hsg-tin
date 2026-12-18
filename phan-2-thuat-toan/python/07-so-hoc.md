@@ -41,8 +41,11 @@ def ktcp(x):
 **sub 2**
 
 n là số chính phương khi sqrt(n) là số nguyên.
+
 sqrt(9) = 3
+
 sqrt(10) = 3.1622776601
+
 Dùng hàm làm tròn xuống để kiểm tra một số x có là số nguyên hay không?
 
 Trong Python dùng **`math.isqrt(n)`**: trả về phần nguyên của căn bậc hai, **chính xác tuyệt đối** với số bao nhiêu chữ số cũng được. Không dùng `int(math.sqrt(n))`: với n ~ 10¹⁸, số thực `float` chỉ giữ ~16 chữ số nên có thể lệch 1.
@@ -82,12 +85,15 @@ Cho số **N ≤ 10¹⁸**. Cho biết có bao nhiêu số chính phương **≤
 **Cách đơn giản**
 
 Lặp i từ 1 đến n
+
 &nbsp;&nbsp;&nbsp;&nbsp;Kiểm tra i có là số chính phương
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nếu có thì tăng biến đếm.
 
 **Cách tối ưu**
 
 Số lượng số chính phương ≤ n là isqrt(n)
+
 isqrt(20) = 4
 
 **Code Python**
@@ -129,14 +135,19 @@ video k chuso c https://youtu.be/TavQvYc_U-g
 **Giải, sub1**
 
 K chữ số cuối cùng của một số A là A %10ᵏ. Nên output bài toán là Mᴺ % 10ᵏ.
+
 ví dụ: lấy 3 chữ số cuối của M = 2, N = 10. ta lấy 2¹⁰ % 10³ hay 1024 % 1000 được 024
+
 tính Mᴺ, sau đó % 10ᴷ.
 
 **giải, sub 2**
 
 Áp dụng tính chất **(A \* B) % C = ((A % C) \* (B % C)) % C**
+
 ví dụ: A = 10¹², B = 10¹⁵, C = 10³
+
 cs = 10ᵏ
+
 res = Mᴺ % cs = (Mᴺ⁻¹\*M) % cs = (Mᴺ⁻¹ % cs)\*(M % cs)) % cs;
 
 ```python
@@ -147,9 +158,13 @@ for i in range(n):
 ```
 
 Chú ý trường hợp:
+
 M = 2; N = 10; K = 3. tìm 3 chữ số cuối của 2¹⁰.
+
 output là 024.
+
 nhưng res cho ra là 24 vì 1024 mod 1000 = 24
+
 Nếu kết quả res chưa đủ k chữ số ta thêm '0' vào trước.
 
 **Code Python mẫu**
@@ -320,8 +335,11 @@ Tìm BCNN của 2 số nguyên dương m và n.
 **cách 1**
 
 NX: m \* n chắc chắn là 1 bội chung của m và n. nên bcnn ≤ m \* n.
+
 tìm các bội của số m và ≤ m \* n lưu vào mảng mm
+
 tìm các bội của số n và ≤ m \* n lưu vào mảng nn
+
 tìm phần tử chung bằng nhau, nhỏ nhất.
 
 **cách 2**
@@ -443,7 +461,9 @@ for i in range(A, B + 1):
 Thuật toán "Sàng nguyên tố" dùng để kiểm tra tính nguyên tố của các số trong phạm vi từ 1 đến max (khoảng 10⁷).
 
 Sau khi chạy thuật toán, ta được mảng **p[]** với
+
 **p[i]** &nbsp;&nbsp;= **0** nếu **i** là nguyên tố,
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 1 nếu không phải nguyên tố.
 
 ```
@@ -502,15 +522,21 @@ main()
 ### Bài 39. TONGSLUOC – Tổng số lượng ước
 
 Cho dãy **N** số nguyên **a₁, a₂, …, a_N**. Gọi **d(i)** là số lượng ước của số nguyên **i**.
+
 Hãy tính tổng **S = d(a₁) + d(a₂) + … + d(a_N).**
 
 **Input**
+
 Dòng 1 là số nguyên dương N (N ≤ 10⁶)
+
 Dòng 2 là N số a1, a2, …, aN (1 ≤ aᵢ ≤ 10⁶)
+
 Output: tổng S.
 
 **Giới hạn:**
+
 50% test có **N ≤ 10³.**
+
 50% test có N ≤ 10⁶.
 
 Ví dụ:
@@ -526,6 +552,7 @@ Dùng thuật toán đếm số lượng ước.
 **giải, sub2**
 
 Cải tiến thuật toán sàng nguyên tố để tính mảng d
+
 với d[i] = số lượng ước của số i.
 
 (Code C++ gốc của phần này cho vòng trong chạy tới `j <= n` — số phần tử của dãy — đúng ra phải là `j <= maxx`. Bản Python dưới đây đã sửa.)
@@ -605,14 +632,21 @@ Một nhà toán học đang làm việc với các số nguyên tố cần sự
 **giải, sàng trên đoạn, 2019 olp304 k10**
 
 với mỗi đoạn sử dụng cách sàng nguyên tố trên đoạn số nguyên để đếm số số nguyên tố
+
 link cách sàng nguyên tố trên đoạn: https://vnoi.info/wiki/translate/he/Number-Theory-2
+
 dánh dấu các số nguyên tố trong đoạn [L; R]
+
 p[i] = true nếu (i + L) là số nguyên tố.
+
 L = 1e7; R = 1e7 + 50;
+
 bool p[51];
+
 p[0] lưu tính nguyên tố của số 1e7
 
 khởi tạo tất cả là true
+
 với mỗi số nguyên i, thì các bội của i trong đoạn [L; R] được gán false
 
 **Code Python mẫu**
@@ -756,7 +790,9 @@ Cho dãy số **a₁, a₂, …, a_N (N ≤ 10⁵; aᵢ ≤ 5\*10⁶).** Hãy ch
 **giải**
 
 cải tiến lại thuật toán sàng nguyên tố.
+
 p[i] = ước số nguyên tố nhỏ nhất của i
+
 vd: p[6] = 2, p[35] = 5
 
 Khi đã có p[], phân tích n chỉ cần chia liên tiếp: n → n / p[n] → … → 1, số bước chính là tổng số mũ.
@@ -804,8 +840,11 @@ main()
 ## 12. Đếm số lượng ước
 
 nếu số tự nhiên N khi phân tích thừa số nguyên tố có dạng:
+
 N = p1^k1 \* p2^k2 \* … \* px^kx
+
 thì số lượng ước của N là
+
 SL = (k1 + 1) \* (k2 + 1) \* … \* (kx + 1)
 
 vd: n = 600
@@ -823,6 +862,7 @@ n     |    i
 ```
 
 600 = 2³ \* 3¹ \* 5²
+
 có số lượng ước là (3 + 1)\*(1+1)\*(2+1) = 24
 
 ## 13. Đếm số lượng thừa số x trong N! (k3.2)
@@ -830,6 +870,7 @@ có số lượng ước là (3 + 1)\*(1+1)\*(2+1) = 24
 ### Bài 42. CHUSO0 – Đếm chữ số 0 tận cùng của N!
 
 Cho số nguyên dương **N**. Hãy đếm số lượng chữ số **0** tận cùng của **N!.**
+
 Ví dụ: **N = 10**, ta có **10! = 3628800**, có **2** chữ số **0** tận cùng.
 
 **Input**: số nguyên dương **N (N ≤ 10⁵)**
@@ -882,12 +923,19 @@ for i in range(1, n + 1):
 **tối ưu hơn**
 
 234! có bao nhiêu thừa số 5
+
 từ 1 đến 234 có 234 / 5 = 46 số chia hết cho 5, mỗi số này sẽ đóng góp 1 thừa 5
+
 từ 1 đến 234 có 234 / 25 = 9 số chia hết cho 25, mỗi số này sẽ cung cấp thêm 1 thừa số 5 nữa
+
 từ 1 đến 234 có 234 / 125 = 1 số chia hết cho 125, số này cung cấp thêm 1 thừa số 5
+
 từ 1 đến 234 có 234 / 625 = 0
+
 tổng số thừa số 5 là 46 + 9 + 1 = 56 (thừa số)
+
 tổng quát, số thừa số x trong N! là
+
 N/x + N/x² + N/x³ + … + N/xᵏ (N/xᵏ = 0) — các phép chia đều là chia nguyên (`//` trong Python)
 
 ```python
@@ -970,12 +1018,17 @@ print(maxx)
 **cách 2**
 
 phân tích N thành thừa số nguyên tố
+
 N = p1^k1 \* p2^k2 \* … \* px^kx
+
 với các ki là số chẵn thì ta nhân pi^ki vào biến kết quả res.
+
 nếu ki là số lẻ thì ta nhân pi^(ki – 1) vào res
 
 ví dụ:
+
 4200 = 2³ \* 3¹ \* 5² \* 7 = 2² . 2 . 3 . 5² . 7 = (2 . 5)² . 2 . 3. 7
+
 res = 2² \* 3⁰ \* 5² \* 7⁰ = 100
 
 **code**
