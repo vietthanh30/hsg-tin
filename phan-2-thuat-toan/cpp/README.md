@@ -1,6 +1,5 @@
 # PHẦN 2 – THUẬT TOÁN THAM KHẢO
 
-Nội dung phần này là **Cẩm nang thuật toán** (tài liệu lý thuyết dành cho học sinh chuyên Tin – https://oj.chuyentin.pro/contest/thuattoan), chép lại từ bản gốc thành markdown: giữ nguyên đề bài, lời giải, code mẫu C++/Pascal/Python; các hình minh họa được cắt từ bản gốc (thư mục [`hinh/`](../hinh/)).
 
 📕 **Bản gốc dạng PDF:** [thuat_toan_NQV.pdf](../thuat_toan_NQV.pdf) — 123 trang, có mục lục bấm được và bookmark theo chương / bài. Đầu mỗi chương dưới đây có link mở thẳng trang tương ứng trong PDF.
 
@@ -24,5 +23,3 @@ Nội dung phần này là **Cẩm nang thuật toán** (tài liệu lý thuyế
 | [XIV. CTDL nâng cao](14-ctdl-nang-cao.md) | heap (priority queue), segment tree | QBHEAP, QUERY | DOANTOT, DD |
 
 **Cách học mỗi chương:** đọc đề → tự làm sub 1 → đọc phần giải và code mẫu → làm các bài trong bộ đề ở cột cuối → so với lời giải ở [Phần 3](../../phan-3-phan-dang-de/README.md).
-
-**Luyện đề thi thử:** làm đề trọn vẹn 150 phút ở [Phần 4](../../phan-4-de-thi/README.md) — Đề kiểm tra số 2 dùng [Chương VII](07-so-hoc.md) (CDIV) và [Chương X](10-quy-hoach-dong.md) (GIFT, GAME).
