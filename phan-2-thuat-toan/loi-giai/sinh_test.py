@@ -581,7 +581,13 @@ def sinh(ma):
         os.remove(os.path.join(d, f))
     inps = doc_vi_du(ma)[:3]
     for i in range(len(inps), SO_TEST):
-        inps.append(G[ma]((i - len(doc_vi_du(ma)[:3])) / max(1, SO_TEST - 1 - len(doc_vi_du(ma)[:3]))))
+        t = (i - len(doc_vi_du(ma)[:3])) / max(1, SO_TEST - 1 - len(doc_vi_du(ma)[:3]))
+        inp = G[ma](t)
+        for _ in range(100):            # tránh test trùng (vd. TIMUOC từng có test 08 = 09)
+            if inp not in inps:
+                break
+            inp = G[ma](t)
+        inps.append(inp)
     for i, inp in enumerate(inps, 1):
         p = subprocess.run(cmd, input=inp, capture_output=True, text=True, timeout=120, cwd=BUILD)
         if p.returncode != 0:
