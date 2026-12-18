@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-# Sinh test cho 6 bài HSG ADAS (NGUYENTO, PHANBIET, DAYTANG, DAYCON, DOANCON, DOANCHIA): đáp án tính bằng
-# vét cạn độc lập trong file này rồi đối chiếu với <MA>.cpp và <MA>.py.
+# Sinh test cho 11 bài HSG ADAS (NGUYENTO, PHANBIET, DAYTANG, DAYCON, DOANCON, DOANCHIA, SOHOC, MISTAKE, BHK,
+# CHIAQUA, HUMBERGER): đáp án tính bằng vét cạn độc lập trong file này rồi đối chiếu với <MA>.cpp và <MA>.py.
 #   python3 phan-5-tnc/hsgadas/loi-giai/sinh_test.py [MA ...]   (không ghi mã: sinh lại tất cả)
 import os
 import random
 import subprocess
 import sys
+from collections import Counter
+from itertools import product
+from math import gcd
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 INC = os.path.join(ROOT, '..', '..', '..', 'scripts', 'include')
 BUILD = os.path.join(ROOT, '..', '..', '..', '.build', 'hsgadas')
 R = random.Random('hsg-adas')
+RK = random.Random()   # dùng cho bài 7–11, đặt lại hạt giống theo mã bài nên sinh riêng từng bài vẫn ra test cũ
 
 
 def ghep(*dong):
@@ -75,12 +79,88 @@ def da_doanchia(a):
                     dem += 1
         return str(dem)
     # n lớn: đếm các cặp tổng tiền tố bằng nhau theo modulo n (công thức C(k, 2))
-    from collections import Counter
     s, du = 0, [0]
     for x in a:
         s += x
         du.append(s % n)
     return str(sum(k * (k - 1) // 2 for k in Counter(du).values()))
+
+
+def da_sohoc(n):
+    # Đếm ước theo từng cặp (i, n / i)
+    dem = sum(1 if i * i == n else 2 for i in range(1, int(n ** 0.5) + 1) if n % i == 0)
+    return str(int(dem == 3))
+
+
+def da_mistake(a, b):
+    # Thử mọi cách chép nhầm từng chữ số 5, 6
+    def cach(x):
+        return [int(''.join(t)) for t in product(*('56' if c in '56' else c for c in str(x)))]
+    ca, cb = cach(a), cach(b)
+    return f'{min(ca) + min(cb)} {max(ca) + max(cb)}'
+
+
+def da_bhk(n):
+    # Duyệt mọi bội của n không quá 10^9
+    return str(next((s for s in range(n, 10 ** 9 + 1, n) if set(str(s)) <= set('720')), 0))
+
+
+def da_chiaqua(a):
+    s = sum(a)
+    if s <= 2 * 10 ** 6:
+        # Balo trên toàn bộ các tổng: bit w của d bằng 1 nếu chọn được tổng w
+        d = 1
+        for x in a:
+            d |= d << x
+        return str(min(abs(s - 2 * w) for w in range(s + 1) if d >> w & 1))
+    g = gcd(*a)
+    dem = Counter(x // g for x in a)
+    if len(dem) <= 2:
+        # Nhiều nhất hai loại giá trị: thử mọi số lượng loại 1 (u món) và loại 2 (v món) cho bạn thứ nhất
+        (x, p), (y, q) = (list(dem.items()) + [(1, 0)])[:2]
+        return str(g * min(abs((2 * u - p) * x + (2 * v - q) * y) for u in range(p + 1) for v in range(q + 1)))
+    # Nhiều giá trị khác nhau: chia tham lam rồi đổi chỗ ngẫu nhiên đến khi chênh lệch bằng cận dưới
+    # (tổng lẻ thì ít nhất là 1, tổng chẵn thì ít nhất là 0; tính sau khi chia cho ước chung lớn nhất)
+    b = [x // g for x in a]
+    can = sum(b) % 2
+    P, Q = [], []
+    for x in sorted(b, reverse=True):
+        (P if sum(P) <= sum(Q) else Q).append(x)
+    while True:
+        lech = sum(P) - sum(Q)
+        if abs(lech) == can:
+            return str(g * can)
+        # Đổi P[i] với Q[j] làm chênh lệch giảm 2(P[i] - Q[j])
+        vt = {y: j for j, y in enumerate(Q)}
+        for i, x in enumerate(P):
+            for dich in (can, -can):
+                j = vt.get(x - (lech - dich) // 2)
+                if j is not None:
+                    break
+            if j is not None:
+                break
+        else:
+            i, j = RK.randrange(len(P)), RK.randrange(len(Q))
+        P[i], Q[j] = Q[j], P[i]
+
+
+def da_humberger(bo):
+    kq = []
+    for s, co, gia, r in bo:
+        can = [s.count(c) for c in 'BXP']
+
+        def tien(x):
+            return sum(max(0, c * x - d) * g for c, d, g in zip(can, co, gia))
+        # Nhảy dần bước 2^k; tien(x) không giảm nên tien(x) <= r < tien(x + 1) chứng tỏ x lớn nhất
+        x = 0
+        for k in range(41, -1, -1):
+            if tien(x + 2 ** k) <= r:
+                x += 2 ** k
+        assert tien(x) <= r < tien(x + 1)
+        if x <= 2000:
+            assert x == sum(tien(y) <= r for y in range(1, 2002))
+        kq.append(str(x))
+    return '\n'.join(kq)
 
 
 # ---------- Sinh test ----------
@@ -149,8 +229,64 @@ def t_doanchia():
     return [(ghep(len(a), a), da_doanchia(a)) for a in ds]
 
 
+def t_sohoc():
+    # 31607 là số nguyên tố lớn nhất có bình phương không quá 10^9
+    ds = [25, 1, 4, 12, 36, 0, 999983, 31607 ** 2, 31608 ** 2, 10 ** 9, 31607 * 31601, 173 ** 4]
+    return [(ghep(n), da_sohoc(n)) for n in ds]
+
+
+def t_mistake():
+    ds = [(12, 25), (1, 2), (5, 6), (66, 55), (5566, 6655), (123456, 654321), (70809, 1234),
+          (565656565, 656565656), (999999999, 999999999), (555555555, 666666666)]
+    ds += [tuple(RK.randint(10 ** 8, 10 ** 9 - 1) for _ in range(2)) for _ in range(2)]
+    return [(ghep(f'{a} {b}'), da_mistake(a, b)) for a, b in ds]
+
+
+def t_bhk():
+    ds = [3, 1, 2, 7, 11, 720, 2027, 99999, 499999, 500000]
+    # Một số N ngẫu nhiên có nghiệm và một số N không có nghiệm
+    co = ko = None
+    while co is None or ko is None:
+        n = RK.randint(10 ** 5, 5 * 10 ** 5)
+        if da_bhk(n) == '0':
+            ko = n
+        else:
+            co = n
+    return [(ghep(n), da_bhk(n)) for n in ds + [co, ko]]
+
+
+def t_chiaqua():
+    M = 10 ** 5
+    ds = [[6, 25, 41, 10, 35, 27, 16], [5, 5], [1, 1000], [3, 3, 2, 2, 2],              # 50%: n <= 100, A <= 1000
+          [RK.randint(1, 1000) for _ in range(100)], [1000] * 60 + [999] * 39]
+    ds += [[RK.randint(1, M) for _ in range(1000)], [RK.randint(1, M) for _ in range(10 ** 4)],
+           [M] * 9999, [RK.randint(M - 5000, M) for _ in range(301)],                   # 50%: n <= 10^4, A <= 10^5
+           [7 * RK.randint(1, M // 7) for _ in range(10 ** 4)], [M] * 1001 + [M - 1] * 998]
+    for a in ds:
+        RK.shuffle(a) if a != ds[0] else None
+    return [(ghep(len(a), a), da_chiaqua(a)) for a in ds]
+
+
+def t_humberger():
+    def bo(dai, hi, r):
+        return (''.join(RK.choice('BXP') for _ in range(RK.randint(1, dai))), [RK.randint(0, hi) for _ in range(3)],
+                [RK.randint(1, hi) for _ in range(3)], RK.randint(1, r))
+    G, T = 10 ** 9, 10 ** 12
+    ds = [[('BBBXXP', [6, 4, 1], [1, 2, 3], 4), ('BBP', [1, 10, 1], [1, 10, 1], 21)],    # 50%: m, n, k, t <= 1000
+          [('B', [0, 0, 0], [1000, 1, 1], 999), ('X', [0, 7, 0], [1, 1, 1], 1), ('P', [5, 5, 0], [1, 1, 2], 10)],
+          [bo(5, 10, 100) for _ in range(10)], [bo(100, 1000, 10 ** 5) for _ in range(100)],
+          [bo(100, 1000, T) for _ in range(100)],
+          [('B', [1000, 0, 0], [1, 1, 1], T), ('BXP' * 33 + 'B', [1000] * 3, [1000] * 3, T)],
+          [('B', [G, 0, 0], [1, 1, 1], T), ('BXP', [G] * 3, [1] * 3, T), ('X' * 100, [0, G, 0], [G] * 3, T)],
+          [('BXP' * 33 + 'P', [0] * 3, [G] * 3, T), ('BXP' * 33 + 'P', [G] * 3, [G] * 3, T), ('P', [G, G, 0], [1, 1, G], G - 1)],
+          [bo(3, G, T) for _ in range(100)], [bo(100, G, T) for _ in range(100)],        # 50%: m, n, k, t <= 10^9
+          [bo(10, G, T) for _ in range(1000)], [bo(100, G, T) for _ in range(1000)]]
+    return [(ghep(*[d for s, co, gia, r in b for d in (s, co, gia, r)]), da_humberger(b)) for b in ds]
+
+
 TEST = {'NGUYENTO': t_nguyento, 'PHANBIET': t_phanbiet, 'DAYTANG': t_daytang,
-        'DAYCON': t_daycon, 'DOANCON': t_doancon, 'DOANCHIA': t_doanchia}
+        'DAYCON': t_daycon, 'DOANCON': t_doancon, 'DOANCHIA': t_doanchia,
+        'SOHOC': t_sohoc, 'MISTAKE': t_mistake, 'BHK': t_bhk, 'CHIAQUA': t_chiaqua, 'HUMBERGER': t_humberger}
 
 
 def chay(cmd, inp):
@@ -172,6 +308,7 @@ def main():
         os.makedirs(d, exist_ok=True)
         for f in os.listdir(d):
             os.remove(os.path.join(d, f))
+        RK.seed(ma)
         ds = sinh()
         for i, (inp, dap) in enumerate(ds, 1):
             c = chuan(chay([exe], inp))
