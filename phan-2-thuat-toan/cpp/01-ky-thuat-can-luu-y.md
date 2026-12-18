@@ -76,9 +76,11 @@ void nhap(){
 | | 1 | 2 | 3 | 4 | 5 | … | 1000 |
 
 1) Gọi ***maxx*** là **chỉ số** của phần tử lớn nhất cần tìm, lúc đầu xem a[1] là xâu lớn nhất, khởi tạo ***maxx:=1***;
+
 Duyệt qua a[2], …, a[n], so sánh từng phần tử a[i] với a[maxx], nếu a[i] > a[maxx] thì cập nhật maxx:=i
 
 2) Tương tự đặt ***dmax*** là chỉ số xâu dài nhất cần tìm, lúc đầu xem ***a[1]*** là xâu dài nhất, khởi tạo ***dmax:=1***
+
 Duyệt qua ***a[2], …, a[n],*** so sánh độ dài từng phần tử a[i] với a[dmax], nếu length(a[i]) > length(a[dmax]) thì cập nhật dmax:=i.
 
 **Code c++**

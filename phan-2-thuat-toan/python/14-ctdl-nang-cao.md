@@ -132,6 +132,7 @@ Hệ thống quản lý nhân sự của công ty X cần quản lý thông tin 
 **giải**
 
 video query sub1 c https://youtu.be/XhiAeoamziU
+
 video query sub2 c https://youtu.be/L6pQzxjKVRo
 
 Segment Tree là một cấu trúc dữ liệu được sử dụng rất nhiều trong các kỳ thi, đặc biệt là trong những bài toán xử lý đoạn con phần tử của dãy

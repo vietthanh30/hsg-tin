@@ -32,6 +32,7 @@ Cho **n** số nguyên **a₁, a₂, …, aₙ**. Tìm số nguyên nhỏ nhất
 https://youtu.be/43k9bwkJboI
 
 đếm số lần xuất hiện của mỗi giá trị
+
 tìm giá trị nhỏ nhất xuất hiện 1 lần
 
 **subtask 1**
@@ -80,8 +81,11 @@ int main(){
 <u>**sub 3 (-10⁶ ≤ aᵢ ≤ 10⁶.)**</u>
 
 tính d[], d[i + 1000000] sẽ đếm số lần xuất hiện của giá trị i
+
 vd: số lần xuất hiện của giá trị -3, sẽ được d[-3+1000000] đếm
+
 số lần xuất hiện của giá trị -1000000, sẽ được d[-1000000+1000000] (d[0]) đếm
+
 số lần xuất hiện của giá trị 1000000, sẽ được d[1000000+1000000] (d[2 000 000]) đếm
 
 ```cpp
@@ -181,11 +185,17 @@ Nhập xâu S, xuất ra số lần xuất hiện các chữ cái tiếng anh vi
 https://youtu.be/6KfHgQlvykY
 
 Mỗi ký tự có 1 mã số cố định, gọi là mã ASCII
+
 các ký tự 'A' … 'Z' có mã ascii tương ứng 65 … 90
+
 dùng một mảng d[100] để đếm số lần xuất hiện một kí tự.
+
 d[i] = số lần xuất hiện của ký tự có mã ASCII là i.
+
 Ví dụ: d[65] đếm số chữ 'A', d[66] đếm số chữ 'B', …, d[90] đếm chữ 'Z'
+
 Duyệt các kí tự của ***s***, nếu gặp kí tự là chữ cái viết hoa thì cập nhật phần tử trong d[] tương ứng.
+
 Sau khi cập nhật d[], ta duyệt các ký tự 'A'... 'Z' và xuất ra các kí tự có d[] > 0
 
 **code c mẫu**

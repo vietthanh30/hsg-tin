@@ -29,7 +29,9 @@ https://youtu.be/yHFsLoqT6ro
 **giải sub1**
 
 lặp i từ A đến B
+
 &nbsp;&nbsp;&nbsp;&nbsp;nếu số i chia hết cho C thì
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cộng dồn vào S
 
 **giải, sub2**
@@ -41,7 +43,9 @@ Với dãy số cách đều (cấp số cộng), số sau hơn số trước 1 
 - tổng = (số đầu + số cuối) * số số hạng / 2
 
 Ví dụ dãy 3, 6, 9, 12, 15, 18
+
 số số hạng = (18 – 3) / 3 + 1 = 6
+
 tổng = (3 + 18) * 6 / 2 = 63
 
 quay lại bài toán
@@ -174,6 +178,7 @@ for(int i=1; i ≤ n; i++)
 **sub 2**
 
 số lượng số nguyên dương ≤ N và chia hết cho m chính là n chia lấy thương cho m
+
 Ví dụ: số lượng các bội của 7 mà ≤ 50 là 50 / 7 = 7
 
 **Code**
@@ -224,7 +229,9 @@ Cho ba số nguyên dương **k, a, b**.
 **giải sub1,2**
 
 duyệt i từ a đến b
+
 &nbsp;&nbsp;&nbsp;&nbsp;nếu i chia hết cho k thì
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tăng biến đếm
 
 **code sub1, 2, c++,**
@@ -255,8 +262,11 @@ int main() {
 **giải sub2, dễ, tìm số lượng bội, đoạn con**
 
 gọi slb(n) là số lượng bội của k thuộc đoạn [1..n]
+
 slb(n) = n / k.
+
 số lượng bội của k thuộc đoạn [a…b] là slb(b) – slb(a – 1)
+
 Độ phức tạp: O(1).
 
 **code c++, 2022 ts10 brvt**
@@ -300,9 +310,13 @@ Cho số **N** nguyên dương **(1 ≤ N ≤ 10¹⁰).**
 **giải, đếm bội, tập hợp**
 
 Tính số lượng số chia hết cho 3 hoặc 5 từ 1 đến N bằng cách sử dụng công thức:
+
 Số lượng số chia hết cho 3: ⌊N/3⌋
+
 Số lượng số chia hết cho 5: ⌊N/5⌋
+
 Số lượng số chia hết cho cả 3 và 5 (tức là 15): ⌊N/15⌋
+
 kết quả =⌊N/3⌋+⌊N/5⌋−⌊N/15⌋
 
 **code**
@@ -335,6 +349,7 @@ int main() {
 ### Bài 15. CSCC – Chữ số cuối cùng
 
 Thầy Vinh rất thích các bài toán về lũy thừa. Hôm nay thầy ra cho lớp chuyên Tin khối THCS đề toán sau: "Cho 1 số *N*, in ra chữ số cuối của phép lũy thừa ***1378*** mũ *N* ".
+
 Hãy giúp các bạn đó nhé!
 
 **Input:** Gồm 1 dòng duy nhất chứa số ***n (0 ≤ n ≤ 10⁹).***
@@ -355,6 +370,7 @@ Hãy giúp các bạn đó nhé!
 **giải, sub1**
 
 Tính s = 1378ⁿ
+
 Tìm chữ số cuối = s%10
 
 **code sub1, c++**
@@ -376,13 +392,21 @@ int main(){
 **giải sub2**
 
 Vì chỉ cần lấy chữ số cuối cùng nên ta cũng chỉ quan tâm chữ số 8 cuối cùng của số 1378
+
 1378¹ tận cùng là 8
+
 …..8² tận cùng là 4 (8 × 8 = 64, lấy chữ số 4)
+
 …..8³ tận cùng là 2 (4 × 8 = 32, lấy chữ số 2)
+
 …..8⁴ tận cùng là 6 (2 × 8 = 16, lấy chữ số 6)
+
 …..8⁵ tận cùng là 8 (6 × 8 = 48, lấy chữ số 8)
+
 …..8⁶ tận cùng là 4 (8 × 8 = 64, lấy chữ số 4)
+
 …..8⁷ tận cùng là 2 (4 × 8 = 32, lấy chữ số 2)
+
 …..8⁸ tận cùng là 6 (2 × 8 = 16, lấy chữ số 6)
 
 **Nhận xét**: chữ số cuối chỉ là 4 chữ số 8, 4, 2, 6 lặp lại. Ta xét 4 trường hợp. Chú ý xét riêng trường hợp đặc biệt n = 0 thì 1378⁰ = 1
@@ -430,19 +454,25 @@ Cho số **n (n ≤ 10¹²).** Cho biết dãy số **123…9101112…n** (\*) c
 **Giải, sub1**
 
 Lặp i từ 1 đến n
+
 &nbsp;&nbsp;&nbsp;&nbsp;Đếm số lượng chữ số của số nguyên i
+
 &nbsp;&nbsp;&nbsp;&nbsp;Cộng dồn vào biến tổng
 
 **Giải, sub2**
 
 Ta nhận thấy rằng:
+
 + Với n có 1 chữ số: số lượng chữ số =n-1+1=1(n+1)-1
+
 + Với n có 2 chữ số: số lượng chữ số=2(n-9)+9=2n-9=2n+2-11=2(n+1)-11
+
 + Với n có 3 chữ số: số lượng chữ số=3(n-99)+2(99-9)+9= 3n-99-9=3n+3-111=3(n+1)-111
 
 ……….
 
 Tổng quát khi n có k chữ số thì:
+
 Số lượng chữ số = k*(n+1) - 111…1 (k chữ số 1)
 
 **Code c++**
@@ -501,9 +531,13 @@ video timso2 sub1 py https://youtu.be/ZkOFj2cjzSk
 ```
 
 Sinh ra từng số của dãy cho đến số thứ K
+
 nếu số trước tận cùng là 3
+
 &nbsp;&nbsp;&nbsp;&nbsp;số sau = số trước + 4
+
 nếu không
+
 &nbsp;&nbsp;&nbsp;&nbsp;số sau = số trước + 2
 
 **code py, sub1**
@@ -528,15 +562,23 @@ video timso2 sub2 py https://youtu.be/cCd8hE4NU3M
 Nhận xét: cứ 10 đơn vị ta tạo được 4 số trong dãy.
 
 Nếu k chia hết cho 4, công thức tính số hạng thứ k là:
+
 a = (k // 4) * 10 – 1
+
 ví dụ: k = 12, số hạng thứ 12 là (12 // 4) * 10 – 1 =29
 
 Nếu k không chia hết cho 4, công thức tính số hạng thứ k là:
+
 a = (k // 4) * 10 + phần đơn vị còn thiếu
+
 nếu k chia 4 dư 1, phần đơn vị còn thiếu là 1
+
 nếu k chia 4 dư 2, phần đơn vị còn thiếu là 3
+
 nếu k chia 4 dư 3, phần đơn vị còn thiếu là 7
+
 ví dụ: k = 15, rơi vào trường hợp chia 4 dư 3
+
 a = (15 // 4) * 10 + 7 = 37
 
 **code py, sub2**
@@ -583,6 +625,7 @@ Cho trước một số tự nhiên **x** có **n** chữ số và không có ha
 **Giải, next_permutation**
 
 Đọc số x dạng xâu để sinh ra các hoán vị
+
 Với mỗi hoán vị chuyển thành dạng số và cộng dồn vào tổng
 
 **Code**
@@ -715,8 +758,11 @@ int main(){
 | 5 | 42 + **18** = 6 + 9 + 12 + 15 + 18 = 60 |
 
 **Nhận xét:** số que ở tầng x là 6 + 9 + … + 3\*(x + 1)
+
 = [6 + 3\*(x+1)]\*x/2
+
 = (9+3\*x)\*x/2
+
 = 3\*(3+x)\*x/2
 
 dùng tìm kiếm nhị phân giá trị để tìm tầng cao nhất có thể xây mà tổng số que không vượt quá n.
@@ -783,6 +829,7 @@ video xdx c https://youtu.be/LRmE_2OrkM0
 **Cách đơn giản**
 
 Lặp các số i từ 1 đến N, với mỗi số
+
 &nbsp;&nbsp;&nbsp;&nbsp;kiểm tra tính đối xứng để tăng biến đếm
 
 **code c++**
@@ -817,7 +864,9 @@ i = 5361, tạo ra 2 số 53611635 và 5361635
 Gọi scs là số chữ số của N.
 
 Duyệt i từ 1 đến 10^(scs/2), với mỗi giá trị i:
+
 &nbsp;&nbsp;&nbsp;&nbsp;Sinh ra 2 số đối xứng
+
 &nbsp;&nbsp;&nbsp;&nbsp;Kiểm tra số nào ≤ N thì lấy
 
 **code c++**

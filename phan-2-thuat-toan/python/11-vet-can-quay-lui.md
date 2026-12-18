@@ -33,9 +33,13 @@ https://youtu.be/01ACxYIuOr4
 Ta sử dụng chiến lược vét cạn: xét tất cả các trường hợp có thể.
 
 Xét tất cả các giá trị có thể của x₁
+
 &nbsp;&nbsp;&nbsp;&nbsp;Với mỗi x₁, xét tất cả giá trị có thể của x₂
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Với mỗi x₁, x₂, xét tất cả giá trị có thể của x₃
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Với mỗi x₁, x₂, x₃ xét tất cả giá trị có thể của x₄
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nếu bộ (x₁, x₂, x₃, x₄) thỏa điều kiện thì in ra 1 cách.
 
 ```python
@@ -50,8 +54,11 @@ for x1 in range(m // a + 1):
 ```
 
 Đặc điểm của bài toán:
+
 &nbsp;&nbsp;&nbsp;&nbsp;+ Nghiệm là một tập x = (x₁, x₂, x₃, x₄).
+
 &nbsp;&nbsp;&nbsp;&nbsp;+ Thành phần xᵢ có một tập hữu hạn các khả năng Sᵢ.
+
 &nbsp;&nbsp;&nbsp;&nbsp;+ Điều kiện nghiệm
 
 Chi phí của thuật toán là (m div a)\*(m div b)\*(m div c)\*(m div d).
@@ -189,8 +196,11 @@ main()
 ```
 
 (a₁, a₂, .., aₘ)
+
 (1, 3, 5, 2, 4)
+
 [0,0,0,0,1] → {4}
+
 [1,0,1,1,0] → {1, 5, 2}
 
 ### Bài 57. RUTTIEN3 – Rút tiền 3
@@ -420,7 +430,9 @@ def luythua(a, n):
 ```
 
 Với công thức truy hồi trên để tính a¹⁰, hàm ***luythua*** sẽ gọi lại chính nó với các tham số nhỏ hơn
+
 *luythua(a,10) → luythua(a,9) → ... → luythua(a,1) → luythua(a,0)*
+
 ta phải thực hiện n lần gọi hàm lồng nhau, chi phí cũng như cách trên.
 
 <u>**Chia để trị**</u>
@@ -445,6 +457,7 @@ def lt(a, n):
 ```
 
 Với công thức truy hồi trên để tính a¹⁰, hàm luythua sẽ gọi lại chính như sau:
+
 *luythua(a,10) → luythua(a,5) → luythua(a,2) → luythua(a,1) → luythua(a,0)*
 
 Số lần gọi hàm sẽ ít hơn rất nhiều so với cách trên. Việc "chia" bài toán ra còn phân nửa như trên gọi nôm na là ***"chặt nhị phân"***

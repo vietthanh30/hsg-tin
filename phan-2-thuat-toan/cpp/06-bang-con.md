@@ -155,8 +155,11 @@ tính các phần tử của bảng sau Q truy vấn, rồi maxx
 **sub 1**
 
 với mỗi truy vấn
+
 &nbsp;&nbsp;&nbsp;&nbsp;duyệt qua từng phần tử của bảng con a1 b1 a2 b2
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tăng mỗi phần tử lên 1
+
 tìm giá trị maxx của bảng
 
 **sub 2**
@@ -242,10 +245,15 @@ Cho bảng số nguyên **n x n**. Cho **m** truy vấn, mỗi truy vấn gồm 
 **Giải, sub1**
 
 Đọc các truy vấn x y k
+
 &nbsp;&nbsp;&nbsp;&nbsp;For(int i=x-k;i<=x+k;i++)
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For(int j=y-k;j<=j+k;j++)
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If(abs(i-x)+abd(j-y)<=k)
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;S=s+a[i][j];
+
 &nbsp;&nbsp;&nbsp;&nbsp;Cout<<s;
 
 **giải, sub2**

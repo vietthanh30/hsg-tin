@@ -127,8 +127,11 @@ tính các phần tử của bảng sau Q truy vấn, rồi maxx
 **sub 1**
 
 với mỗi truy vấn
+
 &nbsp;&nbsp;&nbsp;&nbsp;duyệt qua từng phần tử của bảng con a1 b1 a2 b2
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tăng mỗi phần tử lên 1
+
 tìm giá trị maxx của bảng
 
 **sub 2**

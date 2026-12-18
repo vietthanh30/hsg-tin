@@ -35,6 +35,7 @@ Cho 1 dãy **N** số nguyên **a₁, a₂, …, a_N** và số nguyên dương 
 video sorttang c https://youtu.be/5p9dPB0sB68
 
 Dùng hàm **sort(a + 1, a + 1 + n)** để sắp xếp dãy **a₁, a₂, …, a_N** tăng dần.
+
 Dùng hàm **sort(a + 0, a + 0 + n)** để sắp xếp dãy **a₀, a₂, …, a_N₋₁** tăng dần.
 
 **code c++**
@@ -82,10 +83,13 @@ Yêu cầu: **Sắp xếp dãy số giảm dần (phần tử sau ≤ phần t�
 video sortgiam c https://youtu.be/J3xxfKJH8D0
 
 sub 1
+
 dùng thuật toán nổi bọt, bubble sort
 
 sub 2
+
 dùng thuật toán quicksort
+
 dùng hàm sort(), kết hợp với hàm tiêu chí sắp xếp
 
 **code c++**
@@ -140,6 +144,7 @@ Các học sinh được đánh giá theo các tiêu chí như sau:
 **giải c++**
 
 Cách 1 https://youtu.be/muIQl0nzjG8
+
 Cách 2 https://youtu.be/Ff4KxrtSBv0
 
 **Kiểu dữ liệu Struct (cấu trúc)**: dùng để lưu giá trị của đối tượng có nhiều thông tin.
@@ -273,7 +278,9 @@ Cho dãy **a** có **m** số nguyên **a₁, a₂, …, aₘ**. Dãy **b** có 
 https://www.youtube.com/watch?v=DAlcjsT5F1E (phút 16 trở đi)
 
 sub 1: (tìm kiếm tuần tự)
+
 lấy từng phần tử a[i] trong dãy a,
+
 &nbsp;&nbsp;&nbsp;&nbsp;dùng tìm kiếm tuần tự để kiểm tra có xuất hiện trong b hay không?
 
 ```cpp
@@ -289,6 +296,7 @@ for(int i = 1; i ≤ m; i++)
 <u>**Thuật toán**</u>
 
 Sort b[] không giảm.
+
 Duyệt a[], thực hiện tìm kiếm nhị phân từng phần tử a[i] trên mảng b[]
 
 <u>**Cài đặt**</u>
@@ -354,6 +362,7 @@ int main()
 **Giải 2, dùng lệnh lower_bound, upper_bound**
 
 lower_bound(a+1,a+n, x) - a → chỉ số của phần tử nhỏ nhất ≥ x
+
 upper_bound(a+1,a+n, x) – a → chỉ số của phần tử nhỏ nhất > x
 
 **code c mẫu,**

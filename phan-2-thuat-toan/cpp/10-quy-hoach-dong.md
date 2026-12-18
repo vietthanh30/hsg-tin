@@ -54,6 +54,7 @@ https://youtu.be/1jr1JxNPEUo
 **Phương pháp chia để trị:** lập công thức tính kết quả bài toán lớn từ chính kết quả của các bài toán con kích thước nhỏ hơn (công thức truy hồi, đệ quy)
 
 vd:
+
 n! = 1 \* 2 \* … \* (n – 1) \* n
 
 ```
@@ -88,8 +89,11 @@ Các cách leo lên bậc ***i*** sẽ thuộc 1 trong 2 loại:
 Vậy f[i] = f[i – 1] + f[i – 2]
 
 Bài toán cơ sở:
+
 f[2] = 1, bước 1 bước từ bậc 1 lên bậc 2
+
 f[3] = 2, &nbsp;&nbsp;&nbsp;cách 1: bước 1 lần 2 bước,
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cách 2: bước 2 lần 1 bước
 
 ```cpp
@@ -181,6 +185,7 @@ Ví dụ cho dãy a: **2 4 6 1 7**
 **Vét (sub 1)**
 
 x[1..k]: x[i] = j, a[j] phần tử thứ i trong dãy con thỏa đề tìm được.
+
 x[i] = j, x[i - 1] ≤ j ≤ n, a[j] ≥ a[x[i-1]]
 
 **dp (sub 2)**
@@ -190,13 +195,19 @@ video liqlis sub2 https://youtu.be/CkeSzADRBr8
 <u>**Thuật toán**</u>
 
 **Hàm mục tiêu**: Theo cách nghĩ thông thường
+
 f[i] = độ dài dãy con thỏa đề của dãy các phần tử a[1], a[2], …, a[i]. Output f[n].
+
 → khó lập công thức truy hồi.
+
 f[i] = độ dài dãy con thỏa đề của dãy các phần tử a[1], a[2], …, a[i] và <u>**có phần tử cuối là a[i]**</u>.
 
 Ví dụ:
+
 5 <u>**2 3 4**</u> 9 10 <u>**5**</u> 6 7 3
+
 f[7] = 4.
+
 Output = max(f[1],f[2], …,f[n])
 
 **Công thức truy hồi**
@@ -555,6 +566,7 @@ Trong siêu thị có **n** đồ vật, vật thứ **i** có trọng lượng 
 **giải**
 
 **f[i][j]** = tổng giá trị lớn nhất của túi khi xét từ vật **1** đến vật **i** và tổng khối lượng chưa vượt quá **j.**
+
 **Output** = f[n][m]
 
 **Tính f[i][j]** : vật đang xét là vật có trọng lượng **wᵢ**, với trọng lượng của túi không được quá **j**. Có 2 khả năng xảy ra :
@@ -665,7 +677,9 @@ https://youtu.be/j8v_qX5i-AU
 Gọi f[i][j] là độ dài xâu con chung dài nhất của xâu A(i) gồm i kí tự đầu của Avà xâu B(j) gồm j kí tự đầu của B. Ví dụ:
 
 A = <u>a **d c** e **f** g a</u> b c
+
 B = <u>**d c** h **f** k</u> b
+
 f[7][5] = 3
 
 Output = f[m][n], với m là độ dài của xâu A, n là độ dài của xâu B
@@ -679,7 +693,9 @@ Ví dụ: f[8][6] = f[7][5] + 1 (do x[8] = y[6] nên nối thêm 1 kí tự vào
 **f[i][j] = max(f[i-1][j], f[i][j-1]) nếu x[i] <>y[j]**
 
 Ví dụ: f[7][4] = max(f[6][4], f[7][3]) = 3
+
 A = <u>a **d c** e **f** g a</u> b c
+
 B = <u>**d c** h **f**</u> k b
 
 **Cơ sở:** f[0][j] = f[i][0] = 0. (i = 0...m, j=0...n, m, n lần lượt là độ dài của A và B)
@@ -687,7 +703,9 @@ B = <u>**d c** h **f**</u> k b
 **truy vết**
 
 ví dụ:
+
 X='abc1d'
+
 Y='aebfcgd'
 
 ![truy vết bảng f](../hinh/qbstr-truyvet.png)

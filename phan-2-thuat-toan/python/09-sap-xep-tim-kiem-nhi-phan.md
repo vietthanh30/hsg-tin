@@ -37,7 +37,9 @@ Cho 1 dãy **N** số nguyên **a₁, a₂, …, a_N** và số nguyên dương 
 video sorttang c https://youtu.be/5p9dPB0sB68
 
 Dùng **a.sort()** để sắp xếp list a tăng dần tại chỗ, hoặc **sorted(a)** để tạo list mới đã sắp xếp.
+
 List Python đánh số từ 0 nên phần tử thứ K là **a[K − 1]**.
+
 Muốn sắp xếp một đoạn a[l..r]: `a[l:r + 1] = sorted(a[l:r + 1])`.
 
 **Code Python**
@@ -83,10 +85,13 @@ Yêu cầu: **Sắp xếp dãy số giảm dần (phần tử sau ≤ phần t�
 video sortgiam c https://youtu.be/J3xxfKJH8D0
 
 sub 1
+
 dùng thuật toán nổi bọt, bubble sort
 
 sub 2
+
 dùng thuật toán quicksort
+
 dùng hàm `sorted()` với `reverse=True` (hoặc `key=lambda x: -x`)
 
 **Code Python**
@@ -134,6 +139,7 @@ Các học sinh được đánh giá theo các tiêu chí như sau:
 **giải**
 
 Cách 1 https://youtu.be/muIQl0nzjG8
+
 Cách 2 https://youtu.be/Ff4KxrtSBv0
 
 **Tuple (bộ giá trị)**: dùng để lưu giá trị của đối tượng có nhiều thông tin — tương đương `struct` của C++. Muốn đặt tên cho từng trường thì dùng class (xem Phần 1 – Bài 4), nhưng khi thi tuple là đủ và nhanh nhất.
@@ -227,7 +233,9 @@ Cho dãy **a** có **m** số nguyên **a₁, a₂, …, aₘ**. Dãy **b** có 
 https://www.youtube.com/watch?v=DAlcjsT5F1E (phút 16 trở đi)
 
 sub 1: (tìm kiếm tuần tự)
+
 lấy từng phần tử a[i] trong dãy a,
+
 &nbsp;&nbsp;&nbsp;&nbsp;dùng tìm kiếm tuần tự để kiểm tra có xuất hiện trong b hay không?
 
 ```python
@@ -246,6 +254,7 @@ for i in range(m):
 <u>**Thuật toán**</u>
 
 Sort b[] không giảm.
+
 Duyệt a[], thực hiện tìm kiếm nhị phân từng phần tử a[i] trên mảng b[]
 
 <u>**Cài đặt**</u>
@@ -307,7 +316,9 @@ main()
 **Giải 2, dùng thư viện bisect** (tương đương lower_bound, upper_bound của C++)
 
 `bisect_left(b, x)` → chỉ số của phần tử đầu tiên ≥ x (bằng `len(b)` nếu không có)
+
 `bisect_right(b, x)` → chỉ số của phần tử đầu tiên > x
+
 Số phần tử bằng x: `bisect_right(b, x) - bisect_left(b, x)`
 
 **Code Python mẫu**

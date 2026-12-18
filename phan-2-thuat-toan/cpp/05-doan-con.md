@@ -29,13 +29,17 @@ Xét dãy **a** gồm **n** số nguyên **a₁, a₂, …, aₙ** và một s�
 **giải c++**
 
 Tính tổng tất các cả đoạn con có độ dài k, rồi tìm đoạn con có tổng lớn nhất.
+
 gọi s[i] = a[i] + a[i+1] + … + a[i+k-1]
+
 output = max(s[1], s[2], …, s[n – k + 1]
 
 <u>**sub 1**</u>
 
 Lặp i từ 1 đến n – k + 1
+
 &nbsp;&nbsp;&nbsp;&nbsp;Lặp j từ i đến i+k-1 để tính tổng s[i]
+
 Tìm max(s[1], s[2], …, s[n – k + 1]
 
 <u>**sub 2**</u>
@@ -50,7 +54,9 @@ s[i] =                                  = s[i-1] - a[i-1] + a[i +( k – 1)].
 ```
 
 Từ s[2] đến s[n-k+1] tính như sau:
+
 &nbsp;&nbsp;&nbsp;&nbsp;s[i] = s[i-1]-a[i-1]+a[i+ k - 1].
+
 (tổng sau = tổng trước bớt 1 phần tử đầu và thêm 1 phần tử cuối)
 
 ```
@@ -130,6 +136,7 @@ Xét dãy **a** gồm **n** số nguyên **a₁, a₂, …, aₙ xếp theo hìn
 **giải**
 
 Gấp đôi mảng a[] thành một mảng 2\*n phần tử.
+
 Khi đó việc duyệt các đoạn con trên vòng tròn trở thành duyệt các đoạn con trên dãy nằm ngang a.
 
 ```
@@ -215,7 +222,9 @@ https://youtu.be/0wBsZCBh31w
 **sub 1**
 
 đọc từng truy vấn
+
 &nbsp;&nbsp;&nbsp;&nbsp;lặp qua các phần tử trong đoạn con tương ứng với truy vấn
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;để tính tổng
 
 ```cpp
@@ -239,14 +248,19 @@ for(int i=1;i <= q; i++){
 tạo và tính 2 mảng trước:
 
 f[i] là tổng các phần tử từ a[1] đến a[i]
+
 f[i] &nbsp;&nbsp;= <u>**a[1] + a[2] + … + a[i-1]**</u> + a[i]
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= **f[i – 1]** + a[i]
 
 g[i] là tổng các phần tử từ a[i] đến a[n]
+
 g[i] &nbsp;&nbsp;= a[i] + <u>**a[i+1] + … + a[n]**</u>
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= a[i] + **g[i + 1]**
 
 đề bài có thể thay đổi thành đếm, tìm max, min, …
+
 f[i] = max(<u>**a[1], a[2], …, a[i-1]**</u>, a[i]) = max(f[i-1], a[i])
 
 ```cpp
@@ -439,7 +453,9 @@ https://youtu.be/rOzrpPNmjqw
 **cách đơn giản:**
 
 với mỗi truy vấn loại 1
+
 &nbsp;&nbsp;&nbsp;&nbsp;duyệt từ a[x] đến a[y]
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tăng các phần tử lên 1
 
 **cách tối ưu:**

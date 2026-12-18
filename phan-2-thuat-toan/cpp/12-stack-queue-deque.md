@@ -103,7 +103,9 @@ giống như mảng 1 chiều, nhưng chỉ có thể thêm phần tử vào cu�
 ![minh họa stack](../hinh/stack-minhhoa.png)
 
 tạo 1 stack (ngăn xếp) để lưu trữ các số nguyên. và thực hiện q thao tác thuộc 1 trong 2 dạng sau:
+
 1 x: thêm số nguyên x vào stack
+
 0: lấy phần tử trên cùng ra khỏi stack
 
 yêu cầu: với mỗi thao tác 0, xuất giá trị của phần tử vừa lấy ra, nếu không lấy được phần tử nào thì xuất "khong"
@@ -145,7 +147,9 @@ Cho dãy số **a₁, a₂, …, a_N**. Với mỗi phần tử **aᵢ**, tìm d
 | 6<br>3 4 0 1 2 1 | 1 2 1 4 5 4 |
 
 Giới hạn
+
 75% số test có n ≤ 10³.
+
 25% test có n ≤ 10⁵
 
 **Giải**

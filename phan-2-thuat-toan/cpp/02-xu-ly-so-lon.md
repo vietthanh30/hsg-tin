@@ -81,6 +81,7 @@ Khai báo các biến kiểu long long, thực hiện phép cộng bình thườ
 **Giải, sub2**
 
 Khai báo các biến kiểu string, viết hàm cộng để mô phỏng lại phép cộng.
+
 Thực hiện cộng từng cặp chữ số từ phải qua trái theo hàng dọc.
 
 **Code c++, sub2**
@@ -138,6 +139,7 @@ Cho 2 số nguyên dương **a, b (a ≤ 10¹⁰⁰⁰, b ≤ 10⁹)**. Tính **
 **giải, sub1**
 
 Khai báo các biến a, b kiểu long long.
+
 Thực hiện phép nhân 2 số bình thường.
 
 **Giải, sub2**
@@ -154,8 +156,11 @@ Mô phỏng phép nhân hàng dọc. Lấy từng chữ số của số a từ p
 ```
 
 3 * 45 = 135, viết 5 nhớ 13
+
 2 * 45 = 90, cộng 13 bằng 103, viết 3 nhớ 10
+
 1 * 45 = 45, cộng 10 là 55
+
 đáp án 5535
 
 **code c++**

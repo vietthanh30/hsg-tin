@@ -84,6 +84,7 @@ Cho 2 số tự nhiên **A, B**. Tính **A + B.**
 **Giải, sub2**
 
 Giữ hai số dạng xâu, viết hàm cộng để mô phỏng lại phép cộng.
+
 Thực hiện cộng từng cặp chữ số từ phải qua trái theo hàng dọc.
 
 **Code Python, sub2**
@@ -147,8 +148,11 @@ Mô phỏng phép nhân hàng dọc. Lấy từng chữ số của số a từ p
 ```
 
 3 * 45 = 135, viết 5 nhớ 13
+
 2 * 45 = 90, cộng 13 bằng 103, viết 3 nhớ 10
+
 1 * 45 = 45, cộng 10 là 55
+
 đáp án 5535
 
 **Code Python**

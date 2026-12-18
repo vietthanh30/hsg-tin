@@ -72,9 +72,11 @@ a = [input().rstrip("\r\n") for _ in range(n)]   # mỗi dòng một xâu, giữ
 | | 0 | 1 | 2 | 3 | 4 | … | 999 |
 
 1) Gọi ***vt_max*** là **chỉ số** của phần tử lớn nhất cần tìm, lúc đầu xem a[0] là xâu lớn nhất, khởi tạo ***vt_max = 0***;
+
 Duyệt qua a[1], …, a[n-1], so sánh từng phần tử a[i] với a[vt_max], nếu a[i] > a[vt_max] thì cập nhật vt_max = i
 
 2) Tương tự đặt ***dmax*** là chỉ số xâu dài nhất cần tìm, lúc đầu xem ***a[0]*** là xâu dài nhất, khởi tạo ***dmax = 0***
+
 Duyệt qua ***a[1], …, a[n-1],*** so sánh độ dài từng phần tử a[i] với a[dmax], nếu len(a[i]) > len(a[dmax]) thì cập nhật dmax = i.
 
 **Code Python**
