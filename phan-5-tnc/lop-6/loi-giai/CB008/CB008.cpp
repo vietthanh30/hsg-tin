@@ -1,30 +1,23 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// Chia n cho d chừng nào còn chia hết, đếm số mũ
+// Chia n cho d chừng nào còn chia hết, mỗi lần chia in d
 void phan_tich(int n) {
-    cout << n << " =";
     bool dau = true;
     for (int d = 2; 1LL * d * d <= n; d++)
-        if (n % d == 0) {
-            int mu = 0;
-            while (n % d == 0) {
-                n /= d;
-                mu++;
-            }
+        while (n % d == 0) {
             if (!dau)
-                cout << " *";
-            cout << ' ' << d;
-            if (mu > 1)
-                cout << '^' << mu;
+                cout << ' ';
+            cout << d;
             dau = false;
+            n /= d;
         }
 
     // Phần còn lại lớn hơn 1 là một thừa số nguyên tố
     if (n > 1) {
         if (!dau)
-            cout << " *";
-        cout << ' ' << n;
+            cout << ' ';
+        cout << n;
     }
     cout << '\n';
 }

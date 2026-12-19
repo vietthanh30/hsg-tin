@@ -205,25 +205,24 @@ Viết hàm `ucln3(a, b, c)` trả về UCLN của ba số nguyên dương.
 
 ## Bài 8. CB008 – Phân tích ra thừa số nguyên tố
 
-Viết hàm `phan_tich(n)` in ra n dưới dạng tích các thừa số nguyên tố.
+Viết hàm `phan_tich(n)` in ra các thừa số nguyên tố của n.
 
 **Input:** Một số nguyên n (2 ≤ n ≤ 10⁹).
 
-**Output:** Một dòng dạng `n = p1^k1 * p2^k2 * ...` với p1 < p2 < … là các thừa số nguyên tố; số mũ bằng 1 thì không ghi `^1`. Các số, dấu `=` và `*` cách nhau đúng một dấu cách.
+**Output:** Các thừa số nguyên tố của n theo thứ tự tăng dần, thừa số nào xuất hiện bao nhiêu lần thì in bấy nhiêu lần, cách nhau một dấu cách.
 
 **Ví dụ:**
 
-| Input | Output |
-|---|---|
-| 360 | 360 = 2^3 * 3^2 * 5 |
-| 1001 | 1001 = 7 * 11 * 13 |
-| 97 | 97 = 97 |
+| Input | Output | Giải thích |
+|---|---|---|
+| 100 | 2 2 5 5 | 100 = 2 · 2 · 5 · 5 |
+| 101 | 101 | 101 là số nguyên tố |
 
 <details><summary>💡 Hướng giải (bấm để xem — tự làm trước!)</summary>
 
-- Với d = 2, 3, … (khi d × d ≤ n): chừng nào n chia hết cho d thì chia n cho d và tăng số mũ.
-- Hết vòng lặp mà n > 1 thì phần còn lại chính là một thừa số nguyên tố (ví dụ 97, hay 2 · 999983).
-- **Bẫy:** cần lưu lại n ban đầu để in phần `n =`, vì n bị chia nhỏ dần.
+- Với d = 2, 3, … (khi d × d ≤ n): chừng nào n chia hết cho d thì in d rồi chia n cho d.
+- Hết vòng lặp mà n > 1 thì phần còn lại chính là một thừa số nguyên tố, in nốt (ví dụ 101, hay 4 · 999983 → `2 2 999983`).
+- **Bẫy:** cho d chạy tới n (không dừng ở √n) sẽ quá thời gian khi n là số nguyên tố cỡ 10⁹.
 
 → [Lời giải C++](loi-giai/CB008/CB008.cpp) · [Lời giải Python](loi-giai/CB008/CB008.py)
 

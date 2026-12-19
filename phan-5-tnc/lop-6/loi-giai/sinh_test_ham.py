@@ -113,7 +113,7 @@ INP = {
         (24, 36, 60), (1, 1, 1), (5, 10, 15), (7, 14, 9), (100, 100, 100), (MAX, MAX, MAX),
         (r(), r(), r()), (6 * r(1, MAX // 6), 6 * r(1, MAX // 6), 6 * r(1, MAX // 6)),
         (P1, P1, P2), (1000 * r(1, 10 ** 6), 1000 * r(1, 10 ** 6), 1000 * r(1, 10 ** 6))]],
-    'CB008': [f'{n}\n' for n in [360, 1001, 97, 2, 1024, 999999937, MAX, 2 * 3 * 5 * 7 * 11 * 13 * 17 * 19 * 23,
+    'CB008': [f'{n}\n' for n in [100, 101, 360, 2, 1024, 999999937, MAX, 2 * 3 * 5 * 7 * 11 * 13 * 17 * 19 * 23,
                                   31607 * 31627, 4 * 999983]],
     'CB009': [f'{n}\n' for n in [50, 13, 4, 1, 5, 7, 12, 1000, 9973, 10000]],
     'CB010': [f'{n}\n' for n in GOLD],
@@ -139,20 +139,17 @@ def dap_an(ma, inp):
     if ma == 'CB009':
         n = int(dong[0])
         return str(sum(1 for p in DS_NT if p + 2 <= n and NT[p + 2]))
-    n = goc = int(dong[0])
+    n = int(dong[0])
     tich = []
     for p in DS_NT:
         if p * p > n:
             break
-        mu = 0
         while n % p == 0:
             n //= p
-            mu += 1
-        if mu:
-            tich.append(f'{p}^{mu}' if mu > 1 else str(p))
+            tich.append(str(p))
     if n > 1:
         tich.append(str(n))
-    return f'{goc} = ' + ' * '.join(tich)
+    return ' '.join(tich)
 
 
 def kiem_tra(ma, inp):
