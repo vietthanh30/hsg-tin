@@ -1,10 +1,12 @@
-# HSG ADAS – 11 bài
+# HSG ADAS – 35 bài
+
+File này gồm bài 1–11. **Bài 12–35** (24 bài ôn thi HSG 9 theo 7 chủ đề: đếm tần suất, cộng dồn, mảng hiệu, cửa sổ trượt, sắp xếp, tìm kiếm nhị phân, hai con trỏ) ở [bai-tap-hsg-9.md](bai-tap-hsg-9.md).
 
 Bài 1–6 về mảng một chiều (đề gốc là ảnh), bài 7–11 lấy từ file *Đề luyện.docx*. Đề gốc đọc/ghi file `.INP/.OUT`; dưới đây giữ nguyên yêu cầu, bổ sung chỗ đề còn thiếu (giới hạn, cách chọn khi có nhiều đáp án, ví dụ). Lời giải C++ và Python ở [`loi-giai/`](loi-giai/), mỗi bài 10–12 test sinh bằng [`loi-giai/sinh_test.py`](loi-giai/sinh_test.py) (đáp án tính bằng vét cạn độc lập rồi đối chiếu với cả hai lời giải).
 
 Trên HSG Judge: bài `nguyento`, `phanbiet`, `daytang`, `daycon`, `doancon`, `doanchia`, `sohoc`, `mistake`, `bhk`, `chiaqua`, `humberger`, nhóm **HSG ADAS**, do giáo viên `gv_linhtl` (Trần Thị Linh) tạo. Trên hệ thống mọi bài **đọc từ bàn phím, ghi ra màn hình**, giới hạn 1 giây (Python 3 giây), 256 MB, 100 điểm, có điểm từng test.
 
-Nạp lại (sau khi sửa đề/test): dựng gói `bai.json` + `tests/<MA>/` + `loigiai/` rồi chạy trên máy chủ [`hsg-judge/vnoj/nap-bai/nap_bai_gv.py`](../../hsg-judge/vnoj/nap-bai/nap_bai_gv.py) `<gói> gv_linhtl` – tạo bài như trên web (giáo viên là người quản lý bài, bộ test tải qua *Sửa dữ liệu test*), giáo viên sửa tiếp được trên web; nộp thử lời giải mẫu bằng tài khoản giáo viên. Lần nạp 12/12/2026: 10/10 lời giải (C++ và Python) AC; DOANCHIA nạp 15/12/2026: 2/2 AC; bài 7–11 nạp 17/12/2026: 10/10 AC.
+Nạp lại (sau khi sửa đề/test): dựng gói `bai.json` + `tests/<MA>/` + `loigiai/` rồi chạy trên máy chủ [`hsg-judge/vnoj/nap-bai/nap_bai_gv.py`](../../hsg-judge/vnoj/nap-bai/nap_bai_gv.py) `<gói> gv_linhtl` – tạo bài như trên web (giáo viên là người quản lý bài, bộ test tải qua *Sửa dữ liệu test*), giáo viên sửa tiếp được trên web; nộp thử lời giải mẫu bằng tài khoản giáo viên. Lần nạp 12/12/2026: 10/10 lời giải (C++ và Python) AC; DOANCHIA nạp 15/12/2026: 2/2 AC; bài 7–11 nạp 17/12/2026: 10/10 AC; bài 12–35 nạp 19/12/2026: 48/48 AC.
 
 | Bài | Mã | Tên bài | Kiến thức |
 |---|---|---|---|
