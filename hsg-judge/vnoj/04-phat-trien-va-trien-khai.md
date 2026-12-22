@@ -26,6 +26,8 @@ Theo các mức đã bàn (mức càng thấp càng ít xung đột khi đồng 
 
 **v2026.12.3 (11/12/2026):** bảng xếp hạng `/users/` mặc định xếp theo **Điểm** (`performance_points`) thay cho rating (`default_sort` trong `judge/views/user.py`). Lý do: chưa có kỳ thi nào tính rating nên mọi người hoà rating, bảng xếp theo tài khoản mới tạo trước – điểm thấp vẫn đứng trên. Điểm = điểm cao nhất mỗi bài, xếp giảm dần, nhân 0,98514^i, cộng 0,05 × số bài AC.
 
+**v2026.12.4 (22/12/2026) – nút *Tải test*:** trang kết quả bài nộp giữ nguyên; khi mở một test **không AC** (WA, TLE, IR, MLE…), góc phải khung Input/Kết quả có thêm nút *Tải test* → file `<MÃ_BÀI>_testNN.zip` chứa **cả** file input và file output (đáp án) **đầy đủ**, giữ tên file gốc trong bộ test (vd. `07.inp`, `07.out`); phần xem trước vẫn chỉ hiện 60 kí tự. Chỉ hiện khi người xem đã thấy được Input/Kết quả (quyền xem test của bài, `testcase_visibility_mode`) và xem được bài nộp; URL `/submission/<id>/test/<số test>` kiểm tra lại cả hai quyền. Code: `judge/views/hsg_tai_test.py`, `templates/hsg/nut-tai-test.html`; template gốc và `dmoj/urls.py` chỉ thêm dòng đánh dấu `HSG`.
+
 Kiểm tra mỗi thay đổi giao diện: sáng/tối, điện thoại (360 px), chữ tiếng Việt có dấu, trang đề có công thức, bảng xếp hạng kỳ thi.
 
 ## 4.3. Thêm tính năng
