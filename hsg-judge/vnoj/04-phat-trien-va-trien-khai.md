@@ -28,6 +28,8 @@ Theo các mức đã bàn (mức càng thấp càng ít xung đột khi đồng 
 
 **v2026.12.4 (22/12/2026) – nút *Tải test*:** trang kết quả bài nộp giữ nguyên; khi mở một test **không AC** (WA, TLE, IR, MLE…), góc phải khung Input/Kết quả có thêm nút *Tải test* → file `<MÃ_BÀI>_testNN.zip` chứa **cả** file input và file output (đáp án) **đầy đủ**, giữ tên file gốc trong bộ test (vd. `07.inp`, `07.out`); phần xem trước vẫn chỉ hiện 60 kí tự. Chỉ hiện khi người xem đã thấy được Input/Kết quả (quyền xem test của bài, `testcase_visibility_mode`) và xem được bài nộp; URL `/submission/<id>/test/<số test>` kiểm tra lại cả hai quyền. Code: `judge/views/hsg_tai_test.py`, `templates/hsg/nut-tai-test.html`; template gốc và `dmoj/urls.py` chỉ thêm dòng đánh dấu `HSG`.
 
+**Bản ghi test cho bài nạp bằng `nap_bai.py` (22/12/2026):** `nap_bai.py` chỉ chép `init.yml` + zip lên `/srv/hsgj/problems/` (máy chấm chấm được) mà không tạo `ProblemData`/`ProblemTestCase` trong CSDL, nên 161/221 bài không hiện Input/Kết quả và nút *Tải test*. Đã chạy [`nap-bai/tao_ban_ghi_test.py`](nap-bai/tao_ban_ghi_test.py) (`GHI=1 manage.py shell < tao_ban_ghi_test.py`; không có `GHI=1` là chạy thử): tạo bản ghi cho **157 bài / 1.653 dòng** theo đúng `init.yml` (kể cả bài chấm theo nhóm), không ghi lại `init.yml`/zip (đã đối chiếu md5 442 file), CSDL tăng ~0,2 MB. **Bỏ qua 4 bài dùng `checker.py`** (`bbag`, `liqlis`, `nkpalin`, `qbstr`): đừng bấm lưu trang *Sửa dữ liệu test* của các bài này – site sẽ sinh lại `init.yml` với trình chấm chuẩn. Sao lưu trước khi chạy: `/srv/hsgj/backup/db-2026-12-22-truoc-tao-test.sql.gz`.
+
 Kiểm tra mỗi thay đổi giao diện: sáng/tối, điện thoại (360 px), chữ tiếng Việt có dấu, trang đề có công thức, bảng xếp hạng kỳ thi.
 
 ## 4.3. Thêm tính năng
